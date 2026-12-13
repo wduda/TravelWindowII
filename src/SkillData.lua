@@ -976,7 +976,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Guide vers Estolad Lân", label="Estolad Lân", zone="Imlad Morgul"},
         ES={name="Guiar a Estolad Lân", label="Estolad Lân", zone="Imlad Morgul"},
         RU={name="Путь в Эстолад Лан", label="Эстолад Лан", zone="Имлад Моргул"},
-        map={{MapType.MORDOR, 218, 396}},
+        map={{MapType.GONDOR, 960, 460}, {MapType.MORDOR, 218, 396}},
         overlap={"0x700551F8"},
         acquire={
             {cost={{amount=20, token=LC.token.SIGIL_OF_IMLAD_ITHIL}},
@@ -2505,7 +2505,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Rassemblement : Estolad Lân", label="Estolad Lân", zone="Imlad Morgul"},
         ES={name="Acantonarse en Estolad Lân", label="Estolad Lân", zone="Imlad Morgul"},
         RU={name="Сбор в Эстолад Лане", label="Эстолад Лан", zone="Имлад Моргул"},
-        map={{MapType.MORDOR, 218, 396}},
+        map={{MapType.GONDOR, 960, 460}, {MapType.MORDOR, 218, 396}},
         overlap={"0x700551F8"},
         acquire={
             {cost={{amount=20, token=LC.token.SIGIL_OF_IMLAD_ITHIL}},
@@ -5109,7 +5109,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Retour à Estolad Lân", label="Estolad Lân", zone="Imlad Morgul"},
         ES={name="Volver a Estolad Lân", label="Estolad Lân", zone="Imlad Morgul"},
         RU={name="Возвращение в Эстолад Лан", label="Эстолад Лан", zone="Имлад Моргул"},
-        map={{MapType.MORDOR, 256, 396}},
+        map={{MapType.GONDOR, 930, 460}, {MapType.MORDOR, 256, 396}},
         acquire={
             {cost={{amount=20, token=LC.token.SIGIL_OF_IMLAD_ITHIL}},
                 EN={vendor="Quartermaster (The White Company)"},

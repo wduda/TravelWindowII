@@ -16,7 +16,7 @@ Add Mordor as the sixth Free Peoples map, with six compact navigation buttons an
 2. Append `MapType.MORDOR = 8` in `src/SettingsManager.lua`, preserving the existing map IDs 1–7 so current saved region IDs keep their meaning. Wire Mordor into `src/TravelMapTab.lua` and add its region name to the supported locales in `src/LocaleStrings.lua`.
 3. Add Mordor as the sixth region button. Calculate button widths from the button count and available panel width. Use separate Gondor and Mordor labels across all supported locales. Verify that all six names fit in normal and minimized windows. Calibrate any new Mordor connectors after inspecting the live artwork.
 4. Add Mordor placements for the existing Udûn Foothold and Draugardh skills in `data/skill_input.toml` and `src/SkillData.lua`. Start from the destination centers in FastRider, then convert them to Travel Window II’s top-left coordinates and spread nearby class and reputation shortcuts enough to keep each accessible. Retain the existing Gondor placements during the first implementation.
-5. After reviewing the Gondor screenshot, remove the Gondor placements for the 23 Draugardh skill variants and keep their current Mordor positions. Move the three Estolad Lân variants to Mordor, using FastRider’s center `(253, 412)` and spacing the class and reputation shortcuts apart. Add Bâr Thorenion to Mordor near the Cirith Gorgor access point and retain its existing Gondor marker. The Mordor position is provisional because the allegiance hall is an interior. Keep the existing Udûn Foothold placements on both maps.
+5. After reviewing the Gondor screenshot, remove the Gondor placements for the 23 Draugardh skill variants and keep their current Mordor positions. Keep the three Estolad Lân variants on Gondor and add them to Mordor, using FastRider’s center `(253, 412)` and spacing the class and reputation shortcuts apart. Add Bâr Thorenion to Mordor near the Cirith Gorgor access point and retain its existing Gondor marker. The Mordor position is provisional because the allegiance hall is an interior. Keep the existing Udûn Foothold placements on both maps.
 
 | Destination | FastRider center (x, y) |
 | --- | --- |
@@ -33,14 +33,14 @@ Add Mordor as the sixth Free Peoples map, with six compact navigation buttons an
 - The six region buttons fit and switch to the correct maps in standard and minimized windows at supported scales. The current region button is disabled.
 - Mordor displays the right background and is restored after reloading the plugin. Existing saved region IDs still select the expected maps.
 - Draugardh markers remain individually clickable at the smallest supported scale. Hover information and learned or unlearned borders behave as they do on the other maps.
-- Estolad Lân and the Draugardh destinations appear only on Mordor. Bâr Thorenion appears on both maps and uses the existing position on Gondor. Check the new Mordor placements against the artwork.
+- Draugardh destinations appear only on Mordor. Estolad Lân and Bâr Thorenion appear on both maps and use their original Gondor positions. Check the new Mordor placements against the artwork.
 - Existing region buttons, map connectors, and the navigation panel's milestone and housing shortcuts still work. Monster Players still see their own map without the Free Peoples navigation row.
 
 ## Offline validation
 
 For the first implementation, all plugin Lua files compiled under Lua 5.1. The TOML and Lua data agreed on the 26 initial Mordor placements. A mocked Map View verified selection and reload, button layout and marker spacing at scales 1, 1.25, and 3 in both window modes, all five locales, the shortcut tray, and Monster Player map isolation.
 
-After the screenshot adjustments, Lua 5.1 syntax and TOML-to-Lua agreement passed for all 30 Mordor skill variants. A mocked Map View confirmed Estolad Lân and Draugardh appear only on Mordor, Bâr Thorenion appears on both maps, and the Mordor markers have separate click areas across the same test scales and window modes.
+After the screenshot adjustments and clarification, Lua 5.1 syntax and TOML-to-Lua agreement passed for all 30 Mordor skill variants. A mocked Map View confirmed Draugardh appears only on Mordor, Estolad Lân and Bâr Thorenion appear on both maps, and the Mordor markers have separate click areas across the same test scales and window modes.
 
 ## GitHub tracking
 

@@ -590,7 +590,7 @@
     FR={label="Estolad Lân", zone="Imlad Morgul"}
     ES={label="Estolad Lân", zone="Imlad Morgul"}
     RU={label="Эстолад Лан", zone="Имлад Моргул"}
-    map=[{type="MORDOR", x=218, y=396}]
+    map=[{type="GONDOR", x=960, y=460}, {type="MORDOR", x=218, y=396}]
     overlap=["0x700551F8"]
     level=125
 
@@ -1436,7 +1436,7 @@
     FR={label="Estolad Lân", zone="Imlad Morgul"}
     ES={label="Estolad Lân", zone="Imlad Morgul"}
     RU={label="Эстолад Лан", zone="Имлад Моргул"}
-    map=[{type="MORDOR", x=218, y=396}]
+    map=[{type="GONDOR", x=960, y=460}, {type="MORDOR", x=218, y=396}]
     overlap=["0x700551F8"]
     level=125
 
@@ -2994,7 +2994,7 @@
     FR={label="Estolad Lân", zone="Imlad Morgul"}
     ES={label="Estolad Lân", zone="Imlad Morgul"}
     RU={label="Эстолад Лан", zone="Имлад Моргул"}
-    map=[{type="MORDOR", x=256, y=396}]
+    map=[{type="GONDOR", x=930, y=460}, {type="MORDOR", x=256, y=396}]
     level=125
 
 [[rep]]
