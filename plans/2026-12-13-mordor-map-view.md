@@ -3,7 +3,7 @@
 - Date — 2026-12-13
 - Branch — `codex/mordor-map-view`
 - Base — `main` (`f9fda4f`, v4.12.1 release metadata)
-- Status — Issue tracking and planning complete; plugin implementation and in-game validation deferred to a separate session
+- Status — Implementation approved on `codex/mordor-map-view`. In-game validation pending.
 - Issue — [#331: Add Mordor as the sixth Map View region](https://github.com/wduda/TravelWindowII/issues/331) (`feature`, open; verified 2026-12-13)
 
 ## Goal
@@ -12,11 +12,21 @@ Add Mordor as the sixth Free Peoples map, with six compact navigation buttons an
 
 ## Implementation
 
-1. Identify the Mordor map background resource in the live client. Confirm its coverage and how its landmarks align with the existing 1024 × 768 map coordinate space before placing markers.
+1. Use the native 1024 × 768 Mordor overview asset `0x411A4333`, identified in MoorMap and FastRider. Confirm the artwork and marker alignment in the live client.
 2. Append `MapType.MORDOR = 8` in `src/SettingsManager.lua`, preserving the existing map IDs 1–7 so current saved region IDs keep their meaning. Wire Mordor into `src/TravelMapTab.lua` and add its region name to the supported locales in `src/LocaleStrings.lua`.
-3. Add Mordor to the region buttons and calculate widths and spacing from the button count and available space. Verify that all six names fit in normal and minimized windows. Check the existing in-map connector layout against the new map and add Mordor transitions where the live map artwork supports them.
-4. Review the existing Mordor and Draugardh destinations in `src/SkillData.lua` and reconcile map placements with `data/skill_input.toml` where applicable. Use the existing per-skill map placement list to add Mordor coordinates and, where needed, retain a second placement on Gondor. Use the map debug coordinate readout to calibrate positions against the background.
-5. Playtest Draugardh with the full set of applicable skills visible. Move overlapping markers enough to keep each one clickable and close to its destination. Review the existing Gondor column in the same pass and decide whether to retain those entries on both maps or move them to Mordor. Review the current `Gondor/Mordor` button label across supported locales alongside that decision.
+3. Add Mordor as the sixth region button. Calculate button widths from the button count and available panel width. Use separate Gondor and Mordor labels across all supported locales. Verify that all six names fit in normal and minimized windows. Calibrate any new Mordor connectors after inspecting the live artwork.
+4. Add Mordor placements for the existing Udûn Foothold and Draugardh skills in `data/skill_input.toml` and `src/SkillData.lua`. Start from the destination centers in FastRider, then convert them to Travel Window II’s top-left coordinates and spread nearby class and reputation shortcuts enough to keep each accessible. Retain the existing Gondor placements during the first implementation.
+5. Playtest Draugardh with the full set of applicable skills visible. Use the map debug coordinate readout to check the initial placements against the artwork. Review the existing Gondor column during the same pass before deciding whether to remove duplicate placements there.
+
+| Destination | FastRider center (x, y) |
+| --- | --- |
+| Udûn Foothold | 385, 197 |
+| Khos Ujir | 757, 157 |
+| Dhol Têg | 757, 219 |
+| Khel Wêro | 801, 227 |
+| Kol Sákla | 827, 225 |
+| Kûs Chela | 827, 157 |
+| Urotar | 827, 172 |
 
 ## In-game acceptance checks
 
@@ -31,4 +41,4 @@ On 2026-12-13, searched open and closed issues in `wduda/TravelWindowII` using G
 
 Created [#331: Add Mordor as the sixth Map View region](https://github.com/wduda/TravelWindowII/issues/331) with the repository's existing `feature` label and verified its URL, title, open state, label, and body with `gh issue view`. No release milestone was selected.
 
-The issue records six compact navigation buttons, per-skill Mordor coordinates, Draugardh marker density, and the open decision about the existing Mordor column in Gondor. The background resource, map coverage, exact coordinates, and Gondor duplication/label decision remain subject to live-client review. The branch contains planning only; implementation will follow separately.
+The issue records six compact navigation buttons, per-skill Mordor coordinates, Draugardh marker density, and the open decision about the existing Mordor column in Gondor. Live-client review will confirm the chosen background, marker positions, connector artwork, and whether to retain the duplicate Gondor placements.
