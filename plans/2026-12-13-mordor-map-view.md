@@ -3,7 +3,7 @@
 - Date — 2026-12-13
 - Branch — `codex/mordor-map-view`
 - Base — `main` (`f9fda4f`, v4.12.1 release metadata)
-- Status — Implementation approved on `codex/mordor-map-view`. In-game validation pending.
+- Status — Implemented on `codex/mordor-map-view`. In-game validation pending.
 - Issue — [#331: Add Mordor as the sixth Map View region](https://github.com/wduda/TravelWindowII/issues/331) (`feature`, open; verified 2026-12-13)
 
 ## Goal
@@ -34,6 +34,10 @@ Add Mordor as the sixth Free Peoples map, with six compact navigation buttons an
 - Mordor displays the right background and is restored after reloading the plugin. Existing saved region IDs still select the expected maps.
 - Draugardh markers remain individually clickable at the smallest supported scale. Hover information and learned or unlearned borders behave as they do on the other maps.
 - Existing region buttons, map connectors, and the navigation panel's milestone and housing shortcuts still work. Monster Players still see their own map without the Free Peoples navigation row.
+
+## Offline validation
+
+All plugin Lua files compile under Lua 5.1. The 26 Mordor skill placements match between the TOML source and the Lua data and retain their Gondor positions. A mocked Map View verified selection and reload, button layout and marker spacing at scales 1, 1.25, and 3 in both window modes, all five labels, the shortcut tray, and Monster Player map isolation.
 
 ## GitHub tracking
 

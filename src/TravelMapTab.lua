@@ -147,6 +147,7 @@ local REGION_LABEL_KEY_BY_TYPE = {
     [MapType.ROHAN] = "rohanMapName",
     [MapType.GONDOR] = "gondorMapName",
     [MapType.HARADWAITH] = "haradwaithMapName",
+    [MapType.MORDOR] = "mordorMapName",
 }
 
 function TravelMapTab:Constructor(toplevel)
@@ -157,7 +158,6 @@ function TravelMapTab:Constructor(toplevel)
 
     -- Map configuration
     local isMinWindow = self.parent.isMinWindow
-    local buttonWidth = 195
     local buttonHeight = 25
     self.mapWidth = 1024
     self.mapHeight = 768
@@ -185,7 +185,8 @@ function TravelMapTab:Constructor(toplevel)
             MapType.RHOVANION,
             MapType.ROHAN,
             MapType.GONDOR,
-            MapType.HARADWAITH
+            MapType.HARADWAITH,
+            MapType.MORDOR,
         }
     end
 
@@ -271,26 +272,17 @@ function TravelMapTab:Constructor(toplevel)
             self.parent:UpdateSettings();
         end
 
-        -- Create 5 region buttons for direct access
+        -- Create region buttons for direct access
         self.regionButtons = {}
 
-        -- Button configurations: {region, labelKey}
-        local buttonConfigs = {
-            {MapType.ERIADOR, "eriadorMapName"},
-            {MapType.RHOVANION, "rhovanionMapName"},
-            {MapType.ROHAN, "rohanMapName"},
-            {MapType.GONDOR, "gondorMapName"},
-            {MapType.HARADWAITH, "haradwaithMapName"}
-        }
-
-        for i, config in ipairs(buttonConfigs) do
+        for i, region in ipairs(self.regions) do
             local button = Turbine.UI.Lotro.Button()
             button:SetParent(self.navPanel)
-            button:SetSize(buttonWidth, buttonHeight)
-            button:SetText(LC[config[2]])
-            button.region = config[1]
+            button:SetHeight(buttonHeight)
+            button:SetText(self:GetRegionDisplayName(region))
+            button.region = region
             button.Click = function()
-                self:SwitchRegion(config[1])
+                self:SwitchRegion(region)
             end
             self.regionButtons[i] = button
         end
@@ -333,6 +325,8 @@ function TravelMapTab:LoadMap()
         self.mapLabel:SetBackground(0x41154336)
     elseif self.currentRegion == MapType.HARADWAITH then
         self.mapLabel:SetBackground(0x4124BCD0)
+    elseif self.currentRegion == MapType.MORDOR then
+        self.mapLabel:SetBackground(0x411A4333)
     elseif self.currentRegion == MapType.CREEPS then
         self.mapLabel:SetBackground(0x41008133)
     end
@@ -580,15 +574,20 @@ function TravelMapTab:UpdateNavPanelLayout(width, height)
     end
 
     local navPanelH = height - self.navPanelHeight
+    local panelWidth = width - self.navOffsetW
     self.navPanel:SetPosition(self.navOffsetX, navPanelH)
-    self.navPanel:SetSize(width - self.navOffsetW, self.navPanelHeight)
+    self.navPanel:SetSize(panelWidth, self.navPanelHeight)
 
-    local navBtnW = self.regionButtons[1]:GetWidth()
+    local buttonCount = #self.regionButtons
     local spacing = 5
-    local totalWidth = (navBtnW * 5) + (spacing * 4)
-    local startX = (width - self.navOffsetW - totalWidth) / 2
+    local totalSpacing = spacing * (buttonCount - 1)
+    local rowWidth = math.min(panelWidth, self.mapWidth)
+    local buttonWidth = math.max(1, math.floor((rowWidth - totalSpacing) / buttonCount))
+    local totalWidth = buttonWidth * buttonCount + totalSpacing
+    local startX = math.floor((panelWidth - totalWidth) / 2)
     for i, btn in ipairs(self.regionButtons) do
-        local posX = startX + ((i - 1) * (navBtnW + spacing))
+        local posX = startX + (i - 1) * (buttonWidth + spacing)
+        btn:SetWidth(buttonWidth)
         btn:SetPosition(posX, 7)
     end
 
