@@ -23,3 +23,9 @@ Add Mordor as the sixth Free Peoples map, with six compact navigation buttons an
 - Mordor displays the right background and is restored after reloading the plugin. Existing saved region IDs still select the expected maps.
 - Draugardh markers remain individually clickable at the smallest supported scale. Hover information and learned or unlearned borders behave as they do on the other maps.
 - Existing region buttons, map connectors, and the navigation panel's milestone and housing shortcuts still work. Monster Players still see their own map without the Free Peoples navigation row.
+
+## GitHub tracking
+
+The issue lookup is pending. Search both open and closed issues in `wduda/TravelWindowII` for Mordor, Draugardh, and Map View. If there is a matching issue, use it for this plan. Otherwise, file **Add Mordor as the sixth Map View region** as a planned enhancement using the repository's existing conventions. Record the issue URL here after it is verified.
+
+Describe the six compact navigation buttons, the use of per-skill Mordor coordinates, Draugardh marker density, and the open decision about the existing Mordor column in Gondor. The map background resource and exact coordinates are still to be confirmed in the live client. The current branch contains planning only.
