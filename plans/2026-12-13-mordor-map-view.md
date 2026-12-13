@@ -40,6 +40,8 @@ Add Mordor as the sixth Free Peoples map, with six compact navigation buttons an
 
 For the first implementation, all plugin Lua files compiled under Lua 5.1. The TOML and Lua data agreed on the 26 initial Mordor placements. A mocked Map View verified selection and reload, button layout and marker spacing at scales 1, 1.25, and 3 in both window modes, all five locales, the shortcut tray, and Monster Player map isolation.
 
+After the screenshot adjustments, Lua 5.1 syntax and TOML-to-Lua agreement passed for all 30 Mordor skill variants. A mocked Map View confirmed Estolad Lân and Draugardh appear only on Mordor, Bâr Thorenion appears on both maps, and the Mordor markers have separate click areas across the same test scales and window modes.
+
 ## GitHub tracking
 
 On 2026-12-13, searched open and closed issues in `wduda/TravelWindowII` using GitHub CLI (`gh issue list --state all`) for `Mordor`, `Draugardh`, and `"Map View"`. Mordor and Draugardh returned no issues; the Map View results addressed other features and bugs. No matching issue was found.
