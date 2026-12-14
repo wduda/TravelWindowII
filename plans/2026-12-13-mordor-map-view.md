@@ -54,6 +54,7 @@ Round the Camp of the Host's Mordor marker placement one pixel south to prevent 
 - The six region buttons fit and switch to the correct maps in standard and minimized windows at supported scales. Mordor is fifth, between Gondor and Haradwaith. The current region button is disabled.
 - On Mordor, hovering over the printed Rohan, Rhovanion, and Gondor exits shows the connector highlight and clicking switches to that region. Clicking from Harondor through Near Harad along the bottom switches to Haradwaith. Right-clicking a hotspot opens the usual menu.
 - The printed Mordor exits on Rohan, Gondor, and Haradwaith open Mordor. The area below South Mirkwood does not open a region, and Rhovanion's Rohan exit still works. The Bâr Thorenion shortcut remains accessible on Gondor.
+- After reloading the plugin, hover and click an exit on the saved starting map before using any region button. Repeat after entering Map View from another view and after resizing.
 - Mordor displays the right background and is restored after reloading the plugin. Existing saved region IDs still select the expected maps.
 - Draugardh markers remain individually clickable at the smallest supported scale. Hover information and learned or unlearned borders behave as they do on the other maps.
 - Draugardh destinations appear only on Mordor. Estolad Lân and Bâr Thorenion appear on both maps. Check the calibrated placements against the artwork.
@@ -68,6 +69,8 @@ After the screenshot adjustments and clarification, Lua 5.1 syntax and TOML-to-L
 The mocked Map View also confirmed Mordor is the fifth button, its three inbound and four outbound routes switch to the expected maps, and the adjacent Gondor and Rohan exits still work. It exercised the existing hover, menu, map switching, and cleanup behavior and confirmed that the Gondor exit clears the Bâr Thorenion shortcut. Verify the visual alignment and actual hover areas in the LOTRO client.
 
 After the western Mordor and eastern Gondor calibration, the TOML and Lua data agree on all 40 Mordor variants. The mocked Map View found no overlap between the moved markers and nearby shortcuts at scales 1, 1.25, and 3.
+
+Startup created hotspots during construction before the tab was mounted. Initial sizing and shortcut tray setup then reset the map's stretch mode. A region switch rebuilt those controls, which explains why a bottom button restored interaction. Build the first hotspots after mounting the tab and refresh them after each stretch reset. The offline check models the reported stretch invalidation. The first click after a native LOTRO reload still needs testing.
 
 ## GitHub tracking
 

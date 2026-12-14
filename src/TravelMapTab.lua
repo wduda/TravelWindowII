@@ -380,7 +380,9 @@ function TravelMapTab:LoadMap()
 
     self.mapLabel:SetStretchMode(1)
     self.mapLabel:AttachEdges(GetStandardEdges())
-    self:RebuildRegionHotspots()
+    if self.tabId ~= nil then
+        self:RebuildRegionHotspots()
+    end
     self:UpdateDebugLabelVisibility()
 
     -- disable current region button
@@ -610,9 +612,16 @@ function TravelMapTab:UpdateMapSize(width, height)
     local mapW = width - self.navOffsetX - self.navOffsetW
     local mapH = height - self.navPanelHeight
     self.mapLabel:SetStretchMode(nil)
-    self.mapLabel:SetSize(1024, 768)
+    self.mapLabel:SetSize(self.mapWidth, self.mapHeight)
     self.mapLabel:SetStretchMode(1)
+    self.mapLabel:AttachEdges(GetStandardEdges())
     self.mapLabel:SetSize(mapW, mapH)
+
+    -- The constructor runs before the tab is mounted. Refresh the hotspot hitboxes
+    -- after the mounted map's stretch mode and size have been set.
+    if self.tabId ~= nil then
+        self:RebuildRegionHotspots()
+    end
 end
 
 function TravelMapTab:UpdateNavPanelLayout(width, height)
