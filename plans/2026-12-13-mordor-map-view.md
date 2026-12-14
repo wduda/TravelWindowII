@@ -21,7 +21,7 @@ Add Mordor as the sixth Free Peoples map, with six compact navigation buttons an
 7. Inspect neighboring maps for routes into Mordor. Use the displayed map artwork to place missing links and to distinguish existing Gondor destinations from routes that should go to Mordor. Apply the changes through `REGION_HOTSPOTS`.
 8. Prepare the six v4.13.0 release metadata files using the changes since `v4.12.1`. Open a draft PR into `main` and use `Closes #331` so the issue closes when the PR merges.
 
-The installed English client’s artwork and the LOTRO Companion [map links](https://github.com/LotroCompanion/lotro-maps-db/blob/d548c6a8af357a21a769b61fdd38595c5e48399e/links.xml) agree on the printed exits from Rohan, Gondor, and Haradwaith. Rohan and Haradwaith already had hotspots over their Mordor labels. Those now go to Mordor, and their separate Gondor exits still go to Gondor. Gondor’s new hotspot covers its printed exit. Rhovanion has no printed Mordor exit. Its reciprocal hotspot sits on the southern edge below South Mirkwood, beside the Rohan hotspot. Eriador has no neighboring Mordor route.
+The installed English client’s artwork and the LOTRO Companion [map links](https://github.com/LotroCompanion/lotro-maps-db/blob/d548c6a8af357a21a769b61fdd38595c5e48399e/links.xml) agree on the printed exits from Rohan, Gondor, and Haradwaith. Rohan and Haradwaith already had hotspots over their Mordor labels. Those now go to Mordor, and their separate Gondor exits still go to Gondor. Gondor’s new hotspot covers its printed exit. The unmarked area below South Mirkwood on Rhovanion has no hotspot. Mordor’s printed exit to Rhovanion remains active.
 
 | Destination | FastRider center (x, y) |
 | --- | --- |
@@ -53,7 +53,7 @@ Round the Camp of the Host's Mordor marker placement one pixel south to prevent 
 
 - The six region buttons fit and switch to the correct maps in standard and minimized windows at supported scales. Mordor is fifth, between Gondor and Haradwaith. The current region button is disabled.
 - On Mordor, hovering over the printed Rohan, Rhovanion, and Gondor exits shows the connector highlight and clicking switches to that region. Clicking from Harondor through Near Harad along the bottom switches to Haradwaith. Right-clicking a hotspot opens the usual menu.
-- The printed Mordor exits on Rohan, Gondor, and Haradwaith open Mordor. The new southern hotspot below South Mirkwood does the same from Rhovanion. The adjacent routes to Gondor and Rohan still work, and the Bâr Thorenion shortcut remains accessible on Gondor.
+- The printed Mordor exits on Rohan, Gondor, and Haradwaith open Mordor. The area below South Mirkwood does not open a region, and Rhovanion's Rohan exit still works. The Bâr Thorenion shortcut remains accessible on Gondor.
 - Mordor displays the right background and is restored after reloading the plugin. Existing saved region IDs still select the expected maps.
 - Draugardh markers remain individually clickable at the smallest supported scale. Hover information and learned or unlearned borders behave as they do on the other maps.
 - Draugardh destinations appear only on Mordor. Estolad Lân and Bâr Thorenion appear on both maps. Check the calibrated placements against the artwork.
@@ -65,7 +65,7 @@ For the first implementation, all plugin Lua files compiled under Lua 5.1. The T
 
 After the screenshot adjustments and clarification, Lua 5.1 syntax and TOML-to-Lua agreement passed for all 30 Mordor skill variants. A mocked Map View confirmed Draugardh appears only on Mordor, Estolad Lân and Bâr Thorenion appear on both maps, and the Mordor markers have separate click areas across the same test scales and window modes.
 
-The mocked Map View also confirmed Mordor is the fifth button, all four inbound and outbound routes switch to the expected maps, and the adjacent Gondor and Rohan exits still work. It exercised the existing hover, menu, map switching, and cleanup behavior and confirmed that the Gondor exit clears the Bâr Thorenion shortcut. Verify the visual alignment and actual hover areas in the LOTRO client.
+The mocked Map View also confirmed Mordor is the fifth button, its three inbound and four outbound routes switch to the expected maps, and the adjacent Gondor and Rohan exits still work. It exercised the existing hover, menu, map switching, and cleanup behavior and confirmed that the Gondor exit clears the Bâr Thorenion shortcut. Verify the visual alignment and actual hover areas in the LOTRO client.
 
 After the western Mordor and eastern Gondor calibration, the TOML and Lua data agree on all 40 Mordor variants. The mocked Map View found no overlap between the moved markers and nearby shortcuts at scales 1, 1.25, and 3.
 

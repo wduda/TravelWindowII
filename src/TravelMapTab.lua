@@ -60,16 +60,6 @@ local REGION_HOTSPOTS = {
             cx = 310,
             cy = 720,
         },
-        {
-            -- Reciprocal link below South Mirkwood. The artwork has no printed Mordor exit.
-            toRegion = MapType.MORDOR,
-            x = 520,
-            y = 707,
-            w = 175,
-            h = 50,
-            cx = 608,
-            cy = 728,
-        },
     },
     [MapType.ROHAN] = {
         {
