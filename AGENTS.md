@@ -1,11 +1,14 @@
 # Instructions
 
-## workflow
+## maintained documentation
 
-for every new task I provide, go into plan mode, prepare a plan without executing, ask in which branch to execute the changes, checkout that branch, commit the plan into an .md file in the `plans` folder, named with the date in ISO 8601 format and an abbreviated description of the feature
-if the plan is updated based on my fedback make sure to patch the .md file for the plan as well
+When closing out a feature, extract the durable findings and decisions into the maintained documentation. Put player actions and expected results in `MANUAL.md`. Put source evidence, technical decisions, limitations, and pending client checks in `doc/knowledge/`. Keep these instructions for working rules that apply across tasks. Use those destinations in place of tracked planning transcripts.
 
-metadata-only release tasks do not require a plan file
+Distinguish source inspection, offline tests, and reported client results. Keep relevant original screenshots beside the knowledge they support and describe whether they show a prototype or the final behavior. Keep raw research inputs in their ignored local directories.
+
+## map view changes
+
+Keep travel skill IDs and map placements aligned between `data/skill_input.toml` and the runtime table in `src/SkillData.lua`. Use a 5 px grid for new or changed shortcut coordinates. Confirm which map copies should remain, and check spacing with both class and reputation skills visible. Keep saved `MapType` IDs stable when adding or reordering region buttons. Use the existing hotspot table for region links, and verify an exit on the saved starting map after a fresh plugin load, before clicking a region button.
 
 ## skills
 
@@ -41,6 +44,8 @@ for release metadata tasks, always update and stage (without committing unless e
 build release notes from commits since the last release tag and keep changelog prefixes to `major:`, `feat:`, `fix:`
 
 in `doc/lotroforums.txt` and `doc/lotrointerface.txt`, include release notes only for the latest version; link to `CHANGELOG.md` for older release history instead of repeating it
+
+For a requested release build, verify the merged `main` commit and matching metadata before creating the tag. Push the tag, dispatch `release.yml` with that exact tag, and confirm the draft contains the expected archive and changelog. Track draft creation and publication as separate outcomes.
 
 ## LOTRO Lua limits
 

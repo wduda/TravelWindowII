@@ -2,3 +2,13 @@
 .skills
 *.code-workspace
 turbine/*
+
+# Raw Red Book milestone exports are local catalogue inputs.
+/data/redbook-milestones-*.lua
+
+# Local milestone research inputs, ledgers and generated reports.
+/data/milestone-research/
+
+# Intake files are local. Track the directory instructions.
+/inbox/*
+!/inbox/README.md
