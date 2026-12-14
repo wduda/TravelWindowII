@@ -3,9 +3,7 @@ A new version is available once the lotrointerface admins approve the upload. Yo
 v4.13.0
 
 - feat: added Mordor as the sixth Map View region, with its button between Gondor and Haradwaith
-- feat: added two-way links from Mordor to Gondor, Rohan, and Haradwaith, plus an exit from Mordor to Rhovanion
-- feat: added Mordor markers for seven destinations that also appear on Gondor, including after-battle Osgiliath and Camp of the Host
-- fix: removed Draugardh markers from Gondor and corrected travel marker positions on both maps
+- feat: arranged markers on Gondor and Mordor map view to accurately depict their geographical locations for all classes
 
 Rest of changelog found [url=https://github.com/wduda/TravelWindowII/blob/main/CHANGELOG.md]here[/url].
 
