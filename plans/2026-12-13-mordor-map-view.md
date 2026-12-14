@@ -18,7 +18,10 @@ Add Mordor as the sixth Free Peoples map, with six compact navigation buttons an
 4. Add Mordor placements for the existing Udûn Foothold and Draugardh skills in `data/skill_input.toml` and `src/SkillData.lua`. Start from the destination centers in FastRider, then convert them to Travel Window II’s top-left coordinates and spread nearby class and reputation shortcuts enough to keep each accessible. Retain the existing Gondor placements during the first implementation.
 5. After reviewing the Gondor screenshot, remove the Gondor placements for the 23 Draugardh skill variants and keep their current Mordor positions. Keep the three Estolad Lân variants on Gondor and add them to Mordor, using FastRider’s center `(253, 412)` and spacing the class and reputation shortcuts apart. Add Bâr Thorenion to Mordor near the Cirith Gorgor access point and retain its existing Gondor marker. The Mordor position is provisional because the allegiance hall is an interior. Keep the existing Udûn Foothold placements on both maps.
 6. Use the existing `REGION_HOTSPOTS` table for the Mordor exits. Place the Rohan, Rhovanion, and Gondor hotspots over the matching printed labels. Make the lower edge across Harondor and Near Harad a single Haradwaith hotspot. Check the screenshot-based coordinates in game.
-7. In a separate pass, inspect the other maps for routes to Mordor and decide which existing Gondor links to redirect and where to add links. Use the artwork for each source map to place the hotspots.
+7. Inspect neighboring maps for routes into Mordor. Use the displayed map artwork to place missing links and to distinguish existing Gondor destinations from routes that should go to Mordor. Apply the changes through `REGION_HOTSPOTS`.
+8. Prepare the six v4.13.0 release metadata files using the changes since `v4.12.1`. Open a draft PR into `main` and use `Closes #331` so the issue closes when the PR merges.
+
+The installed English client’s artwork and the LOTRO Companion [map links](https://github.com/LotroCompanion/lotro-maps-db/blob/d548c6a8af357a21a769b61fdd38595c5e48399e/links.xml) agree on the printed exits from Rohan, Gondor, and Haradwaith. Rohan and Haradwaith already had hotspots over their Mordor labels. Those now go to Mordor, and their separate Gondor exits still go to Gondor. Gondor’s new hotspot covers its printed exit and ends above the Bâr Thorenion quickslot. Rhovanion has no printed Mordor exit. Its reciprocal hotspot sits on the southern edge below South Mirkwood, beside the Rohan hotspot. Eriador has no neighboring Mordor route.
 
 | Destination | FastRider center (x, y) |
 | --- | --- |
@@ -34,6 +37,7 @@ Add Mordor as the sixth Free Peoples map, with six compact navigation buttons an
 
 - The six region buttons fit and switch to the correct maps in standard and minimized windows at supported scales. Mordor is fifth, between Gondor and Haradwaith. The current region button is disabled.
 - On Mordor, hovering over the printed Rohan, Rhovanion, and Gondor exits shows the connector highlight and clicking switches to that region. Clicking from Harondor through Near Harad along the bottom switches to Haradwaith. Right-clicking a hotspot opens the usual menu.
+- The printed Mordor exits on Rohan, Gondor, and Haradwaith open Mordor. The new southern hotspot below South Mirkwood does the same from Rhovanion. The adjacent routes to Gondor and Rohan still work, and the Bâr Thorenion shortcut remains accessible on Gondor.
 - Mordor displays the right background and is restored after reloading the plugin. Existing saved region IDs still select the expected maps.
 - Draugardh markers remain individually clickable at the smallest supported scale. Hover information and learned or unlearned borders behave as they do on the other maps.
 - Draugardh destinations appear only on Mordor. Estolad Lân and Bâr Thorenion appear on both maps and use their original Gondor positions. Check the new Mordor placements against the artwork.
@@ -45,7 +49,7 @@ For the first implementation, all plugin Lua files compiled under Lua 5.1. The T
 
 After the screenshot adjustments and clarification, Lua 5.1 syntax and TOML-to-Lua agreement passed for all 30 Mordor skill variants. A mocked Map View confirmed Draugardh appears only on Mordor, Estolad Lân and Bâr Thorenion appear on both maps, and the Mordor markers have separate click areas across the same test scales and window modes.
 
-The mocked Map View also confirmed Mordor is the fifth button and all four outbound hotspots use the existing hover, menu, map switching, and cleanup behavior. Verify the visual alignment and actual hover areas in the LOTRO client.
+The mocked Map View also confirmed Mordor is the fifth button, all four inbound and outbound routes switch to the expected maps, and the adjacent Gondor and Rohan exits still work. It exercised the existing hover, menu, map switching, and cleanup behavior and confirmed that the Gondor exit stops above the Bâr Thorenion shortcut. Verify the visual alignment and actual hover areas in the LOTRO client.
 
 ## GitHub tracking
 

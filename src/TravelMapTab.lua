@@ -55,10 +55,20 @@ local REGION_HOTSPOTS = {
             toRegion = MapType.ROHAN,
             x = 275,
             y = 688,
-            w = 425,
+            w = 235,
             h = 70,
             cx = 310,
             cy = 720,
+        },
+        {
+            -- Reciprocal link below South Mirkwood. The artwork has no printed Mordor exit.
+            toRegion = MapType.MORDOR,
+            x = 520,
+            y = 707,
+            w = 175,
+            h = 50,
+            cx = 608,
+            cy = 728,
         },
     },
     [MapType.ROHAN] = {
@@ -90,13 +100,13 @@ local REGION_HOTSPOTS = {
             cy = 705,
         },
         {
-            toRegion = MapType.GONDOR,
+            toRegion = MapType.MORDOR,
             x = 830,
             y = 510,
             w = 194,
             h = 120,
-            cx = 950,
-            cy = 590,
+            cx = 952,
+            cy = 598,
         },
     },
     [MapType.GONDOR] = {
@@ -108,6 +118,16 @@ local REGION_HOTSPOTS = {
             h = 110,
             cx = 460,
             cy = 80,
+        },
+        {
+            -- Stop at the top of the Bâr Thorenion quickslot below the label.
+            toRegion = MapType.MORDOR,
+            x = 899,
+            y = 330,
+            w = 95,
+            h = 40,
+            cx = 946,
+            cy = 362,
         },
         {
             toRegion = MapType.HARADWAITH,
@@ -168,13 +188,13 @@ local REGION_HOTSPOTS = {
             cy = 55,
         },
         {
-            toRegion = MapType.GONDOR,
+            toRegion = MapType.MORDOR,
             x = 815,
             y = 15,
             w = 175,
             h = 75,
-            cx = 880,
-            cy = 55,
+            cx = 887,
+            cy = 66,
         },
     },
 }
