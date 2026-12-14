@@ -446,7 +446,7 @@
     FR={label="Camp militaire", zone="Lointain Anórien"}
     ES={label="War-stead", zone="Far Anórien"}
     RU={label="Лагерь Рохиррим", zone="Дальний Анориен"}
-    map=[{type="GONDOR", x=665, y=140}]
+    map=[{type="GONDOR", x=740, y=210}]
     overlap=["0x700459A9"]
     level=102
 
@@ -1292,7 +1292,7 @@
     FR={label="Camp militaire", zone="Lointain Anórien"}
     ES={label="War-stead", zone="Far Anórien"}
     RU={label="Лагерь Рохиррим", zone="Дальний Анориен"}
-    map=[{type="GONDOR", x=665, y=140}]
+    map=[{type="GONDOR", x=740, y=210}]
     overlap=["0x700459A9"]
     level=102
 
@@ -2818,7 +2818,7 @@
     FR={label="Camp militaire", zone="Lointain Anórien"}
     ES={label="War-stead", zone="Far Anórien"}
     RU={label="Военный лагерь Рохиррим", zone="Дальний Анориен"}
-    map=[{type="GONDOR", x=635, y=140}]
+    map=[{type="GONDOR", x=705, y=210}]
     level=102
 
 [[rep]]

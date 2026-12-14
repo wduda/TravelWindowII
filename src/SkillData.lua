@@ -706,7 +706,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Guide pour se rendre au camp militaire", label="Camp militaire", zone="Lointain Anórien"},
         ES={name="Guía al campamento de guerra", label="War-stead", zone="Far Anórien"},
         RU={name="Путь в военный лагерь Рохиррим", label="Лагерь Рохиррим", zone="Дальний Анориен"},
-        map={{MapType.GONDOR, 665, 140}},
+        map={{MapType.GONDOR, 740, 210}},
         overlap={"0x700459A9"},
         acquire={
             {cost={{amount=5, token=LC.token.EXQUISITE_WOOD_CARVING}},
@@ -2235,7 +2235,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Rassemblement : Camp militaire", label="Camp militaire", zone="Lointain Anórien"},
         ES={name="Acantonarse en el campamento de guerra", label="War-stead", zone="Far Anórien"},
         RU={name="Сбор в военном лагере Рохиррим", label="Лагерь Рохиррим", zone="Дальний Анориен"},
-        map={{MapType.GONDOR, 665, 140}},
+        map={{MapType.GONDOR, 740, 210}},
         overlap={"0x700459A9"},
         acquire={
             {cost={{amount=5, token=LC.token.EXQUISITE_WOOD_CARVING}},
@@ -4779,7 +4779,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Retour au camp militaire", label="Camp militaire", zone="Lointain Anórien"},
         ES={name="Volver al campamento de guerra", label="War-stead", zone="Far Anórien"},
         RU={name="Возвращение в военный лагерь Рохиррим", label="Военный лагерь Рохиррим", zone="Дальний Анориен"},
-        map={{MapType.GONDOR, 635, 140}},
+        map={{MapType.GONDOR, 705, 210}},
         acquire={
             {cost={{amount=5, token=LC.token.EXQUISITE_WOOD_CARVING}},
                 EN={vendor="Quartermaster (Riders of Rohan)"},

@@ -46,6 +46,7 @@ Use the following in-game coordinates as the centers of the Return and Journey s
 | Udûn Foothold | 255, 180 | 960, 240 |
 | Bâr Thorenion | 175, 280 | 895, 280 |
 | Camp of the Host | 155, 165 (anchor) | 865, 210 |
+| War-stead | — | 720, 225 |
 
 Round the Camp of the Host's Mordor marker placement one pixel south to prevent its click area from overlapping Haerondir's.
 
