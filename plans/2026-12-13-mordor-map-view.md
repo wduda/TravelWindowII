@@ -49,6 +49,8 @@ Use the following in-game coordinates as the centers of the Return and Journey s
 
 Round the Camp of the Host's Mordor marker placement one pixel south to prevent its click area from overlapping Haerondir's.
 
+Snap changed and newly added Gondor and Mordor map coordinates to a 5 px grid without changing existing placements. Place Haerondir one grid step north of the nearest grid position on Mordor to keep the 31 px shortcut frames clear of Camp of the Host.
+
 ## In-game acceptance checks
 
 - The six region buttons fit and switch to the correct maps in standard and minimized windows at supported scales. Mordor is fifth, between Gondor and Haradwaith. The current region button is disabled.
