@@ -792,7 +792,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Guide vers le Camp de l'armée", label="Camp de l'armée", zone="Les Landes désertiques"},
         ES={name="Guía al Campamento de la Hueste", label="Camp of the Host", zone="The Wastes"},
         RU={name="Путь в лагерь Воинства Запада", label="Лагерь Воинства Запада", zone="Гиблые земли"},
-        map={{MapType.GONDOR, 805, 170}},
+        map={{MapType.GONDOR, 811, 194}, {MapType.MORDOR, 101, 150}},
         overlap={"0x70047BF4"},
         acquire={
             {cost={{amount=40, token=LC.token.HOST_OF_WEST_SILVER_PIECE}},
@@ -2321,7 +2321,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Rassemblement : Camp de l'armée", label="Camp de l'armée", zone="Les Landes désertiques"},
         ES={name="Acantonarse en el Campamento de la Hueste", label="Camp of the Host", zone="The Wastes"},
         RU={name="Сбор в лагере Воинства Запада", label="Лагерь Воинства Запада", zone="Гиблые земли"},
-        map={{MapType.GONDOR, 805, 170}},
+        map={{MapType.GONDOR, 811, 194}, {MapType.MORDOR, 101, 150}},
         overlap={"0x70047BF4"},
         acquire={
             {cost={{amount=40, token=LC.token.HOST_OF_WEST_SILVER_PIECE}},
@@ -4861,7 +4861,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Retour au Camp de l'armée", label="Camp de l'armée", zone="Les Landes désertiques"},
         ES={name="Volver al Campamento de la Hueste", label="Camp of the Host", zone="The Wastes"},
         RU={name="Возвращение в лагерь Воинства Запада", label="Лагерь Воинства Запада", zone="Гиблые земли"},
-        map={{MapType.GONDOR, 775, 170}},
+        map={{MapType.GONDOR, 849, 194}, {MapType.MORDOR, 139, 150}},
         acquire={
             {cost={{amount=40, token=LC.token.HOST_OF_WEST_SILVER_PIECE}},
                 EN={vendor="Quartermaster (Host of the West)"},

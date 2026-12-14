@@ -494,7 +494,7 @@
     FR={label="Camp de l'armée", zone="Les Landes désertiques"}
     ES={label="Camp of the Host", zone="The Wastes"}
     RU={label="Лагерь Воинства Запада", zone="Гиблые земли"}
-    map=[{type="GONDOR", x=805, y=170}]
+    map=[{type="GONDOR", x=811, y=194}, {type="MORDOR", x=101, y=150}]
     overlap=["0x70047BF4"]
     level=105.3
 
@@ -1340,7 +1340,7 @@
     FR={label="Camp de l'armée", zone="Les Landes désertiques"}
     ES={label="Camp of the Host", zone="The Wastes"}
     RU={label="Лагерь Воинства Запада", zone="Гиблые земли"}
-    map=[{type="GONDOR", x=805, y=170}]
+    map=[{type="GONDOR", x=811, y=194}, {type="MORDOR", x=101, y=150}]
     overlap=["0x70047BF4"]
     level=105.3
 
@@ -2862,7 +2862,7 @@
     FR={label="Camp de l'armée", zone="Les Landes désertiques"}
     ES={label="Camp of the Host", zone="The Wastes"}
     RU={label="Лагерь Воинства Запада", zone="Гиблые земли"}
-    map=[{type="GONDOR", x=775, y=170}]
+    map=[{type="GONDOR", x=849, y=194}, {type="MORDOR", x=139, y=150}]
     level=105.3
 
 [[rep]]
