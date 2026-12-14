@@ -4,6 +4,13 @@
 
 ChangelogData = {
     {
+        version = "v4.13.0",
+        changes = {
+            "feat: added Mordor to Map View with travel skill markers and clickable routes to and from neighboring regions",
+            "fix: moved Draugardh travel markers off Gondor while showing Estolad Lân and Bâr Thorenion on both maps",
+        }
+    },
+    {
         version = "v4.12.1",
         changes = {
             "feat: updated travel skill data and translations for U50.1",

@@ -42,12 +42,10 @@ Travel Window II has two authors who develop it actively. If you can provide imp
 
 Version history:
 
-v4.12.1
+v4.13.0
 
-- feat: updated travel skill data and translations for U50.1
-- fix: corrected the Warden and Mariner skill assignments for Urotar
-- fix: completed German and French translations for U50.1 skills and barter data
-- fix: corrected German translations for Tírith Rhaw maps
+- feat: added Mordor to Map View with travel skill markers and clickable routes to and from neighboring regions
+- fix: moved Draugardh travel markers off Gondor while showing Estolad Lân and Bâr Thorenion on both maps
 
 Rest of changelog found [URL="https://github.com/wduda/TravelWindowII/blob/main/CHANGELOG.md"]here[/URL].
 
