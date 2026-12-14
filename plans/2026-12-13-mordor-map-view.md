@@ -33,6 +33,8 @@ The installed English client’s artwork and the LOTRO Companion [map links](htt
 | Kûs Chela | 827, 157 |
 | Urotar | 827, 172 |
 
+After comparison with the detailed Draugardh map, shift every variant of Kol Sákla 96 px east onto the far side of the lake, Urotar 16 px east, Kûs Chela 16 px west, and Dhol Têg 32 px west. Nudge Kûs Chela 12 px north as well so its class shortcut clears the Khos Ujir return shortcut. Retain the spacing between class and reputation variants. Revisit Udûn Foothold and Estolad Lân when their positions are verified in game.
+
 ## In-game acceptance checks
 
 - The six region buttons fit and switch to the correct maps in standard and minimized windows at supported scales. Mordor is fifth, between Gondor and Haradwaith. The current region button is disabled.
