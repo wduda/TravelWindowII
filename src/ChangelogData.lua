@@ -6,8 +6,10 @@ ChangelogData = {
     {
         version = "v4.13.0",
         changes = {
-            "feat: added Mordor to Map View with travel skill markers and clickable routes to and from neighboring regions",
-            "fix: moved Draugardh travel markers off Gondor while showing Estolad Lân and Bâr Thorenion on both maps",
+            "feat: added Mordor as the sixth Map View region, with its button between Gondor and Haradwaith",
+            "feat: added two-way links from Mordor to Gondor, Rohan, and Haradwaith, plus an exit from Mordor to Rhovanion",
+            "feat: added Mordor markers for seven destinations that also appear on Gondor, including after-battle Osgiliath and Camp of the Host",
+            "fix: removed Draugardh markers from Gondor and corrected travel marker positions on both maps",
         }
     },
     {
