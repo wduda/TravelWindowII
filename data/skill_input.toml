@@ -446,7 +446,7 @@
     FR={label="Camp militaire", zone="Lointain Anórien"}
     ES={label="War-stead", zone="Far Anórien"}
     RU={label="Лагерь Рохиррим", zone="Дальний Анориен"}
-    map=[{type="GONDOR", x=665, y=140}]
+    map=[{type="GONDOR", x=740, y=210}]
     overlap=["0x700459A9"]
     level=102
 
@@ -470,7 +470,7 @@
     FR={label="Osgiliath après la bataille", zone="Anórien"}
     ES={label="Osgiliath after-battle", zone="Anórien"}
     RU={label="Осгилиат (после битвы)", zone="Анориен"}
-    map=[{type="GONDOR", x=875, y=385}]
+    map=[{type="GONDOR", x=875, y=385}, {type="MORDOR", x=70, y=365}]
     overlap=["0x7004707D"]
     level=105.1
 
@@ -482,7 +482,7 @@
     FR={label="Henneth Annûn", zone="Ithilien"}
     ES={label="Henneth Annûn", zone="Ithilien"}
     RU={label="Хеннет Аннун", zone="Итилиен"}
-    map=[{type="GONDOR", x=855, y=335}]
+    map=[{type="GONDOR", x=805, y=240}, {type="MORDOR", x=100, y=195}]
     overlap=["0x70047080"]
     level=105.2
 
@@ -494,7 +494,7 @@
     FR={label="Camp de l'armée", zone="Les Landes désertiques"}
     ES={label="Camp of the Host", zone="The Wastes"}
     RU={label="Лагерь Воинства Запада", zone="Гиблые земли"}
-    map=[{type="GONDOR", x=805, y=170}]
+    map=[{type="GONDOR", x=810, y=195}, {type="MORDOR", x=100, y=150}]
     overlap=["0x70047BF4"]
     level=105.3
 
@@ -506,7 +506,7 @@
     FR={label="Haerondir", zone="Les Landes désertiques"}
     ES={label="Haerondir", zone="The Wastes"}
     RU={label="Хаэрондир", zone="Гиблые земли"}
-    map=[{type="GONDOR", x=855, y=100}]
+    map=[{type="GONDOR", x=900, y=160}, {type="MORDOR", x=120, y=115}]
     overlap=["0x70047C1B"]
     level=105.4
 
@@ -518,7 +518,7 @@
     FR={label="Fort d'Udûn", zone="Mordor"}
     ES={label="Udûn Foothold", zone="Mordor"}
     RU={label="Застава Удуна", zone="Мордор"}
-    map=[{type="GONDOR", x=925, y=230}]
+    map=[{type="GONDOR", x=905, y=225}, {type="MORDOR", x=200, y=165}]
     overlap=["0x7004AE1D"]
     level=106
 
@@ -590,7 +590,7 @@
     FR={label="Estolad Lân", zone="Imlad Morgul"}
     ES={label="Estolad Lân", zone="Imlad Morgul"}
     RU={label="Эстолад Лан", zone="Имлад Моргул"}
-    map=[{type="GONDOR", x=960, y=460}]
+    map=[{type="GONDOR", x=960, y=460}, {type="MORDOR", x=200, y=375}]
     overlap=["0x700551F8"]
     level=125
 
@@ -902,7 +902,7 @@
     FR={label="Khos Ujir", zone="Mordor"}
     ES={label="Khos Ujir", zone="Mordor"}
     RU={label="Khos Ujir", zone="Мордор"}
-    map=[{type="GONDOR", x=960, y=70}]
+    map=[{type="MORDOR", x=720, y=140}]
     overlap=["0x70076A0D"]
     level=151.11
 
@@ -914,7 +914,7 @@
     FR={label="Kol Sákla", zone="Mordor"}
     ES={label="Kol Sákla", zone="Mordor"}
     RU={label="Kol Sákla", zone="Мордор"}
-    map=[{type="GONDOR", x=960, y=100}]
+    map=[{type="MORDOR", x=930, y=195}]
     overlap=["0x70076A19"]
     level=151.12
 
@@ -926,7 +926,7 @@
     FR={label="Urotar", zone="Mordor"}
     ES={label="Urotar", zone="Mordor"}
     RU={label="Urotar", zone="Мордор"}
-    map=[{type="GONDOR", x=960, y=130}]
+    map=[{type="MORDOR", x=815, y=160}]
     overlap=["0x70076A34"]
     level=151.13
 
@@ -938,7 +938,7 @@
     FR={label="Kûs Chela", zone="Mordor"}
     ES={label="Kûs Chela", zone="Mordor"}
     RU={label="Kûs Chela", zone="Мордор"}
-    map=[{type="GONDOR", x=960, y=160}]
+    map=[{type="MORDOR", x=780, y=105}]
     overlap=["0x70076A22"]
     level=151.14
 
@@ -950,7 +950,7 @@
     FR={label="Dhol Têg", zone="Mordor"}
     ES={label="Dhol Têg", zone="Mordor"}
     RU={label="Dhol Têg", zone="Мордор"}
-    map=[{type="GONDOR", x=960, y=190}]
+    map=[{type="MORDOR", x=690, y=205}]
     overlap=["0x70076A10"]
     level=151.15
 
@@ -962,7 +962,7 @@
     FR={label="Khel Wêro", zone="Mordor"}
     ES={label="Khel Wêro", zone="Mordor"}
     RU={label="Khel Wêro", zone="Мордор"}
-    map=[{type="GONDOR", x=960, y=220}]
+    map=[{type="MORDOR", x=800, y=195}]
     overlap=["0x70076A26"]
     level=151.16
 
@@ -1292,7 +1292,7 @@
     FR={label="Camp militaire", zone="Lointain Anórien"}
     ES={label="War-stead", zone="Far Anórien"}
     RU={label="Лагерь Рохиррим", zone="Дальний Анориен"}
-    map=[{type="GONDOR", x=665, y=140}]
+    map=[{type="GONDOR", x=740, y=210}]
     overlap=["0x700459A9"]
     level=102
 
@@ -1316,7 +1316,7 @@
     FR={label="Osgiliath après la bataille", zone="Anórien"}
     ES={label="Osgiliath after-battle", zone="Anórien"}
     RU={label="Осгилиат (после битвы)", zone="Анориен"}
-    map=[{type="GONDOR", x=875, y=385}]
+    map=[{type="GONDOR", x=875, y=385}, {type="MORDOR", x=70, y=365}]
     overlap=["0x7004707D"]
     level=105.1
 
@@ -1328,7 +1328,7 @@
     FR={label="Henneth Annûn", zone="Ithilien"}
     ES={label="Henneth Annûn", zone="Ithilien"}
     RU={label="Хеннет Аннун", zone="Итилиен"}
-    map=[{type="GONDOR", x=855, y=335}]
+    map=[{type="GONDOR", x=805, y=240}, {type="MORDOR", x=100, y=195}]
     overlap=["0x70047080"]
     level=105.2
 
@@ -1340,7 +1340,7 @@
     FR={label="Camp de l'armée", zone="Les Landes désertiques"}
     ES={label="Camp of the Host", zone="The Wastes"}
     RU={label="Лагерь Воинства Запада", zone="Гиблые земли"}
-    map=[{type="GONDOR", x=805, y=170}]
+    map=[{type="GONDOR", x=810, y=195}, {type="MORDOR", x=100, y=150}]
     overlap=["0x70047BF4"]
     level=105.3
 
@@ -1352,7 +1352,7 @@
     FR={label="Haerondir", zone="Les Landes désertiques"}
     ES={label="Haerondir", zone="The Wastes"}
     RU={label="Хаэрондир", zone="Гиблые земли"}
-    map=[{type="GONDOR", x=855, y=100}]
+    map=[{type="GONDOR", x=900, y=160}, {type="MORDOR", x=120, y=115}]
     overlap=["0x70047C1B"]
     level=105.4
 
@@ -1364,7 +1364,7 @@
     FR={label="Fort d'Udûn", zone="Mordor"}
     ES={label="Udûn Foothold", zone="Mordor"}
     RU={label="Застава Удуна", zone="Мордор"}
-    map=[{type="GONDOR", x=925, y=230}]
+    map=[{type="GONDOR", x=905, y=225}, {type="MORDOR", x=200, y=165}]
     overlap=["0x7004AE1D"]
     level=106
 
@@ -1436,7 +1436,7 @@
     FR={label="Estolad Lân", zone="Imlad Morgul"}
     ES={label="Estolad Lân", zone="Imlad Morgul"}
     RU={label="Эстолад Лан", zone="Имлад Моргул"}
-    map=[{type="GONDOR", x=960, y=460}]
+    map=[{type="GONDOR", x=960, y=460}, {type="MORDOR", x=200, y=375}]
     overlap=["0x700551F8"]
     level=125
 
@@ -1748,7 +1748,7 @@
     FR={label="Khos Ujir", zone="Mordor"}
     ES={label="Khos Ujir", zone="Mordor"}
     RU={label="Khos Ujir", zone="Мордор"}
-    map=[{type="GONDOR", x=960, y=70}]
+    map=[{type="MORDOR", x=720, y=140}]
     overlap=["0x70076A0D"]
     level=151.11
 
@@ -1760,7 +1760,7 @@
     FR={label="Dhol Têg", zone="Mordor"}
     ES={label="Dhol Têg", zone="Mordor"}
     RU={label="Dhol Têg", zone="Мордор"}
-    map=[{type="GONDOR", x=960, y=190}]
+    map=[{type="MORDOR", x=690, y=205}]
     overlap=["0x70076A10"]
     level=151.12
 
@@ -1772,7 +1772,7 @@
     FR={label="Khel Wêro", zone="Mordor"}
     ES={label="Khel Wêro", zone="Mordor"}
     RU={label="Khel Wêro", zone="Мордор"}
-    map=[{type="GONDOR", x=960, y=220}]
+    map=[{type="MORDOR", x=800, y=195}]
     overlap=["0x70076A26"]
     level=151.13
 
@@ -1784,7 +1784,7 @@
     FR={label="Kûs Chela", zone="Mordor"}
     ES={label="Kûs Chela", zone="Mordor"}
     RU={label="Kûs Chela", zone="Мордор"}
-    map=[{type="GONDOR", x=960, y=160}]
+    map=[{type="MORDOR", x=780, y=105}]
     overlap=["0x70076A22"]
     level=151.14
 
@@ -1796,7 +1796,7 @@
     FR={label="Kol Sákla", zone="Mordor"}
     ES={label="Kol Sákla", zone="Mordor"}
     RU={label="Kol Sákla", zone="Мордор"}
-    map=[{type="GONDOR", x=960, y=100}]
+    map=[{type="MORDOR", x=930, y=195}]
     overlap=["0x70076A19"]
     level=151.16
 
@@ -1808,7 +1808,7 @@
     FR={label="Urotar", zone="Mordor"}
     ES={label="Urotar", zone="Mordor"}
     RU={label="Urotar", zone="Мордор"}
-    map=[{type="GONDOR", x=960, y=130}]
+    map=[{type="MORDOR", x=815, y=160}]
     overlap=["0x70076A34"]
     level=151.15
 
@@ -1946,7 +1946,7 @@
     FR={label="Osgiliath après la bataille", zone="Anórien"}
     ES={label="Osgiliath after-battle", zone="Anórien"}
     RU={label="Осгилиат (после битвы)", zone="Анориен"}
-    map=[{type="GONDOR", x=875, y=385}]
+    map=[{type="GONDOR", x=875, y=385}, {type="MORDOR", x=70, y=365}]
     overlap=["0x7004707D"]
     level=105.1
 
@@ -2138,7 +2138,7 @@
     FR={label="Khos Ujir", zone="Mordor"}
     ES={label="Khos Ujir", zone="Mordor"}
     RU={label="Khos Ujir", zone="Мордор"}
-    map=[{type="GONDOR", x=960, y=70}]
+    map=[{type="MORDOR", x=720, y=140}]
     overlap=["0x70076A0D"]
     level=151.11
 
@@ -2150,7 +2150,7 @@
     FR={label="Dhol Têg", zone="Mordor"}
     ES={label="Dhol Têg", zone="Mordor"}
     RU={label="Dhol Têg", zone="Мордор"}
-    map=[{type="GONDOR", x=960, y=190}]
+    map=[{type="MORDOR", x=690, y=205}]
     overlap=["0x70076A10"]
     level=151.12
 
@@ -2162,7 +2162,7 @@
     FR={label="Kûs Chela", zone="Mordor"}
     ES={label="Kûs Chela", zone="Mordor"}
     RU={label="Kûs Chela", zone="Мордор"}
-    map=[{type="GONDOR", x=960, y=160}]
+    map=[{type="MORDOR", x=780, y=105}]
     overlap=["0x70076A22"]
     level=151.13
 
@@ -2174,7 +2174,7 @@
     FR={label="Khel Wêro", zone="Mordor"}
     ES={label="Khel Wêro", zone="Mordor"}
     RU={label="Khel Wêro", zone="Мордор"}
-    map=[{type="GONDOR", x=960, y=220}]
+    map=[{type="MORDOR", x=800, y=195}]
     overlap=["0x70076A26"]
     level=151.14
 
@@ -2186,7 +2186,7 @@
     FR={label="Urotar", zone="Mordor"}
     ES={label="Urotar", zone="Mordor"}
     RU={label="Urotar", zone="Мордор"}
-    map=[{type="GONDOR", x=960, y=130}]
+    map=[{type="MORDOR", x=815, y=160}]
     overlap=["0x70076A34"]
     level=151.15
 
@@ -2818,7 +2818,7 @@
     FR={label="Camp militaire", zone="Lointain Anórien"}
     ES={label="War-stead", zone="Far Anórien"}
     RU={label="Военный лагерь Рохиррим", zone="Дальний Анориен"}
-    map=[{type="GONDOR", x=635, y=140}]
+    map=[{type="GONDOR", x=705, y=210}]
     level=102
 
 [[rep]]
@@ -2840,7 +2840,7 @@
     FR={label="Osgiliath après la bataille", zone="Anórien"}
     ES={label="Osgiliath after-battle", zone="Anórien"}
     RU={label="Осгилиат (после битвы)", zone="Анориен"}
-    map=[{type="GONDOR", x=845, y=385}]
+    map=[{type="GONDOR", x=845, y=385}, {type="MORDOR", x=110, y=365}]
     level=105.1
 
 [[rep]]
@@ -2851,7 +2851,7 @@
     FR={label="Henneth Annûn", zone="Ithilien"}
     ES={label="Henneth Annûn", zone="Ithilien"}
     RU={label="Хеннет Аннун", zone="Итилиен"}
-    map=[{type="GONDOR", x=825, y=335}]
+    map=[{type="GONDOR", x=845, y=240}, {type="MORDOR", x=140, y=195}]
     level=105.2
 
 [[rep]]
@@ -2862,7 +2862,7 @@
     FR={label="Camp de l'armée", zone="Les Landes désertiques"}
     ES={label="Camp of the Host", zone="The Wastes"}
     RU={label="Лагерь Воинства Запада", zone="Гиблые земли"}
-    map=[{type="GONDOR", x=775, y=170}]
+    map=[{type="GONDOR", x=850, y=195}, {type="MORDOR", x=140, y=150}]
     level=105.3
 
 [[rep]]
@@ -2873,7 +2873,7 @@
     FR={label="Haerondir", zone="Les Landes désertiques"}
     ES={label="Haerondir", zone="The Wastes"}
     RU={label="Хаэрондир", zone="Гиблые земли"}
-    map=[{type="GONDOR", x=825, y=100}]
+    map=[{type="GONDOR", x=865, y=160}, {type="MORDOR", x=160, y=115}]
     level=105.4
 
 [[rep]]
@@ -2884,7 +2884,7 @@
     FR={label="Fort d'Udûn", zone="Mordor"}
     ES={label="Udûn Foothold", zone="Mordor"}
     RU={label="Застава Удуна", zone="Мордор"}
-    map=[{type="GONDOR", x=895, y=230}]
+    map=[{type="GONDOR", x=945, y=225}, {type="MORDOR", x=240, y=165}]
     level=106
 
 [[rep]]
@@ -2928,7 +2928,7 @@
     FR={label="Bâr Thorenion", tag="Quête", zone="Ithilien"}
     ES={label="Bâr Thorenion", tag="Quest", zone="Ithilien"}
     RU={label="Бар Торенион", tag="Задание", zone="Итилиен"}
-    map=[{type="GONDOR", x=965, y=370}]
+    map=[{type="GONDOR", x=880, y=265}, {type="MORDOR", x=160, y=265}]
     level=110.3
 
 [[rep]]
@@ -2994,7 +2994,7 @@
     FR={label="Estolad Lân", zone="Imlad Morgul"}
     ES={label="Estolad Lân", zone="Imlad Morgul"}
     RU={label="Эстолад Лан", zone="Имлад Моргул"}
-    map=[{type="GONDOR", x=930, y=460}]
+    map=[{type="GONDOR", x=930, y=460}, {type="MORDOR", x=240, y=375}]
     level=125
 
 [[rep]]
@@ -3313,7 +3313,7 @@
     FR={label="Khos Ujir", zone="Mordor"}
     ES={label="Khos Ujir", zone="Mordor"}
     RU={label="Khos Ujir", zone="Мордор"}
-    map=[{type="GONDOR", x=990, y=70}]
+    map=[{type="MORDOR", x=760, y=140}]
     level=151.11
 
 [[rep]]
@@ -3324,7 +3324,7 @@
     FR={label="Dhol Têg", zone="Mordor"}
     ES={label="Dhol Têg", zone="Mordor"}
     RU={label="Dhol Têg", zone="Мордор"}
-    map=[{type="GONDOR", x=990, y=190}]
+    map=[{type="MORDOR", x=730, y=205}]
     level=151.12
 
 [[rep]]
@@ -3335,7 +3335,7 @@
     FR={label="Kol Sákla", zone="Mordor"}
     ES={label="Kol Sákla", zone="Mordor"}
     RU={label="Kol Sákla", zone="Мордор"}
-    map=[{type="GONDOR", x=990, y=100}]
+    map=[{type="MORDOR", x=930, y=235}]
     level=151.13
 
 [[rep]]
@@ -3346,7 +3346,7 @@
     FR={label="Kûs Chela", zone="Mordor"}
     ES={label="Kûs Chela", zone="Mordor"}
     RU={label="Kûs Chela", zone="Мордор"}
-    map=[{type="GONDOR", x=990, y=160}]
+    map=[{type="MORDOR", x=820, y=105}]
     level=151.14
 
 [[rep]]
@@ -3357,7 +3357,7 @@
     FR={label="Khel Wêro", zone="Mordor"}
     ES={label="Khel Wêro", zone="Mordor"}
     RU={label="Khel Wêro", zone="Мордор"}
-    map=[{type="GONDOR", x=990, y=220}]
+    map=[{type="MORDOR", x=800, y=235}]
     level=151.15
 
 [[rep]]
@@ -3368,7 +3368,7 @@
     FR={label="Urotar", zone="Mordor"}
     ES={label="Urotar", zone="Mordor"}
     RU={label="Urotar", zone="Мордор"}
-    map=[{type="GONDOR", x=990, y=130}]
+    map=[{type="MORDOR", x=850, y=160}]
     level=151.16
 
 [[creep]]

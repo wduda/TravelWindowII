@@ -10,6 +10,7 @@ MapType = {
     ROHAN = 5,
     GONDOR = 6,
     HARADWAITH = 7,
+    MORDOR = 8,
 }
 
 -- Tab/Mode type enumeration (global, used by TravelWindow, OptionsPanel, SettingsMenu)

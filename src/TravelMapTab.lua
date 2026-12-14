@@ -55,7 +55,7 @@ local REGION_HOTSPOTS = {
             toRegion = MapType.ROHAN,
             x = 275,
             y = 688,
-            w = 425,
+            w = 235,
             h = 70,
             cx = 310,
             cy = 720,
@@ -90,13 +90,13 @@ local REGION_HOTSPOTS = {
             cy = 705,
         },
         {
-            toRegion = MapType.GONDOR,
+            toRegion = MapType.MORDOR,
             x = 830,
             y = 510,
             w = 194,
             h = 120,
-            cx = 950,
-            cy = 590,
+            cx = 952,
+            cy = 598,
         },
     },
     [MapType.GONDOR] = {
@@ -110,6 +110,15 @@ local REGION_HOTSPOTS = {
             cy = 80,
         },
         {
+            toRegion = MapType.MORDOR,
+            x = 899,
+            y = 330,
+            w = 95,
+            h = 40,
+            cx = 946,
+            cy = 362,
+        },
+        {
             toRegion = MapType.HARADWAITH,
             x = 540,
             y = 680,
@@ -117,6 +126,44 @@ local REGION_HOTSPOTS = {
             h = 70,
             cx = 790,
             cy = 710,
+        },
+    },
+    [MapType.MORDOR] = {
+        {
+            toRegion = MapType.ROHAN,
+            x = 38,
+            y = 44,
+            w = 94,
+            h = 55,
+            cx = 83,
+            cy = 70,
+        },
+        {
+            toRegion = MapType.RHOVANION,
+            x = 317,
+            y = 30,
+            w = 117,
+            h = 57,
+            cx = 375,
+            cy = 56,
+        },
+        {
+            toRegion = MapType.GONDOR,
+            x = 32,
+            y = 264,
+            w = 101,
+            h = 51,
+            cx = 81,
+            cy = 287,
+        },
+        {
+            toRegion = MapType.HARADWAITH,
+            x = 90,
+            y = 678,
+            w = 640,
+            h = 78,
+            cx = 550,
+            cy = 727,
         },
     },
     [MapType.HARADWAITH] = {
@@ -130,13 +177,13 @@ local REGION_HOTSPOTS = {
             cy = 55,
         },
         {
-            toRegion = MapType.GONDOR,
+            toRegion = MapType.MORDOR,
             x = 815,
             y = 15,
             w = 175,
             h = 75,
-            cx = 880,
-            cy = 55,
+            cx = 887,
+            cy = 66,
         },
     },
 }
@@ -147,6 +194,7 @@ local REGION_LABEL_KEY_BY_TYPE = {
     [MapType.ROHAN] = "rohanMapName",
     [MapType.GONDOR] = "gondorMapName",
     [MapType.HARADWAITH] = "haradwaithMapName",
+    [MapType.MORDOR] = "mordorMapName",
 }
 
 function TravelMapTab:Constructor(toplevel)
@@ -157,7 +205,6 @@ function TravelMapTab:Constructor(toplevel)
 
     -- Map configuration
     local isMinWindow = self.parent.isMinWindow
-    local buttonWidth = 195
     local buttonHeight = 25
     self.mapWidth = 1024
     self.mapHeight = 768
@@ -185,7 +232,8 @@ function TravelMapTab:Constructor(toplevel)
             MapType.RHOVANION,
             MapType.ROHAN,
             MapType.GONDOR,
-            MapType.HARADWAITH
+            MapType.MORDOR,
+            MapType.HARADWAITH,
         }
     end
 
@@ -271,26 +319,17 @@ function TravelMapTab:Constructor(toplevel)
             self.parent:UpdateSettings();
         end
 
-        -- Create 5 region buttons for direct access
+        -- Create region buttons for direct access
         self.regionButtons = {}
 
-        -- Button configurations: {region, labelKey}
-        local buttonConfigs = {
-            {MapType.ERIADOR, "eriadorMapName"},
-            {MapType.RHOVANION, "rhovanionMapName"},
-            {MapType.ROHAN, "rohanMapName"},
-            {MapType.GONDOR, "gondorMapName"},
-            {MapType.HARADWAITH, "haradwaithMapName"}
-        }
-
-        for i, config in ipairs(buttonConfigs) do
+        for i, region in ipairs(self.regions) do
             local button = Turbine.UI.Lotro.Button()
             button:SetParent(self.navPanel)
-            button:SetSize(buttonWidth, buttonHeight)
-            button:SetText(LC[config[2]])
-            button.region = config[1]
+            button:SetHeight(buttonHeight)
+            button:SetText(self:GetRegionDisplayName(region))
+            button.region = region
             button.Click = function()
-                self:SwitchRegion(config[1])
+                self:SwitchRegion(region)
             end
             self.regionButtons[i] = button
         end
@@ -333,13 +372,17 @@ function TravelMapTab:LoadMap()
         self.mapLabel:SetBackground(0x41154336)
     elseif self.currentRegion == MapType.HARADWAITH then
         self.mapLabel:SetBackground(0x4124BCD0)
+    elseif self.currentRegion == MapType.MORDOR then
+        self.mapLabel:SetBackground(0x411A4333)
     elseif self.currentRegion == MapType.CREEPS then
         self.mapLabel:SetBackground(0x41008133)
     end
 
     self.mapLabel:SetStretchMode(1)
     self.mapLabel:AttachEdges(GetStandardEdges())
-    self:RebuildRegionHotspots()
+    if self.tabId ~= nil then
+        self:RebuildRegionHotspots()
+    end
     self:UpdateDebugLabelVisibility()
 
     -- disable current region button
@@ -569,9 +612,16 @@ function TravelMapTab:UpdateMapSize(width, height)
     local mapW = width - self.navOffsetX - self.navOffsetW
     local mapH = height - self.navPanelHeight
     self.mapLabel:SetStretchMode(nil)
-    self.mapLabel:SetSize(1024, 768)
+    self.mapLabel:SetSize(self.mapWidth, self.mapHeight)
     self.mapLabel:SetStretchMode(1)
+    self.mapLabel:AttachEdges(GetStandardEdges())
     self.mapLabel:SetSize(mapW, mapH)
+
+    -- The constructor runs before the tab is mounted. Refresh the hotspot hitboxes
+    -- after the mounted map's stretch mode and size have been set.
+    if self.tabId ~= nil then
+        self:RebuildRegionHotspots()
+    end
 end
 
 function TravelMapTab:UpdateNavPanelLayout(width, height)
@@ -580,15 +630,20 @@ function TravelMapTab:UpdateNavPanelLayout(width, height)
     end
 
     local navPanelH = height - self.navPanelHeight
+    local panelWidth = width - self.navOffsetW
     self.navPanel:SetPosition(self.navOffsetX, navPanelH)
-    self.navPanel:SetSize(width - self.navOffsetW, self.navPanelHeight)
+    self.navPanel:SetSize(panelWidth, self.navPanelHeight)
 
-    local navBtnW = self.regionButtons[1]:GetWidth()
+    local buttonCount = #self.regionButtons
     local spacing = 5
-    local totalWidth = (navBtnW * 5) + (spacing * 4)
-    local startX = (width - self.navOffsetW - totalWidth) / 2
+    local totalSpacing = spacing * (buttonCount - 1)
+    local rowWidth = math.min(panelWidth, self.mapWidth)
+    local buttonWidth = math.max(1, math.floor((rowWidth - totalSpacing) / buttonCount))
+    local totalWidth = buttonWidth * buttonCount + totalSpacing
+    local startX = math.floor((panelWidth - totalWidth) / 2)
     for i, btn in ipairs(self.regionButtons) do
-        local posX = startX + ((i - 1) * (navBtnW + spacing))
+        local posX = startX + (i - 1) * (buttonWidth + spacing)
+        btn:SetWidth(buttonWidth)
         btn:SetPosition(posX, 7)
     end
 

@@ -4,6 +4,14 @@
 
 ChangelogData = {
     {
+        version = "v4.13.0",
+        changes = {
+            "feat: added Mordor as the sixth Map View region, with its button between Gondor and Haradwaith",
+            "feat: arranged markers on Gondor and Mordor map view to accurately depict their geographical locations for all classes",
+            "fix: Map View hotspots respond immediately after plugin load",
+        }
+    },
+    {
         version = "v4.12.1",
         changes = {
             "feat: updated travel skill data and translations for U50.1",

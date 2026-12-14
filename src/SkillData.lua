@@ -706,7 +706,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Guide pour se rendre au camp militaire", label="Camp militaire", zone="Lointain Anórien"},
         ES={name="Guía al campamento de guerra", label="War-stead", zone="Far Anórien"},
         RU={name="Путь в военный лагерь Рохиррим", label="Лагерь Рохиррим", zone="Дальний Анориен"},
-        map={{MapType.GONDOR, 665, 140}},
+        map={{MapType.GONDOR, 740, 210}},
         overlap={"0x700459A9"},
         acquire={
             {cost={{amount=5, token=LC.token.EXQUISITE_WOOD_CARVING}},
@@ -752,7 +752,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Guide vers Osgiliath après la bataille", label="Osgiliath après la bataille", zone="Anórien"},
         ES={name="Guía a Osgiliath después de la batalla", label="Osgiliath after-battle", zone="Anórien"},
         RU={name="Путь в Осгилиат (после битвы)", label="Осгилиат (после битвы)", zone="Анориен"},
-        map={{MapType.GONDOR, 875, 385}},
+        map={{MapType.GONDOR, 875, 385}, {MapType.MORDOR, 70, 365}},
         overlap={"0x7004707D"},
         acquire={
             {cost={{amount=20, token=LC.token.HOST_OF_WEST_SILVER_PIECE}},
@@ -772,7 +772,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Guide vers Henneth Annûn", label="Henneth Annûn", zone="Ithilien"},
         ES={name="Guía a Henneth Annûn", label="Henneth Annûn", zone="Ithilien"},
         RU={name="Путь в Хеннет Аннун", label="Хеннет Аннун", zone="Итилиен"},
-        map={{MapType.GONDOR, 855, 335}},
+        map={{MapType.GONDOR, 805, 240}, {MapType.MORDOR, 100, 195}},
         overlap={"0x70047080"},
         acquire={
             {cost={{amount=20, token=LC.token.HOST_OF_WEST_SILVER_PIECE}},
@@ -792,7 +792,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Guide vers le Camp de l'armée", label="Camp de l'armée", zone="Les Landes désertiques"},
         ES={name="Guía al Campamento de la Hueste", label="Camp of the Host", zone="The Wastes"},
         RU={name="Путь в лагерь Воинства Запада", label="Лагерь Воинства Запада", zone="Гиблые земли"},
-        map={{MapType.GONDOR, 805, 170}},
+        map={{MapType.GONDOR, 810, 195}, {MapType.MORDOR, 100, 150}},
         overlap={"0x70047BF4"},
         acquire={
             {cost={{amount=40, token=LC.token.HOST_OF_WEST_SILVER_PIECE}},
@@ -812,7 +812,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Guide vers Haerondir", label="Haerondir", zone="Les Landes désertiques"},
         ES={name="Guía a Haerondir", label="Haerondir", zone="The Wastes"},
         RU={name="Путь в Хаэрондир", label="Хаэрондир", zone="Гиблые земли"},
-        map={{MapType.GONDOR, 855, 100}},
+        map={{MapType.GONDOR, 900, 160}, {MapType.MORDOR, 120, 115}},
         overlap={"0x70047C1B"},
         acquire={
             {cost={{amount=40, token=LC.token.HOST_OF_WEST_SILVER_PIECE}},
@@ -832,7 +832,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Guide vers le fort d'Udûn", label="Fort d'Udûn", zone="Mordor"},
         ES={name="Guía a la base de Udûn", label="Udûn Foothold", zone="Mordor"},
         RU={name="Путь на заставу Удуна", label="Застава Удуна", zone="Мордор"},
-        map={{MapType.GONDOR, 925, 230}},
+        map={{MapType.GONDOR, 905, 225}, {MapType.MORDOR, 200, 165}},
         overlap={"0x7004AE1D"},
         acquire={
             {cost={{amount=10, token=LC.token.SILVER_SIGNET_OF_THANDRIM}},
@@ -976,7 +976,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Guide vers Estolad Lân", label="Estolad Lân", zone="Imlad Morgul"},
         ES={name="Guiar a Estolad Lân", label="Estolad Lân", zone="Imlad Morgul"},
         RU={name="Путь в Эстолад Лан", label="Эстолад Лан", zone="Имлад Моргул"},
-        map={{MapType.GONDOR, 960, 460}},
+        map={{MapType.GONDOR, 960, 460}, {MapType.MORDOR, 200, 375}},
         overlap={"0x700551F8"},
         acquire={
             {cost={{amount=20, token=LC.token.SIGIL_OF_IMLAD_ITHIL}},
@@ -1565,7 +1565,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Guide vers Khos Ujir", label="Khos Ujir", zone="Mordor"},
         ES={name="Guide to Khos Ujir", label="Khos Ujir", zone="Mordor"},
         RU={name="Guide to Khos Ujir", label="Khos Ujir", zone="Мордор"},
-        map={{MapType.GONDOR, 960, 70}},
+        map={{MapType.MORDOR, 720, 140}},
         overlap={"0x70076A0D"},
         acquire={
             {cost={{amount=10, token=LC.token.TETIKIR_GUSHOKH}},
@@ -1585,7 +1585,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Guide vers Kol Sakla", label="Kol Sákla", zone="Mordor"},
         ES={name="Guide to Kol Sákla", label="Kol Sákla", zone="Mordor"},
         RU={name="Guide to Kol Sákla", label="Kol Sákla", zone="Мордор"},
-        map={{MapType.GONDOR, 960, 100}},
+        map={{MapType.MORDOR, 930, 195}},
         overlap={"0x70076A19"},
         acquire={
             {cost={{amount=15, token=LC.token.TETIKIR_GUSHOKH}},
@@ -1611,7 +1611,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Guide vers Urotar", label="Urotar", zone="Mordor"},
         ES={name="Guide to Urotar", label="Urotar", zone="Mordor"},
         RU={name="Guide to Urotar", label="Urotar", zone="Мордор"},
-        map={{MapType.GONDOR, 960, 130}},
+        map={{MapType.MORDOR, 815, 160}},
         overlap={"0x70076A34"},
         acquire={
             {cost={{amount=15, token=LC.token.TETIKIR_GUSHOKH}},
@@ -1631,7 +1631,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Guide vers Kûs Chela", label="Kûs Chela", zone="Mordor"},
         ES={name="Guide to Kûs Chela", label="Kûs Chela", zone="Mordor"},
         RU={name="Guide to Kûs Chela", label="Kûs Chela", zone="Мордор"},
-        map={{MapType.GONDOR, 960, 160}},
+        map={{MapType.MORDOR, 780, 105}},
         overlap={"0x70076A22"},
         acquire={
             {cost={{amount=15, token=LC.token.TETIKIR_GUSHOKH}},
@@ -1651,7 +1651,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Guide vers Dhol Têg", label="Dhol Têg", zone="Mordor"},
         ES={name="Guide to Dhol Têg", label="Dhol Têg", zone="Mordor"},
         RU={name="Guide to Dhol Têg", label="Dhol Têg", zone="Мордор"},
-        map={{MapType.GONDOR, 960, 190}},
+        map={{MapType.MORDOR, 690, 205}},
         overlap={"0x70076A10"},
         acquire={
             {cost={{amount=15, token=LC.token.TETIKIR_GUSHOKH}},
@@ -1671,7 +1671,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Guide vers Khel Wêro", label="Khel Wêro", zone="Mordor"},
         ES={name="Guide to Khel Wêro", label="Khel Wêro", zone="Mordor"},
         RU={name="Guide to Khel Wêro", label="Khel Wêro", zone="Мордор"},
-        map={{MapType.GONDOR, 960, 220}},
+        map={{MapType.MORDOR, 800, 195}},
         overlap={"0x70076A26"},
         acquire={
             {cost={{amount=10, token=LC.token.TETIKIR_GUSHOKH}},
@@ -2235,7 +2235,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Rassemblement : Camp militaire", label="Camp militaire", zone="Lointain Anórien"},
         ES={name="Acantonarse en el campamento de guerra", label="War-stead", zone="Far Anórien"},
         RU={name="Сбор в военном лагере Рохиррим", label="Лагерь Рохиррим", zone="Дальний Анориен"},
-        map={{MapType.GONDOR, 665, 140}},
+        map={{MapType.GONDOR, 740, 210}},
         overlap={"0x700459A9"},
         acquire={
             {cost={{amount=5, token=LC.token.EXQUISITE_WOOD_CARVING}},
@@ -2281,7 +2281,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Rassemblement : Osgiliath après la bataille", label="Osgiliath après la bataille", zone="Anórien"},
         ES={name="Acantonarse en Osgiliath después de la batalla", label="Osgiliath after-battle", zone="Anórien"},
         RU={name="Сбор в Осгилиате (после битвы)", label="Осгилиат (после битвы)", zone="Анориен"},
-        map={{MapType.GONDOR, 875, 385}},
+        map={{MapType.GONDOR, 875, 385}, {MapType.MORDOR, 70, 365}},
         overlap={"0x7004707D"},
         acquire={
             {cost={{amount=20, token=LC.token.HOST_OF_WEST_SILVER_PIECE}},
@@ -2301,7 +2301,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Rassemblement : Henneth Annûn", label="Henneth Annûn", zone="Ithilien"},
         ES={name="Acantonarse en Henneth Annûn", label="Henneth Annûn", zone="Ithilien"},
         RU={name="Сбор в Хеннет Аннун", label="Хеннет Аннун", zone="Итилиен"},
-        map={{MapType.GONDOR, 855, 335}},
+        map={{MapType.GONDOR, 805, 240}, {MapType.MORDOR, 100, 195}},
         overlap={"0x70047080"},
         acquire={
             {cost={{amount=20, token=LC.token.HOST_OF_WEST_SILVER_PIECE}},
@@ -2321,7 +2321,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Rassemblement : Camp de l'armée", label="Camp de l'armée", zone="Les Landes désertiques"},
         ES={name="Acantonarse en el Campamento de la Hueste", label="Camp of the Host", zone="The Wastes"},
         RU={name="Сбор в лагере Воинства Запада", label="Лагерь Воинства Запада", zone="Гиблые земли"},
-        map={{MapType.GONDOR, 805, 170}},
+        map={{MapType.GONDOR, 810, 195}, {MapType.MORDOR, 100, 150}},
         overlap={"0x70047BF4"},
         acquire={
             {cost={{amount=40, token=LC.token.HOST_OF_WEST_SILVER_PIECE}},
@@ -2341,7 +2341,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Rassemblement : Haerondir", label="Haerondir", zone="Les Landes désertiques"},
         ES={name="Acantonarse en Haerondir", label="Haerondir", zone="The Wastes"},
         RU={name="Сбор в Хаэрондире", label="Хаэрондир", zone="Гиблые земли"},
-        map={{MapType.GONDOR, 855, 100}},
+        map={{MapType.GONDOR, 900, 160}, {MapType.MORDOR, 120, 115}},
         overlap={"0x70047C1B"},
         acquire={
             {cost={{amount=40, token=LC.token.HOST_OF_WEST_SILVER_PIECE}},
@@ -2361,7 +2361,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Rassemblement : Le fort d'Udûn", label="Fort d'Udûn", zone="Mordor"},
         ES={name="Acantonarse en la base de Udûn", label="Udûn Foothold", zone="Mordor"},
         RU={name="Сбор на заставе Удуна", label="Застава Удуна", zone="Мордор"},
-        map={{MapType.GONDOR, 925, 230}},
+        map={{MapType.GONDOR, 905, 225}, {MapType.MORDOR, 200, 165}},
         overlap={"0x7004AE1D"},
         acquire={
             {cost={{amount=10, token=LC.token.SILVER_SIGNET_OF_THANDRIM}},
@@ -2505,7 +2505,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Rassemblement : Estolad Lân", label="Estolad Lân", zone="Imlad Morgul"},
         ES={name="Acantonarse en Estolad Lân", label="Estolad Lân", zone="Imlad Morgul"},
         RU={name="Сбор в Эстолад Лане", label="Эстолад Лан", zone="Имлад Моргул"},
-        map={{MapType.GONDOR, 960, 460}},
+        map={{MapType.GONDOR, 960, 460}, {MapType.MORDOR, 200, 375}},
         overlap={"0x700551F8"},
         acquire={
             {cost={{amount=20, token=LC.token.SIGIL_OF_IMLAD_ITHIL}},
@@ -3094,7 +3094,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Rassemblement à Khos Ujir", label="Khos Ujir", zone="Mordor"},
         ES={name="Muster at Khos Ujir", label="Khos Ujir", zone="Mordor"},
         RU={name="Muster at Khos Ujir", label="Khos Ujir", zone="Мордор"},
-        map={{MapType.GONDOR, 960, 70}},
+        map={{MapType.MORDOR, 720, 140}},
         overlap={"0x70076A0D"},
         acquire={
             {cost={{amount=10, token=LC.token.TETIKIR_GUSHOKH}},
@@ -3114,7 +3114,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Rassemblement à Dhol Têg", label="Dhol Têg", zone="Mordor"},
         ES={name="Muster at Dhol Têg", label="Dhol Têg", zone="Mordor"},
         RU={name="Muster at Dhol Têg", label="Dhol Têg", zone="Мордор"},
-        map={{MapType.GONDOR, 960, 190}},
+        map={{MapType.MORDOR, 690, 205}},
         overlap={"0x70076A10"},
         acquire={
             {cost={{amount=15, token=LC.token.TETIKIR_GUSHOKH}},
@@ -3134,7 +3134,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Rassemblement à Khel Wêro", label="Khel Wêro", zone="Mordor"},
         ES={name="Muster at Khel Wêro", label="Khel Wêro", zone="Mordor"},
         RU={name="Muster at Khel Wêro", label="Khel Wêro", zone="Мордор"},
-        map={{MapType.GONDOR, 960, 220}},
+        map={{MapType.MORDOR, 800, 195}},
         overlap={"0x70076A26"},
         acquire={
             {cost={{amount=10, token=LC.token.TETIKIR_GUSHOKH}},
@@ -3154,7 +3154,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Rassemblement à Kûs Chela", label="Kûs Chela", zone="Mordor"},
         ES={name="Muster at Kûs Chela", label="Kûs Chela", zone="Mordor"},
         RU={name="Muster at Kûs Chela", label="Kûs Chela", zone="Мордор"},
-        map={{MapType.GONDOR, 960, 160}},
+        map={{MapType.MORDOR, 780, 105}},
         overlap={"0x70076A22"},
         acquire={
             {cost={{amount=15, token=LC.token.TETIKIR_GUSHOKH}},
@@ -3174,7 +3174,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Rassemblement à Kol Sakla", label="Kol Sákla", zone="Mordor"},
         ES={name="Muster at Kol Sákla", label="Kol Sákla", zone="Mordor"},
         RU={name="Muster at Kol Sákla", label="Kol Sákla", zone="Мордор"},
-        map={{MapType.GONDOR, 960, 100}},
+        map={{MapType.MORDOR, 930, 195}},
         overlap={"0x70076A19"},
         acquire={
             {cost={{amount=15, token=LC.token.TETIKIR_GUSHOKH}},
@@ -3200,7 +3200,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Rassemblement à Urotar", label="Urotar", zone="Mordor"},
         ES={name="Muster at Urotar", label="Urotar", zone="Mordor"},
         RU={name="Muster at Urotar", label="Urotar", zone="Мордор"},
-        map={{MapType.GONDOR, 960, 130}},
+        map={{MapType.MORDOR, 815, 160}},
         overlap={"0x70076A34"},
         acquire={
             {cost={{amount=15, token=LC.token.TETIKIR_GUSHOKH}},
@@ -3401,7 +3401,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Naviguer vers Osgiliath après la bataille", label="Osgiliath après la bataille", zone="Anórien"},
         ES={name="Navegar a Osgiliath después de la batalla", label="Osgiliath after-battle", zone="Anórien"},
         RU={name="Отплытие в Осгилиат (после битвы)", label="Осгилиат (после битвы)", zone="Анориен"},
-        map={{MapType.GONDOR, 875, 385}},
+        map={{MapType.GONDOR, 875, 385}, {MapType.MORDOR, 70, 365}},
         overlap={"0x7004707D"},
         acquire={
             {cost={{amount=20, token=LC.token.HOST_OF_WEST_SILVER_PIECE}},
@@ -3757,7 +3757,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Voyage rapide jusqu'à Khos Ujir", label="Khos Ujir", zone="Mordor"},
         ES={name="Sail to Khos Ujir", label="Khos Ujir", zone="Mordor"},
         RU={name="Sail to Khos Ujir", label="Khos Ujir", zone="Мордор"},
-        map={{MapType.GONDOR, 960, 70}},
+        map={{MapType.MORDOR, 720, 140}},
         overlap={"0x70076A0D"},
         acquire={
             {cost={{amount=10, token=LC.token.TETIKIR_GUSHOKH}},
@@ -3777,7 +3777,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Voyage rapide jusqu'à Dhol Têg", label="Dhol Têg", zone="Mordor"},
         ES={name="Sail to Dhol Têg", label="Dhol Têg", zone="Mordor"},
         RU={name="Sail to Dhol Têg", label="Dhol Têg", zone="Мордор"},
-        map={{MapType.GONDOR, 960, 190}},
+        map={{MapType.MORDOR, 690, 205}},
         overlap={"0x70076A10"},
         acquire={
             {cost={{amount=15, token=LC.token.TETIKIR_GUSHOKH}},
@@ -3797,7 +3797,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Voyage rapide jusqu'à Kûs Chela", label="Kûs Chela", zone="Mordor"},
         ES={name="Sail to Kûs Chela", label="Kûs Chela", zone="Mordor"},
         RU={name="Sail to Kûs Chela", label="Kûs Chela", zone="Мордор"},
-        map={{MapType.GONDOR, 960, 160}},
+        map={{MapType.MORDOR, 780, 105}},
         overlap={"0x70076A22"},
         acquire={
             {cost={{amount=15, token=LC.token.TETIKIR_GUSHOKH}},
@@ -3817,7 +3817,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Voyage rapide jusqu'à Khel Wêro", label="Khel Wêro", zone="Mordor"},
         ES={name="Sail to Khel Wêro", label="Khel Wêro", zone="Mordor"},
         RU={name="Sail to Khel Wêro", label="Khel Wêro", zone="Мордор"},
-        map={{MapType.GONDOR, 960, 220}},
+        map={{MapType.MORDOR, 800, 195}},
         overlap={"0x70076A26"},
         acquire={
             {cost={{amount=10, token=LC.token.TETIKIR_GUSHOKH}},
@@ -3837,7 +3837,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Voyage rapide vers Urotar", label="Urotar", zone="Mordor"},
         ES={name="Sail to Urotar", label="Urotar", zone="Mordor"},
         RU={name="Sail to Urotar", label="Urotar", zone="Мордор"},
-        map={{MapType.GONDOR, 960, 130}},
+        map={{MapType.MORDOR, 815, 160}},
         overlap={"0x70076A34"},
         acquire={
             {cost={{amount=15, token=LC.token.TETIKIR_GUSHOKH}},
@@ -4779,7 +4779,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Retour au camp militaire", label="Camp militaire", zone="Lointain Anórien"},
         ES={name="Volver al campamento de guerra", label="War-stead", zone="Far Anórien"},
         RU={name="Возвращение в военный лагерь Рохиррим", label="Военный лагерь Рохиррим", zone="Дальний Анориен"},
-        map={{MapType.GONDOR, 635, 140}},
+        map={{MapType.GONDOR, 705, 210}},
         acquire={
             {cost={{amount=5, token=LC.token.EXQUISITE_WOOD_CARVING}},
                 EN={vendor="Quartermaster (Riders of Rohan)"},
@@ -4823,7 +4823,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Retour à Osgiliath après la bataille", label="Osgiliath après la bataille", zone="Anórien"},
         ES={name="Volver a Osgiliath después de la batalla", label="Osgiliath after-battle", zone="Anórien"},
         RU={name="Возвращение в Осгилиат (после битвы)", label="Осгилиат (после битвы)", zone="Анориен"},
-        map={{MapType.GONDOR, 845, 385}},
+        map={{MapType.GONDOR, 845, 385}, {MapType.MORDOR, 110, 365}},
         acquire={
             {cost={{amount=20, token=LC.token.HOST_OF_WEST_SILVER_PIECE}},
                 EN={vendor="Quartermaster (Host of the West)"},
@@ -4842,7 +4842,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Retour à Henneth Annûn", label="Henneth Annûn", zone="Ithilien"},
         ES={name="Volver a Henneth Annûn", label="Henneth Annûn", zone="Ithilien"},
         RU={name="Возвращение в Хеннет Аннун", label="Хеннет Аннун", zone="Итилиен"},
-        map={{MapType.GONDOR, 825, 335}},
+        map={{MapType.GONDOR, 845, 240}, {MapType.MORDOR, 140, 195}},
         acquire={
             {cost={{amount=20, token=LC.token.HOST_OF_WEST_SILVER_PIECE}},
                 EN={vendor="Quartermaster (Host of the West)"},
@@ -4861,7 +4861,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Retour au Camp de l'armée", label="Camp de l'armée", zone="Les Landes désertiques"},
         ES={name="Volver al Campamento de la Hueste", label="Camp of the Host", zone="The Wastes"},
         RU={name="Возвращение в лагерь Воинства Запада", label="Лагерь Воинства Запада", zone="Гиблые земли"},
-        map={{MapType.GONDOR, 775, 170}},
+        map={{MapType.GONDOR, 850, 195}, {MapType.MORDOR, 140, 150}},
         acquire={
             {cost={{amount=40, token=LC.token.HOST_OF_WEST_SILVER_PIECE}},
                 EN={vendor="Quartermaster (Host of the West)"},
@@ -4880,7 +4880,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Retour à Haerondir", label="Haerondir", zone="Les Landes désertiques"},
         ES={name="Volver a Haerondir", label="Haerondir", zone="The Wastes"},
         RU={name="Возвращение в Хаэрондир", label="Хаэрондир", zone="Гиблые земли"},
-        map={{MapType.GONDOR, 825, 100}},
+        map={{MapType.GONDOR, 865, 160}, {MapType.MORDOR, 160, 115}},
         acquire={
             {cost={{amount=40, token=LC.token.HOST_OF_WEST_SILVER_PIECE}},
                 EN={vendor="Quartermaster (Host of the West)"},
@@ -4899,7 +4899,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Retour au fort d'Udûn", label="Fort d'Udûn", zone="Mordor"},
         ES={name="Volver a la base de Udûn", label="Udûn Foothold", zone="Mordor"},
         RU={name="Возвращение на заставу Удуна", label="Застава Удуна", zone="Мордор"},
-        map={{MapType.GONDOR, 895, 230}},
+        map={{MapType.GONDOR, 945, 225}, {MapType.MORDOR, 240, 165}},
         acquire={
             {cost={{amount=10, token=LC.token.SILVER_SIGNET_OF_THANDRIM}},
                 EN={vendor="Quartermaster (Conquest of Gorgoroth Rewards)"},
@@ -4972,7 +4972,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Voyager jusqu'à Bâr Thorenion", label="Bâr Thorenion", tag="Quête", zone="Ithilien"},
         ES={name="Viaje a Bâr Thorenion", label="Bâr Thorenion", tag="Quest", zone="Ithilien"},
         RU={name="Возвращение в Бар Торенион", label="Бар Торенион", tag="Задание", zone="Итилиен"},
-        map={{MapType.GONDOR, 965, 370}},
+        map={{MapType.GONDOR, 880, 265}, {MapType.MORDOR, 160, 265}},
         acquire={
             {
                 EN={allegiance="Hobbits of the Company", quest="Chapter 1: A Place for Hobbits"},
@@ -5109,7 +5109,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Retour à Estolad Lân", label="Estolad Lân", zone="Imlad Morgul"},
         ES={name="Volver a Estolad Lân", label="Estolad Lân", zone="Imlad Morgul"},
         RU={name="Возвращение в Эстолад Лан", label="Эстолад Лан", zone="Имлад Моргул"},
-        map={{MapType.GONDOR, 930, 460}},
+        map={{MapType.GONDOR, 930, 460}, {MapType.MORDOR, 240, 375}},
         acquire={
             {cost={{amount=20, token=LC.token.SIGIL_OF_IMLAD_ITHIL}},
                 EN={vendor="Quartermaster (The White Company)"},
@@ -5726,7 +5726,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Retournez à Khos Ujir", label="Khos Ujir", zone="Mordor"},
         ES={name="Return to Khos Ujir", label="Khos Ujir", zone="Mordor"},
         RU={name="Return to Khos Ujir", label="Khos Ujir", zone="Мордор"},
-        map={{MapType.GONDOR, 990, 70}},
+        map={{MapType.MORDOR, 760, 140}},
         acquire={
             {cost={{amount=10, token=LC.token.TETIKIR_GUSHOKH}},
                 EN={vendor="Glenniel (Scouts of Draugardh Quartermaster)"},
@@ -5745,7 +5745,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Retournez à Dhol Têg", label="Dhol Têg", zone="Mordor"},
         ES={name="Return to Dhol Têg", label="Dhol Têg", zone="Mordor"},
         RU={name="Return to Dhol Têg", label="Dhol Têg", zone="Мордор"},
-        map={{MapType.GONDOR, 990, 190}},
+        map={{MapType.MORDOR, 730, 205}},
         acquire={
             {cost={{amount=15, token=LC.token.TETIKIR_GUSHOKH}},
                 EN={vendor="Sêkh-buri-Wêp (Khemozêl Quartermaster)"},
@@ -5764,7 +5764,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Retournez à Kol Sakla", label="Kol Sákla", zone="Mordor"},
         ES={name="Return to Kol Sákla", label="Kol Sákla", zone="Mordor"},
         RU={name="Return to Kol Sákla", label="Kol Sákla", zone="Мордор"},
-        map={{MapType.GONDOR, 990, 100}},
+        map={{MapType.MORDOR, 930, 235}},
         acquire={
             {cost={{amount=15, token=LC.token.TETIKIR_GUSHOKH}},
                 EN={vendor="Niyoz (Têtikir Quartermaster)"},
@@ -5789,7 +5789,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Retournez à Kûs Chela", label="Kûs Chela", zone="Mordor"},
         ES={name="Return to Kûs Chela", label="Kûs Chela", zone="Mordor"},
         RU={name="Return to Kûs Chela", label="Kûs Chela", zone="Мордор"},
-        map={{MapType.GONDOR, 990, 160}},
+        map={{MapType.MORDOR, 820, 105}},
         acquire={
             {cost={{amount=15, token=LC.token.TETIKIR_GUSHOKH}},
                 EN={vendor="Sêkh-buri-Wêp (Khemozêl Quartermaster)"},
@@ -5808,7 +5808,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Retournez à Khel Wêro", label="Khel Wêro", zone="Mordor"},
         ES={name="Return to Khel Wêro", label="Khel Wêro", zone="Mordor"},
         RU={name="Return to Khel Wêro", label="Khel Wêro", zone="Мордор"},
-        map={{MapType.GONDOR, 990, 220}},
+        map={{MapType.MORDOR, 800, 235}},
         acquire={
             {cost={{amount=10, token=LC.token.TETIKIR_GUSHOKH}},
                 EN={vendor="Glenniel (Scouts of Draugardh Quartermaster)"},
@@ -5827,7 +5827,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Retournez à Urotar", label="Urotar", zone="Mordor"},
         ES={name="Return to Urotar", label="Urotar", zone="Mordor"},
         RU={name="Return to Urotar", label="Urotar", zone="Мордор"},
-        map={{MapType.GONDOR, 990, 130}},
+        map={{MapType.MORDOR, 850, 160}},
         acquire={
             {cost={{amount=15, token=LC.token.TETIKIR_GUSHOKH}},
                 EN={vendor="Glenniel (Scouts of Draugardh Quartermaster)"},
