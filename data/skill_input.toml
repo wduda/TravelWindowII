@@ -506,7 +506,7 @@
     FR={label="Haerondir", zone="Les Landes désertiques"}
     ES={label="Haerondir", zone="The Wastes"}
     RU={label="Хаэрондир", zone="Гиблые земли"}
-    map=[{type="GONDOR", x=902, y=159}, {type="MORDOR", x=113, y=119}]
+    map=[{type="GONDOR", x=902, y=159}, {type="MORDOR", x=121, y=119}]
     overlap=["0x70047C1B"]
     level=105.4
 
@@ -1352,7 +1352,7 @@
     FR={label="Haerondir", zone="Les Landes désertiques"}
     ES={label="Haerondir", zone="The Wastes"}
     RU={label="Хаэрондир", zone="Гиблые земли"}
-    map=[{type="GONDOR", x=902, y=159}, {type="MORDOR", x=113, y=119}]
+    map=[{type="GONDOR", x=902, y=159}, {type="MORDOR", x=121, y=119}]
     overlap=["0x70047C1B"]
     level=105.4
 
@@ -2873,7 +2873,7 @@
     FR={label="Haerondir", zone="Les Landes désertiques"}
     ES={label="Haerondir", zone="The Wastes"}
     RU={label="Хаэрондир", zone="Гиблые земли"}
-    map=[{type="GONDOR", x=864, y=159}, {type="MORDOR", x=151, y=119}]
+    map=[{type="GONDOR", x=864, y=159}, {type="MORDOR", x=159, y=119}]
     level=105.4
 
 [[rep]]
@@ -2928,7 +2928,7 @@
     FR={label="Bâr Thorenion", tag="Quête", zone="Ithilien"}
     ES={label="Bâr Thorenion", tag="Quest", zone="Ithilien"}
     RU={label="Бар Торенион", tag="Задание", zone="Итилиен"}
-    map=[{type="GONDOR", x=965, y=370}, {type="MORDOR", x=185, y=99}]
+    map=[{type="GONDOR", x=879, y=264}, {type="MORDOR", x=159, y=264}]
     level=110.3
 
 [[rep]]

@@ -812,7 +812,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Guide vers Haerondir", label="Haerondir", zone="Les Landes désertiques"},
         ES={name="Guía a Haerondir", label="Haerondir", zone="The Wastes"},
         RU={name="Путь в Хаэрондир", label="Хаэрондир", zone="Гиблые земли"},
-        map={{MapType.GONDOR, 902, 159}, {MapType.MORDOR, 113, 119}},
+        map={{MapType.GONDOR, 902, 159}, {MapType.MORDOR, 121, 119}},
         overlap={"0x70047C1B"},
         acquire={
             {cost={{amount=40, token=LC.token.HOST_OF_WEST_SILVER_PIECE}},
@@ -2341,7 +2341,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Rassemblement : Haerondir", label="Haerondir", zone="Les Landes désertiques"},
         ES={name="Acantonarse en Haerondir", label="Haerondir", zone="The Wastes"},
         RU={name="Сбор в Хаэрондире", label="Хаэрондир", zone="Гиблые земли"},
-        map={{MapType.GONDOR, 902, 159}, {MapType.MORDOR, 113, 119}},
+        map={{MapType.GONDOR, 902, 159}, {MapType.MORDOR, 121, 119}},
         overlap={"0x70047C1B"},
         acquire={
             {cost={{amount=40, token=LC.token.HOST_OF_WEST_SILVER_PIECE}},
@@ -4880,7 +4880,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Retour à Haerondir", label="Haerondir", zone="Les Landes désertiques"},
         ES={name="Volver a Haerondir", label="Haerondir", zone="The Wastes"},
         RU={name="Возвращение в Хаэрондир", label="Хаэрондир", zone="Гиблые земли"},
-        map={{MapType.GONDOR, 864, 159}, {MapType.MORDOR, 151, 119}},
+        map={{MapType.GONDOR, 864, 159}, {MapType.MORDOR, 159, 119}},
         acquire={
             {cost={{amount=40, token=LC.token.HOST_OF_WEST_SILVER_PIECE}},
                 EN={vendor="Quartermaster (Host of the West)"},
@@ -4972,7 +4972,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Voyager jusqu'à Bâr Thorenion", label="Bâr Thorenion", tag="Quête", zone="Ithilien"},
         ES={name="Viaje a Bâr Thorenion", label="Bâr Thorenion", tag="Quest", zone="Ithilien"},
         RU={name="Возвращение в Бар Торенион", label="Бар Торенион", tag="Задание", zone="Итилиен"},
-        map={{MapType.GONDOR, 965, 370}, {MapType.MORDOR, 185, 99}},
+        map={{MapType.GONDOR, 879, 264}, {MapType.MORDOR, 159, 264}},
         acquire={
             {
                 EN={allegiance="Hobbits of the Company", quest="Chapter 1: A Place for Hobbits"},

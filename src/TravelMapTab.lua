@@ -120,7 +120,6 @@ local REGION_HOTSPOTS = {
             cy = 80,
         },
         {
-            -- Stop at the top of the Bâr Thorenion quickslot below the label.
             toRegion = MapType.MORDOR,
             x = 899,
             y = 330,
