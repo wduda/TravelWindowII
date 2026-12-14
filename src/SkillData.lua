@@ -752,7 +752,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Guide vers Osgiliath après la bataille", label="Osgiliath après la bataille", zone="Anórien"},
         ES={name="Guía a Osgiliath después de la batalla", label="Osgiliath after-battle", zone="Anórien"},
         RU={name="Путь в Осгилиат (после битвы)", label="Осгилиат (после битвы)", zone="Анориен"},
-        map={{MapType.GONDOR, 875, 385}},
+        map={{MapType.GONDOR, 875, 385}, {MapType.MORDOR, 71, 364}},
         overlap={"0x7004707D"},
         acquire={
             {cost={{amount=20, token=LC.token.HOST_OF_WEST_SILVER_PIECE}},
@@ -772,7 +772,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Guide vers Henneth Annûn", label="Henneth Annûn", zone="Ithilien"},
         ES={name="Guía a Henneth Annûn", label="Henneth Annûn", zone="Ithilien"},
         RU={name="Путь в Хеннет Аннун", label="Хеннет Аннун", zone="Итилиен"},
-        map={{MapType.GONDOR, 855, 335}},
+        map={{MapType.GONDOR, 806, 239}, {MapType.MORDOR, 101, 194}},
         overlap={"0x70047080"},
         acquire={
             {cost={{amount=20, token=LC.token.HOST_OF_WEST_SILVER_PIECE}},
@@ -812,7 +812,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Guide vers Haerondir", label="Haerondir", zone="Les Landes désertiques"},
         ES={name="Guía a Haerondir", label="Haerondir", zone="The Wastes"},
         RU={name="Путь в Хаэрондир", label="Хаэрондир", zone="Гиблые земли"},
-        map={{MapType.GONDOR, 855, 100}},
+        map={{MapType.GONDOR, 902, 159}, {MapType.MORDOR, 113, 119}},
         overlap={"0x70047C1B"},
         acquire={
             {cost={{amount=40, token=LC.token.HOST_OF_WEST_SILVER_PIECE}},
@@ -832,7 +832,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Guide vers le fort d'Udûn", label="Fort d'Udûn", zone="Mordor"},
         ES={name="Guía a la base de Udûn", label="Udûn Foothold", zone="Mordor"},
         RU={name="Путь на заставу Удуна", label="Застава Удуна", zone="Мордор"},
-        map={{MapType.GONDOR, 925, 230}, {MapType.MORDOR, 350, 181}},
+        map={{MapType.GONDOR, 906, 224}, {MapType.MORDOR, 201, 164}},
         overlap={"0x7004AE1D"},
         acquire={
             {cost={{amount=10, token=LC.token.SILVER_SIGNET_OF_THANDRIM}},
@@ -976,7 +976,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Guide vers Estolad Lân", label="Estolad Lân", zone="Imlad Morgul"},
         ES={name="Guiar a Estolad Lân", label="Estolad Lân", zone="Imlad Morgul"},
         RU={name="Путь в Эстолад Лан", label="Эстолад Лан", zone="Имлад Моргул"},
-        map={{MapType.GONDOR, 960, 460}, {MapType.MORDOR, 218, 396}},
+        map={{MapType.GONDOR, 960, 460}, {MapType.MORDOR, 201, 374}},
         overlap={"0x700551F8"},
         acquire={
             {cost={{amount=20, token=LC.token.SIGIL_OF_IMLAD_ITHIL}},
@@ -2281,7 +2281,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Rassemblement : Osgiliath après la bataille", label="Osgiliath après la bataille", zone="Anórien"},
         ES={name="Acantonarse en Osgiliath después de la batalla", label="Osgiliath after-battle", zone="Anórien"},
         RU={name="Сбор в Осгилиате (после битвы)", label="Осгилиат (после битвы)", zone="Анориен"},
-        map={{MapType.GONDOR, 875, 385}},
+        map={{MapType.GONDOR, 875, 385}, {MapType.MORDOR, 71, 364}},
         overlap={"0x7004707D"},
         acquire={
             {cost={{amount=20, token=LC.token.HOST_OF_WEST_SILVER_PIECE}},
@@ -2301,7 +2301,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Rassemblement : Henneth Annûn", label="Henneth Annûn", zone="Ithilien"},
         ES={name="Acantonarse en Henneth Annûn", label="Henneth Annûn", zone="Ithilien"},
         RU={name="Сбор в Хеннет Аннун", label="Хеннет Аннун", zone="Итилиен"},
-        map={{MapType.GONDOR, 855, 335}},
+        map={{MapType.GONDOR, 806, 239}, {MapType.MORDOR, 101, 194}},
         overlap={"0x70047080"},
         acquire={
             {cost={{amount=20, token=LC.token.HOST_OF_WEST_SILVER_PIECE}},
@@ -2341,7 +2341,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Rassemblement : Haerondir", label="Haerondir", zone="Les Landes désertiques"},
         ES={name="Acantonarse en Haerondir", label="Haerondir", zone="The Wastes"},
         RU={name="Сбор в Хаэрондире", label="Хаэрондир", zone="Гиблые земли"},
-        map={{MapType.GONDOR, 855, 100}},
+        map={{MapType.GONDOR, 902, 159}, {MapType.MORDOR, 113, 119}},
         overlap={"0x70047C1B"},
         acquire={
             {cost={{amount=40, token=LC.token.HOST_OF_WEST_SILVER_PIECE}},
@@ -2361,7 +2361,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Rassemblement : Le fort d'Udûn", label="Fort d'Udûn", zone="Mordor"},
         ES={name="Acantonarse en la base de Udûn", label="Udûn Foothold", zone="Mordor"},
         RU={name="Сбор на заставе Удуна", label="Застава Удуна", zone="Мордор"},
-        map={{MapType.GONDOR, 925, 230}, {MapType.MORDOR, 350, 181}},
+        map={{MapType.GONDOR, 906, 224}, {MapType.MORDOR, 201, 164}},
         overlap={"0x7004AE1D"},
         acquire={
             {cost={{amount=10, token=LC.token.SILVER_SIGNET_OF_THANDRIM}},
@@ -2505,7 +2505,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Rassemblement : Estolad Lân", label="Estolad Lân", zone="Imlad Morgul"},
         ES={name="Acantonarse en Estolad Lân", label="Estolad Lân", zone="Imlad Morgul"},
         RU={name="Сбор в Эстолад Лане", label="Эстолад Лан", zone="Имлад Моргул"},
-        map={{MapType.GONDOR, 960, 460}, {MapType.MORDOR, 218, 396}},
+        map={{MapType.GONDOR, 960, 460}, {MapType.MORDOR, 201, 374}},
         overlap={"0x700551F8"},
         acquire={
             {cost={{amount=20, token=LC.token.SIGIL_OF_IMLAD_ITHIL}},
@@ -3401,7 +3401,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Naviguer vers Osgiliath après la bataille", label="Osgiliath après la bataille", zone="Anórien"},
         ES={name="Navegar a Osgiliath después de la batalla", label="Osgiliath after-battle", zone="Anórien"},
         RU={name="Отплытие в Осгилиат (после битвы)", label="Осгилиат (после битвы)", zone="Анориен"},
-        map={{MapType.GONDOR, 875, 385}},
+        map={{MapType.GONDOR, 875, 385}, {MapType.MORDOR, 71, 364}},
         overlap={"0x7004707D"},
         acquire={
             {cost={{amount=20, token=LC.token.HOST_OF_WEST_SILVER_PIECE}},
@@ -4823,7 +4823,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Retour à Osgiliath après la bataille", label="Osgiliath après la bataille", zone="Anórien"},
         ES={name="Volver a Osgiliath después de la batalla", label="Osgiliath after-battle", zone="Anórien"},
         RU={name="Возвращение в Осгилиат (после битвы)", label="Осгилиат (после битвы)", zone="Анориен"},
-        map={{MapType.GONDOR, 845, 385}},
+        map={{MapType.GONDOR, 845, 385}, {MapType.MORDOR, 109, 364}},
         acquire={
             {cost={{amount=20, token=LC.token.HOST_OF_WEST_SILVER_PIECE}},
                 EN={vendor="Quartermaster (Host of the West)"},
@@ -4842,7 +4842,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Retour à Henneth Annûn", label="Henneth Annûn", zone="Ithilien"},
         ES={name="Volver a Henneth Annûn", label="Henneth Annûn", zone="Ithilien"},
         RU={name="Возвращение в Хеннет Аннун", label="Хеннет Аннун", zone="Итилиен"},
-        map={{MapType.GONDOR, 825, 335}},
+        map={{MapType.GONDOR, 844, 239}, {MapType.MORDOR, 139, 194}},
         acquire={
             {cost={{amount=20, token=LC.token.HOST_OF_WEST_SILVER_PIECE}},
                 EN={vendor="Quartermaster (Host of the West)"},
@@ -4880,7 +4880,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Retour à Haerondir", label="Haerondir", zone="Les Landes désertiques"},
         ES={name="Volver a Haerondir", label="Haerondir", zone="The Wastes"},
         RU={name="Возвращение в Хаэрондир", label="Хаэрондир", zone="Гиблые земли"},
-        map={{MapType.GONDOR, 825, 100}},
+        map={{MapType.GONDOR, 864, 159}, {MapType.MORDOR, 151, 119}},
         acquire={
             {cost={{amount=40, token=LC.token.HOST_OF_WEST_SILVER_PIECE}},
                 EN={vendor="Quartermaster (Host of the West)"},
@@ -4899,7 +4899,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Retour au fort d'Udûn", label="Fort d'Udûn", zone="Mordor"},
         ES={name="Volver a la base de Udûn", label="Udûn Foothold", zone="Mordor"},
         RU={name="Возвращение на заставу Удуна", label="Застава Удуна", zone="Мордор"},
-        map={{MapType.GONDOR, 895, 230}, {MapType.MORDOR, 388, 181}},
+        map={{MapType.GONDOR, 944, 224}, {MapType.MORDOR, 239, 164}},
         acquire={
             {cost={{amount=10, token=LC.token.SILVER_SIGNET_OF_THANDRIM}},
                 EN={vendor="Quartermaster (Conquest of Gorgoroth Rewards)"},
@@ -5109,7 +5109,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Retour à Estolad Lân", label="Estolad Lân", zone="Imlad Morgul"},
         ES={name="Volver a Estolad Lân", label="Estolad Lân", zone="Imlad Morgul"},
         RU={name="Возвращение в Эстолад Лан", label="Эстолад Лан", zone="Имлад Моргул"},
-        map={{MapType.GONDOR, 930, 460}, {MapType.MORDOR, 256, 396}},
+        map={{MapType.GONDOR, 930, 460}, {MapType.MORDOR, 239, 374}},
         acquire={
             {cost={{amount=20, token=LC.token.SIGIL_OF_IMLAD_ITHIL}},
                 EN={vendor="Quartermaster (The White Company)"},

@@ -33,7 +33,17 @@ The installed English client’s artwork and the LOTRO Companion [map links](htt
 | Kûs Chela | 827, 157 |
 | Urotar | 827, 172 |
 
-After comparison with the detailed Draugardh map, shift every variant of Kol Sákla 96 px east onto the far side of the lake, Urotar 16 px east, Kûs Chela 16 px west, and Dhol Têg 32 px west. Nudge Kûs Chela 12 px north as well so its class shortcut clears the Khos Ujir return shortcut. Retain the spacing between class and reputation variants. Revisit Udûn Foothold and Estolad Lân when their positions are verified in game.
+After comparison with the detailed Draugardh map, shift every variant of Kol Sákla 96 px east onto the far side of the lake, Urotar 16 px east, Kûs Chela 16 px west, and Dhol Têg 32 px west. Nudge Kûs Chela 12 px north as well so its class shortcut clears the Khos Ujir return shortcut. Retain the spacing between class and reputation variants.
+
+Use the following in-game coordinates as the centers of the Return shortcuts. Place the class variants beside them and keep the original Gondor positions for Estolad Lân and after-battle Osgiliath. Offset Haerondir's Mordor marker 8 px west of the requested center to clear Bâr Thorenion. Bâr Thorenion's position is pending separate feedback.
+
+| Destination | Mordor center (x, y) | Gondor center (x, y) |
+| --- | --- | --- |
+| Estolad Lân | 255, 390 | Existing placement |
+| After-battle Osgiliath | 125, 380 | Existing placement |
+| Henneth Annûn | 155, 210 | 860, 255 |
+| Haerondir | 175, 135 (anchor) | 880, 175 |
+| Udûn Foothold | 255, 180 | 960, 240 |
 
 ## In-game acceptance checks
 
@@ -52,6 +62,8 @@ For the first implementation, all plugin Lua files compiled under Lua 5.1. The T
 After the screenshot adjustments and clarification, Lua 5.1 syntax and TOML-to-Lua agreement passed for all 30 Mordor skill variants. A mocked Map View confirmed Draugardh appears only on Mordor, Estolad Lân and Bâr Thorenion appear on both maps, and the Mordor markers have separate click areas across the same test scales and window modes.
 
 The mocked Map View also confirmed Mordor is the fifth button, all four inbound and outbound routes switch to the expected maps, and the adjacent Gondor and Rohan exits still work. It exercised the existing hover, menu, map switching, and cleanup behavior and confirmed that the Gondor exit stops above the Bâr Thorenion shortcut. Verify the visual alignment and actual hover areas in the LOTRO client.
+
+After the western Mordor and eastern Gondor calibration, the TOML and Lua data agree on all 40 Mordor variants. The mocked Map View found no overlap between the moved markers and nearby shortcuts at scales 1, 1.25, and 3.
 
 ## GitHub tracking
 
