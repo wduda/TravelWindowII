@@ -187,6 +187,7 @@ function TravelCaroTab:CreateQuickslots()
             if args.Button == Turbine.UI.MouseButton.Right then
                 Menu:ShowMenu();
             else
+                if args.Button == Turbine.UI.MouseButton.Left then TrackMilestoneQuickslotClick(sender:GetShortcut()) end
                 if Settings.hideOnTravel == 1 then
                     self.parent:SetVisible(false)
                 end

@@ -4007,6 +4007,7 @@ function TravelDictionary:CreateDictionaries()
     -- add the gen skills
     self.gen:AddSkill({
         id="0x700256BA",
+        milestoneSlot=1,
         EN={name="Return Home", desc=[[Return to bound milestone:]]},
         DE={name="Zum 1. Heim zurückkehren", desc=[[Zu einem gebundenen Markstein zurückkehren:]], label="1. Markstein"},
         FR={name="Retour à la maison", desc=[[Retour à un point de repère lié :]], label="Point de repère 1"},
@@ -4024,6 +4025,7 @@ function TravelDictionary:CreateDictionaries()
     })
     self.gen:AddSkill({
         id="0x70025792",
+        milestoneSlot=2,
         EN={name="Return Home 2"},
         DE={name="Zum 2. Heim zurückkehren", label="2. Markstein"},
         FR={name="Retour à la maison 2", label="Point de repère 2"},
@@ -4042,6 +4044,7 @@ function TravelDictionary:CreateDictionaries()
     })
     self.gen:AddSkill({
         id="0x70025793",
+        milestoneSlot=3,
         EN={name="Return Home 3"},
         DE={name="Zum 3. Heim zurückkehren", label="3. Markstein"},
         FR={name="Retour à la maison 3", label="Point de repère 3"},
@@ -4053,6 +4056,7 @@ function TravelDictionary:CreateDictionaries()
     })
     self.gen:AddSkill({
         id="0x70025794",
+        milestoneSlot=4,
         EN={name="Return Home 4"},
         DE={name="Zum 4. Heim zurückkehren", label="4. Markstein"},
         FR={name="Retour à la maison 4", label="Point de repère 4"},
@@ -4064,6 +4068,7 @@ function TravelDictionary:CreateDictionaries()
     })
     self.gen:AddSkill({
         id="0x70025795",
+        milestoneSlot=5,
         EN={name="Return Home 5"},
         DE={name="Zum 5. Heim zurückkehren", label="5. Markstein"},
         FR={name="Retour à la maison 5", label="Point de repère 5"},
@@ -4075,6 +4080,7 @@ function TravelDictionary:CreateDictionaries()
     })
     self.gen:AddSkill({
         id="0x70025796",
+        milestoneSlot=6,
         EN={name="Return Home 6"},
         DE={name="Zum 6. Heim zurückkehren", label="6. Markstein"},
         FR={name="Retour à la maison 6", label="Point de repère 6"},
@@ -4086,6 +4092,7 @@ function TravelDictionary:CreateDictionaries()
     })
     self.gen:AddSkill({
         id="0x7002FF62",
+        milestoneSlot=7,
         EN={name="Return Home 7"},
         DE={name="Zum 7. Heim zurückkehren", label="7. Markstein"},
         FR={name="Retour à la maison 7", label="Point de repère 7"},
@@ -4097,6 +4104,7 @@ function TravelDictionary:CreateDictionaries()
     })
     self.gen:AddSkill({
         id="0x7002FF61",
+        milestoneSlot=8,
         EN={name="Return Home 8"},
         DE={name="Zum 8. Heim zurückkehren", label="8. Markstein"},
         FR={name="Retour à la maison 8", label="Point de repère 8"},
@@ -4108,6 +4116,7 @@ function TravelDictionary:CreateDictionaries()
     })
     self.gen:AddSkill({
         id="0x7002FF60",
+        milestoneSlot=9,
         EN={name="Return Home 9"},
         DE={name="Zum 9. Heim zurückkehren", label="9. Markstein"},
         FR={name="Retour à la maison 9", label="Point de repère 9"},
@@ -4119,6 +4128,7 @@ function TravelDictionary:CreateDictionaries()
     })
     self.gen:AddSkill({
         id="0x7002FF5F",
+        milestoneSlot=10,
         EN={name="Return Home 10"},
         DE={name="Zum 10. Heim zurückkehren", label="10. Markstein"},
         FR={name="Retour à la maison 10", label="Point de repère 10"},
@@ -4130,6 +4140,7 @@ function TravelDictionary:CreateDictionaries()
     })
     self.gen:AddSkill({
         id="0x7002FF63",
+        milestoneSlot=11,
         EN={name="Return Home 11"},
         DE={name="Zum 11. Heim zurückkehren", label="11. Markstein"},
         FR={name="Retour à la maison 11", label="Point de repère 11"},

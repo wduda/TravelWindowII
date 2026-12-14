@@ -10,6 +10,16 @@ import "TravelWindowII.src.EuroNormalize"
 
 TravelWindow = class(Turbine.UI.Window)
 
+function ChatLogHandler(sender, args)
+    local message = tostring(args.Message)
+    if args.ChatType == Turbine.ChatType.Advancement then
+        FilterTravelSkills(message)
+    end
+    if TravelInfo.gen then
+        HandleMilestoneChat(message, args.ChatType)
+    end
+end
+
 function TravelWindow:Constructor()
     if Settings.useMinWindow == 1 then
         Turbine.UI.Window.Constructor(self)
@@ -40,14 +50,6 @@ function TravelWindow:Constructor()
         self.hPadding = 60
         self.resizeLabelSize = 20
     end
-
-    ChatLog = Turbine.Chat
-    ChatLogHandler = function(sender, args)
-        if args.ChatType == Turbine.ChatType.Advancement then
-            FilterTravelSkills(tostring(args.Message))
-        end
-    end
-    AddCallback(ChatLog, "Received", ChatLogHandler)
 
     -- configure the main window
     self:SetText(LC.mainTitle)
@@ -567,10 +569,6 @@ function TravelWindow:ReloadLabels()
     self.ListTab:ReloadLabels()
     self.PullTab.pulldown:ReloadLabels()
     _G.options.Panel:ReloadLabels()
-    for i = 1, #TravelShortcuts do
-        local shortcut = TravelShortcuts[i]
-        shortcut.normalizedLabel = shortcut:GetLabel():lower()
-    end
 end
 
 function TravelWindow:UpdateOpacity()

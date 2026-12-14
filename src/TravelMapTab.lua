@@ -822,6 +822,7 @@ function TravelMapTab:AddSingleShortcut(location, shortcut, travelShortcut)
         if args.Button == Turbine.UI.MouseButton.Right then
             self:ShowQuickslotMenu(travelShortcut)
         else
+            if args.Button == Turbine.UI.MouseButton.Left then TrackMilestoneQuickslotClick(travelShortcut) end
             if Settings.hideOnTravel == 1 then
                 self.parent:SetVisible(false)
             end
@@ -866,9 +867,10 @@ function TravelMapTab:AddPanelQuickslots()
 
     -- Create quickslots
     for i = 1, #skills do
+        local shortcut = skills[i].shortcut
         local qs = Turbine.UI.Lotro.Quickslot()
         qs:SetParent(self.navPanel)
-        qs:SetShortcut(skills[i].shortcut)
+        qs:SetShortcut(shortcut)
         qs:SetOpacity(1)
         qs:SetMouseVisible(true)
         qs:SetUseOnRightClick(false)
@@ -878,8 +880,9 @@ function TravelMapTab:AddPanelQuickslots()
 
         qs.MouseClick = function(_, args)
             if args.Button == Turbine.UI.MouseButton.Right then
-                self:ShowQuickslotMenu(skills[i].shortcut)
+                self:ShowQuickslotMenu(shortcut)
             else
+                if args.Button == Turbine.UI.MouseButton.Left then TrackMilestoneQuickslotClick(shortcut) end
                 if Settings.hideOnTravel == 1 then
                     self.parent:SetVisible(false)
                 end
