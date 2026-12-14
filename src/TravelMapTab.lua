@@ -119,6 +119,44 @@ local REGION_HOTSPOTS = {
             cy = 710,
         },
     },
+    [MapType.MORDOR] = {
+        {
+            toRegion = MapType.ROHAN,
+            x = 38,
+            y = 44,
+            w = 94,
+            h = 55,
+            cx = 83,
+            cy = 70,
+        },
+        {
+            toRegion = MapType.RHOVANION,
+            x = 317,
+            y = 30,
+            w = 117,
+            h = 57,
+            cx = 375,
+            cy = 56,
+        },
+        {
+            toRegion = MapType.GONDOR,
+            x = 32,
+            y = 264,
+            w = 101,
+            h = 51,
+            cx = 81,
+            cy = 287,
+        },
+        {
+            toRegion = MapType.HARADWAITH,
+            x = 90,
+            y = 678,
+            w = 640,
+            h = 78,
+            cx = 550,
+            cy = 727,
+        },
+    },
     [MapType.HARADWAITH] = {
         {
             toRegion = MapType.GONDOR,
@@ -185,8 +223,8 @@ function TravelMapTab:Constructor(toplevel)
             MapType.RHOVANION,
             MapType.ROHAN,
             MapType.GONDOR,
-            MapType.HARADWAITH,
             MapType.MORDOR,
+            MapType.HARADWAITH,
         }
     end
 
