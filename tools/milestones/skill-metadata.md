@@ -1,0 +1,3 @@
+# Milestone slot metadata and skill generation
+
+When regenerating travel skills, preserve the `milestoneSlot` values from [skill_input.toml](../../data/skill_input.toml) in both the rewritten TOML and [SkillData.lua](../../src/SkillData.lua). The [pinned `twii_miner` revision](https://github.com/whiterabbit963/twii_miner/tree/00367826c51e42045452bca0d93381f0c11909b6) drops this field, so carry the values over before replacing the checked-in files. Keep slots 12–16 ignored. Run the [binding tests](README.md#run-the-binding-tests) to verify that the TOML and Lua agree on skill IDs and slot numbers.

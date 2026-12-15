@@ -1,0 +1,41 @@
+# Plugin environment
+
+Travel Window II targets LOTRO's Lua 5.1 and Turbine plugin APIs. Use the existing source conventions and treat Turbine utility classes as external libraries. The [repository instructions](../../AGENTS.md) define the editing boundaries.
+
+## Loading and shared events
+
+The plugin manifest loads TravelWindowII.src.Main. The source initializer imports the shared classes, settings, skill definitions, localization and milestone modules before Main constructs the windows and registers callbacks. [Manifest](../../TravelWindowII.plugin) · [Initializer](../../src/__init__.lua) · [Main](../../src/Main.lua)
+
+Main registers the existing chat dispatcher with Turbine.Chat.Received and removes that callback on unload. Milestone observation passes through that dispatcher. Store shutdown invalidates outstanding loads and coordinates pending saves. New event consumers should follow the same ownership and cleanup path. [Chat dispatcher](../../src/TravelWindow.lua) · [Callback helpers](../../src/utils/Callbacks.lua)
+
+## Native quickslots and command dispatch
+
+Native skill quickslots provide the game's icon, tooltip and activation behavior. The milestone picker initially presents the real learned skills. Its first press installs a location Alias, and the next press activates that stable Alias. The command carries a token so late or superseded location results can be rejected. See `src/MilestoneWindow.lua` in the [milestone implementation PR](https://github.com/wduda/TravelWindowII/pull/332/files).
+
+The inspected API has a whole-control mouse-visibility flag. A decorative number badge can let mouse input through to a native quickslot, but an Alias wearing a skill icon still shows its own tooltip. The inspected members expose no tooltip override or separate hover and click routing. Changing the Alias during mouse handling can interfere with native activation. [Quickslot members](https://github.com/Goldbishop/Lotro_LUA/blob/fe36613c8a4f83e68089fbe135d455deb77b0db1/SSG/Turbine_UI_Lotro_Quickslot%24Members.html) · [Garan's dispatch observation](https://www.lotrointerface.com/forums/showthread.php?t=2046)
+
+The control and Alias must remain alive during native command dispatch. The picker processes a received location on a later UI update before changing pages. Timeout restoration waits for release, and restoring an inactive selection returns its native tooltip. The earlier trial has reported client evidence for the two-click path. The current implementation's complete native event ordering still needs client verification. [Picker observations](milestones/game-and-skill-behavior.md#picker-and-window-interaction-findings)
+
+## PluginData and asynchronous completion
+
+The milestone feature uses two documents. Character-scope TravelWindowII_Milestones stores numeric bindings and history. Account-scope TravelWindowII_MilestoneNames stores game-reported text keyed by numeric destination and source language. These stores are separate from ordinary display settings. See `src/MilestoneStore.lua` and `src/MilestoneNames.lua` in the [milestone implementation PR](https://github.com/wduda/TravelWindowII/pull/332/files).
+
+Stored numeric identities use invariant decimal strings because the project has documented locale-related numeric persistence problems. Load can complete through an immediate return, a callback, or both. The documented `nil` return can mean either a missing file or a deferred callback, so it leaves an unresolved read in the loading state. Explicit first-use initialization resolves that state after player confirmation. Validation failures leave the store in an invalid state and surface a retry message. [SSG Load reference](https://github.com/Goldbishop/Lotro_LUA/blob/fe36613c8a4f83e68089fbe135d455deb77b0db1/SSG/Turbine_PluginData_Load.html)
+
+Writes are serialized. Changes arriving during a save produce a later snapshot after successful completion. A successful dispatch only means the call returned. Acknowledgment comes from the save callback. A dispatch exception can occur after a write has started, so the implementation retains its write barrier until the callback resolves that operation. Generation checks prevent a late load from replacing a newer initialized state. The API references leave disk durability and unload callback behavior unspecified. [SSG Save reference](https://github.com/Goldbishop/Lotro_LUA/blob/fe36613c8a4f83e68089fbe135d455deb77b0db1/SSG/Turbine_PluginData_Save.html) · [Binding test instructions](../../tools/milestones/README.md#run-the-binding-tests)
+
+## Localization
+
+LocaleStrings.lua owns the shared language detection, GLocale and flat LC UI resources. It detects language from the native mushroom item name and supports the project's English, German, French, Spanish and Russian resource tables. Feature UI strings use this mechanism. [Shared locale resources](../../src/LocaleStrings.lua)
+
+SelectLCText selects localized scalar values without discarding the other language entries. The milestone data uses scalar-name tables so its English labels remain available for combat-text matching after the display language is selected. SkillData uses its existing localized skill-record handling. Verified native chat grammar remains with the parser and currently recognizes English forms. [Locale selector](../../src/IndexedDictionary.lua) · [Milestone implementation PR](https://github.com/wduda/TravelWindowII/pull/332/files)
+
+## Verification
+
+The offline harness compiles the plugin under Lua 5.1 and loads actual source modules with simulated UI and PluginData. It checks state transitions, attribution, localization and save behavior. Native rendering, disk callbacks and input dispatch require LOTRO client checks. The milestone reference records which results have been reported in game and which checks remain pending. [Test instructions](../../tools/milestones/README.md#run-the-binding-tests) · [Client checks](milestones/README.md#client-checks)
+
+## Release packaging
+
+The manually dispatched workflow validates its version tag, checks out that tag, packages the plugin and creates a draft GitHub release. The archive excludes developer materials and maintenance inputs. The release body comes from the newest version heading in the tagged changelog. When changing packaging, check that the archive has the expected top-level plugin directory, both manifests and the required resources, and that the draft release preserves the changelog's line breaks. [Release workflow](../../.github/workflows/release.yml)
+
+For v4.13.0, both manifests and all four release-note files were checked before the annotated tag was pushed on merged `main` at `aa802e7`. Dispatching the workflow with `tag=v4.13.0` produced the draft, its three changelog entries, and `TravelWindowII-v4.13.0.zip`. The maintainer then published the release. [Successful workflow run](https://github.com/wduda/TravelWindowII/actions/runs/49360476192) · [Published release](https://github.com/wduda/TravelWindowII/releases/tag/v4.13.0)
