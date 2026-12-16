@@ -1,8 +1,11 @@
--- The only location alias is on the player's explicit "Use my location" control.
 local sequence = 0
 local width, height = 444, 362
 local left, right = 16, width - 16
 local pagesize = 6
+local rowHeight = 36
+local rawLocationTimeout = 2
+local rowBackground = Turbine.UI.Color(1, 0.09, 0.09, 0.09)
+local rowHover = Turbine.UI.Color(1, 0.16, 0.16, 0.16)
 
 local function Widget(kind, parent, x, y, w, h, text)
     local control = kind()
@@ -82,7 +85,7 @@ function MilestoneWindow:Constructor()
     self:SetVisible(true)
 end
 
-function MilestoneWindow:Page(name)
+function MilestoneWindow:Page(name, pageHeight)
     self.request = nil
     self:SetWantsUpdates(false)
     self.Update = nil
@@ -90,7 +93,12 @@ function MilestoneWindow:Page(name)
         self.panel:SetVisible(false)
         self.panel:SetParent(nil)
     end
-    self.panel = Widget(Turbine.UI.Control, self, 0, 34, width, height - 34)
+    pageHeight = pageHeight or height
+    self:SetSize(width, pageHeight)
+    local x, y = self:GetPosition()
+    local maxY = math.max(0, Turbine.UI.Display.GetHeight() - pageHeight)
+    if y > maxY then self:SetPosition(x, maxY) end
+    self.panel = Widget(Turbine.UI.Control, self, 0, 34, width, pageHeight - 34)
     self.page = name
 end
 
@@ -110,8 +118,8 @@ function MilestoneWindow:Button(x, y, w, text, action)
     return button
 end
 
-function MilestoneWindow:CloseButton()
-    self:Button(right - 100, 282, 100, LC.milestoneLater, function() self:SetVisible(false) end)
+function MilestoneWindow:CloseButton(y)
+    self:Button(right - 100, y or 282, 100, LC.milestoneLater, function() self:SetVisible(false) end)
 end
 
 function MilestoneWindow:Review(text, accept, cancel, closeOnConfirm)
@@ -161,92 +169,136 @@ function MilestoneWindow:Start(binding, notice)
         return
     end
     local skills = MilestoneTracking.GetLearnedShortcuts()
-    self:Page("skills")
-    self:Text(0, 36, notice or (#skills == 0 and LC.milestoneNoSkills or binding and LC.milestoneChoose or LC.milestoneManage))
-    self.instruction = self:Text(36, 52, LC.milestonePickerGuide)
-    self.quickslots = {}
-    self.selectionText = self:Text(132, 48, "")
-    self.reviewSelection = self:Button(left, 184, 240, LC.milestoneReviewSelected, function() self:Edit(self.id) end)
-    self.reviewSelection:SetVisible(false)
-    for i, shortcut in ipairs(skills) do
-        local x = left + (i - 1) * 36
-        local quickslot = Widget(Turbine.UI.Lotro.Quickslot, self.panel, x, 92, 32, 32)
-        quickslot:SetShortcut(shortcut)
-        quickslot:SetUseOnRightClick(false)
-        quickslot:SetAllowDrop(false)
-        quickslot:SetZOrder(100)
-        quickslot.MouseDown = function(_, args)
-            if args.Button == Turbine.UI.MouseButton.Left then self:PickerPress(quickslot, shortcut) end
-        end
-        local function Released(_, args)
-            if args and args.Button ~= Turbine.UI.MouseButton.Left then return end
-            if self.request and self.request.quickslot == quickslot then
-                self.request.released = Turbine.Engine.GetGameTime()
-                self:SetWantsUpdates(true)
-            end
-        end
-        quickslot.MouseUp = Released
-        quickslot.MouseClick = Released
-        quickslot.DragDrop = function()
-            if self.request and self.request.quickslot == quickslot then
-                self.request.cancelled = true
-                Released()
-            else
-                quickslot:SetShortcut(shortcut)
-            end
-        end
-        local number = Widget(Turbine.UI.Label, self.panel, x + 12, 110, 20, 16, tostring(shortcut.skill.milestoneSlot))
-        number:SetFont(Turbine.UI.Lotro.Font.Verdana14)
-        number:SetForeColor(Turbine.UI.Color(1, 1, 0.85, 0.25))
-        number:SetBackColor(Turbine.UI.Color(0.8, 0, 0, 0))
-        number:SetTextAlignment(Turbine.UI.ContentAlignment.MiddleCenter)
-        number:SetMouseVisible(false)
-        number:SetZOrder(101)
-        table.insert(self.quickslots, quickslot)
-    end
-    self:NamesAction()
-    self:HistoryButton()
-    self:CloseButton()
-end
-
-function MilestoneWindow:PickerPress(quickslot, shortcut)
-    if self ~= _G.milestoneManager or self.page ~= "skills" or not self:IsVisible() then return end
-    local request = self.request
-    if request and request.quickslot == quickslot then
-        request.time, request.released, request.cancelled = Turbine.Engine.GetGameTime(), nil, nil
-        request.selected = request.time
+    if #skills == 0 then
+        self:Page("empty")
+        self:Text(0, 48, notice or LC.milestoneNoSkills)
+        self:NamesAction()
+        self:HistoryButton()
+        self:CloseButton()
         return
     end
-    if request then request.quickslot:SetShortcut(request.shortcut) end
-    self.id, self.version = shortcut.skill.id, MilestoneTracking.Version(shortcut.skill.id)
-    sequence = sequence + 1
-    request = {token = tostring(sequence), id = self.id, quickslot = quickslot,
-        shortcut = shortcut, selected = Turbine.Engine.GetGameTime()}
-    self.request = request
-    local locationToken = GLocale == Turbine.Language.German and ";pos" or ";loc"
-    quickslot:SetShortcut(Turbine.UI.Lotro.Shortcut(Turbine.UI.Lotro.ShortcutType.Alias,
-        "/trav milestone-location " .. request.token .. " " .. locationToken))
-    self.selectionText:SetText(string.format(LC.milestonePickerSelected, Slot(self.id), RowName(self.id)))
-    self.reviewSelection:SetVisible(true)
-    self.Update = function()
-        if self.request ~= request then return end
-        local now = Turbine.Engine.GetGameTime()
-        if now < request.selected or now - request.selected > 30 then request.cancelled = true end
-        if request.cancelled and request.released and now - request.released >= 0.5 then
-            quickslot:SetShortcut(shortcut)
-            self.request = nil
-            self:SetWantsUpdates(false)
-            self.selectionText:SetText("")
-            self.reviewSelection:SetVisible(false)
-        end
+    local listTop = 60
+    local listHeight = math.min(#skills * rowHeight,
+        math.max(rowHeight, Turbine.UI.Display.GetHeight() - 208))
+    local footer = listTop + listHeight + 4
+    self:Page("skills", footer + 132)
+    self:Text(0, 24, notice or (binding and LC.milestoneChoose or LC.milestoneManage))
+    self:Text(24, 34, LC.milestonePickerGuide)
+    local panel = self.panel
+    local listWidth = right - left
+    local list = Widget(Turbine.UI.ListBox, panel, left, listTop, listWidth, listHeight)
+    if listHeight < #skills * rowHeight then
+        listWidth = listWidth - 14
+        list:SetWidth(listWidth)
+        local scrollbar = Widget(Turbine.UI.Lotro.ScrollBar, panel, right - 12, listTop, 12, listHeight)
+        scrollbar:SetOrientation(Turbine.UI.Orientation.Vertical)
+        list:SetVerticalScrollBar(scrollbar)
     end
-    self:SetWantsUpdates(true)
+    self.id = nil
+    local review = self:Button(left, footer, 240, LC.milestoneReviewSelected, function() self:Edit(self.id) end)
+    review:SetVisible(false)
+    for _, shortcut in ipairs(skills) do
+        local row = Turbine.UI.Control()
+        row:SetSize(listWidth, rowHeight)
+        list:AddItem(row)
+        self:SkillRow(row, listWidth, shortcut, panel, review)
+    end
+    self:NamesAction(footer + 32)
+    self:HistoryButton(footer + 64)
+    self:CloseButton(footer + 64)
 end
 
-function MilestoneWindow:NamesAction()
+function MilestoneWindow:SkillRow(row, rowWidth, shortcut, panel, review)
+    local id = shortcut.skill.id
+    local function Select()
+        if self ~= _G.milestoneManager or self.panel ~= panel or not self:IsVisible() then return false end
+        self.id, self.version = id, MilestoneTracking.Version(id)
+        self.request, self.Update = nil, nil
+        self:SetWantsUpdates(false)
+        review:SetVisible(true)
+        return true
+    end
+    local icon = Widget(Turbine.UI.Lotro.Quickslot, row, 0, 2, 32, 32)
+    icon:SetShortcut(shortcut)
+    icon:SetAllowDrop(false)
+    icon:SetUseOnRightClick(false)
+    icon.MouseDown = function(_, args)
+        if args.Button == Turbine.UI.MouseButton.Left and Select() then icon:SetShortcut(nil) end
+    end
+    local function RestoreIcon()
+        -- Restore after native dispatch, which can run after MouseUp.
+        icon.Update = function()
+            icon:SetShortcut(shortcut)
+            icon:SetWantsUpdates(false)
+            icon.Update = nil
+        end
+        icon:SetWantsUpdates(true)
+    end
+    icon.MouseUp = RestoreIcon
+    icon.DragDrop = RestoreIcon
+
+    local faceLeft, faceWidth = 40, rowWidth - 40
+    local face = Widget(Turbine.UI.Control, row, faceLeft, 0, faceWidth, rowHeight)
+    face:SetBackColor(rowBackground)
+    face:SetMouseVisible(false)
+    face:SetZOrder(10)
+    local function RowText(x, w, text, alignment, multiline)
+        local label = Widget(Turbine.UI.Label, face, x, 0, w, rowHeight, text)
+        label:SetFont(Turbine.UI.Lotro.Font.Verdana14)
+        label:SetTextAlignment(alignment)
+        label:SetMultiline(multiline)
+        label:SetMouseVisible(false)
+    end
+    local nameWidth = 160
+    RowText(8, nameWidth, shortcut.skill.name, Turbine.UI.ContentAlignment.MiddleLeft, true)
+    RowText(16 + nameWidth, faceWidth - nameWidth - 24, RowName(id), Turbine.UI.ContentAlignment.MiddleRight, true)
+
+    local command = GLocale == Turbine.Language.German and "/pos" or
+        GLocale == Turbine.Language.French and "/emp" or "/loc"
+    local alias = Turbine.UI.Lotro.Shortcut(Turbine.UI.Lotro.ShortcutType.Alias, command)
+    local function Pressed(capture, args)
+        if args.Button ~= Turbine.UI.MouseButton.Left or not Select() then return end
+        self.request = {id = id, raw = true, time = Turbine.Engine.GetGameTime(), capture = capture}
+    end
+    local function Released(capture, args)
+        local request = self.request
+        if args.Button ~= Turbine.UI.MouseButton.Left or not request or request.capture ~= capture then return end
+        request.released = request.released or Turbine.Engine.GetGameTime()
+        if request.received then return end
+        self.Update = function()
+            if self.request == request and Turbine.Engine.GetGameTime() - request.released >= rawLocationTimeout then
+                self:Edit(id, LC.milestonePickerFallback)
+            end
+        end
+        self:SetWantsUpdates(true)
+    end
+    local function Dragged(capture)
+        if self.request and self.request.capture == capture then
+            self.request, self.Update = nil, nil
+            self:SetWantsUpdates(false)
+        end
+        capture:SetShortcut(alias)
+    end
+    -- LOTRO's Quickslot hit area stays square even when the control is widened.
+    for offset = 0, faceWidth - 1, rowHeight do
+        local x = faceLeft + math.min(offset, faceWidth - rowHeight)
+        local capture = Widget(Turbine.UI.Lotro.Quickslot, row, x, 0, rowHeight, rowHeight)
+        capture:SetShortcut(alias)
+        capture:SetUseOnRightClick(false)
+        capture:SetAllowDrop(false)
+        capture.MouseDown = Pressed
+        capture.MouseUp = Released
+        capture.MouseClick = Released
+        capture.DragDrop = Dragged
+        capture.MouseEnter = function() face:SetBackColor(rowHover) end
+        capture.MouseLeave = function() face:SetBackColor(rowBackground) end
+    end
+end
+
+function MilestoneWindow:NamesAction(y)
     local status = MilestoneNames.Status()
     if status == "ready" then return end
-    self:Button(left, 224, right - left, LC.milestoneNamesReview, function()
+    self:Button(left, y or 224, right - left, LC.milestoneNamesReview, function()
         self:Page("names")
         local text = status == "invalid" and LC.milestoneNamesInvalid or
             status == "loading" and LC.milestoneNamesPending or LC.milestoneNamesUnsaved
@@ -264,10 +316,10 @@ function MilestoneWindow:NamesAction()
     end)
 end
 
-function MilestoneWindow:HistoryButton()
+function MilestoneWindow:HistoryButton(y)
     local edit, version = MilestoneTracking.Latest()
     if edit then
-        self:Button(left, 282, 196, LC.milestoneUndo, function()
+        self:Button(left, y or 282, 196, LC.milestoneUndo, function()
             local lines = {}
             for k in pairs(edit) do
                 table.insert(lines, Preview(k, RowName(k), MilestoneTracking.BeforeLabel(edit, k) or LC.milestoneNone))
@@ -277,13 +329,13 @@ function MilestoneWindow:HistoryButton()
     end
 end
 
-function MilestoneWindow:Edit(id)
+function MilestoneWindow:Edit(id, notice)
     self:Page("edit")
     self.id, self.version = id, MilestoneTracking.Version(id)
     self:Text(0, 48, Slot(id) .. " · " .. RowName(id))
     self.storeStatus = MilestoneStore.Status()
     local unsaved = self.storeStatus == "unsaved"
-    self:Text(48, 60, unsaved and LC.milestoneUnsaved or LC.milestoneGuide)
+    self:Text(48, 60, unsaved and LC.milestoneUnsaved or notice or LC.milestoneGuide)
     if unsaved then
         self:Button(286, 88, 132, LC.milestoneRetry, function()
             MilestoneStore.Save()
@@ -403,19 +455,33 @@ end
 function MilestoneWindow:Location(arguments)
     local token, raw = arguments:match("^milestone%-location%s+(%d+)%s+(.+)$")
     local request = self.request
-    if not request or request.cancelled or request.token ~= token or not request.time then return end
+    if not token or not request or request.received or request.token ~= token or not request.time then return end
+    local candidate = IdentifyMilestoneLocation(raw)
+    self:FinishLocation(request, candidate)
+end
+
+function MilestoneWindow:RawLocation(message)
+    local request = self.request
+    if not request or not request.raw or request.received then return end
+    local matched, candidate = IdentifyMilestoneRawLocation(message)
+    if matched then self:FinishLocation(request, candidate) end
+end
+
+function MilestoneWindow:FinishLocation(request, candidate)
     local age = Turbine.Engine.GetGameTime() - request.time
-    self.request = nil
+    request.received = true
     -- Release this quickslot on a later UI update, after native Alias dispatch.
     self.Update = function()
         self:SetWantsUpdates(false)
         self.Update = nil
-        if self ~= _G.milestoneManager or not self:IsVisible() then return end
+        if self ~= _G.milestoneManager or not self:IsVisible() or self.request ~= request then return end
+        if request.raw and not request.released then self.request = nil return end
         if age < 0 or age > 30 or not MatchesLearned(request.id) or
             self.version ~= MilestoneTracking.Version(request.id) then self:Start(false, LC.milestoneStale) return end
-        local candidate = IdentifyMilestoneLocation(raw)
         if candidate then
             self:ConfirmDestination(candidate.id, MilestoneCatalogueCaption(candidate))
+        elseif request.raw then
+            self:Edit(request.id, LC.milestonePickerFallback)
         else
             self:Search("", LC.milestoneNoMatch)
         end

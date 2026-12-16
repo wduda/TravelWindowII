@@ -16,6 +16,9 @@ function ChatLogHandler(sender, args)
         FilterTravelSkills(message)
     end
     if TravelInfo.gen then
+        if args.ChatType == Turbine.ChatType.Standard and _G.milestoneManager then
+            _G.milestoneManager:RawLocation(message)
+        end
         HandleMilestoneChat(message, args.ChatType)
     end
 end

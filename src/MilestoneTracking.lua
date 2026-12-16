@@ -297,13 +297,26 @@ end
 
 function MilestoneTracking.CompleteUse(message, player, now)
     local click = pendingClick
-    if not click then return end
-    if now < click.time or now - click.time > 30 then
-        pendingClick = nil
+    if click and (now < click.time or now - click.time > 30) then
+        click, pendingClick = nil, nil
+    end
+    if not click and (not MilestoneStore.Ready() or not next(rows)) then return end
+    local observation = MilestoneTracking.ParseSuccessfulUse(message, player)
+    if not observation then return end
+    if not click then
+        -- Named travel can corroborate an identified destination without identifying the skill used.
+        local id = observation.destination and UniqueMilestoneCatalogueMatch(observation.destination)
+        if not id then return end
+        local destinationId = Key(id)
+        for _, assigned in pairs(rows) do
+            if assigned == destinationId then
+                MilestoneNames.Observe(id, observation.destination, "EN")
+                break
+            end
+        end
         return
     end
-    local observation = MilestoneTracking.ParseSuccessfulUse(message, player)
-    if not observation or (observation.skillId and observation.skillId ~= tonumber(click.id)) then return end
+    if observation.skillId and observation.skillId ~= tonumber(click.id) then return end
     pendingClick = nil
     if not observation.destination or click.version ~= MilestoneTracking.Version(click.id) then return end
     if MilestoneStore.Ready() then

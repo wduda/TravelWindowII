@@ -42,8 +42,15 @@ function button(caption)
     error('missing button: ' .. caption)
 end
 function advance() if milestoneManager.Update then milestoneManager:Update() end end
+function skillList()
+    for _, child in ipairs(milestoneManager.panel.children) do
+        if child.items then return child end
+    end
+    error('missing skill list')
+end
 function selectSkill(id)
-    for _, qs in ipairs(milestoneManager.quickslots) do
+    for _, row in ipairs(skillList().items) do
+        local qs = row.children[1]
         if qs.shortcut.skill and qs.shortcut.skill.id == id then
             qs:MouseDown({Button = 1})
             button(LC.milestoneReviewSelected)
@@ -64,7 +71,7 @@ class MilestoneBindingsTest(unittest.TestCase):
         seed.execute("assert(assign(a, 194) and assign(b, 154))")
         cls.disk = copy_lua(seed.globals().disk)
 
-    def test_native_picker_two_clicks_and_restoration(self):
+    def test_native_picker_rows_and_location_capture(self):
         picker = session()
         picker.execute("""
 local existing = {}
@@ -76,54 +83,101 @@ for _, definition in ipairs(TravelInfo.gen.skills) do
 end
 -- Main-window order has no effect on the identification picker.
 TravelShortcuts[1], TravelShortcuts[2] = TravelShortcuts[2], TravelShortcuts[1]
+assert(assign(b, 154))
 combat('This location is now bound to your milestone skill.', Turbine.ChatType.Standard)
-assert(#milestoneManager.quickslots == 11)
-for i, qs in ipairs(milestoneManager.quickslots) do
-    assert(qs.shortcut.skill.milestoneSlot == i)
+local rows = skillList().items
+assert(#rows == 11 and milestoneManager.height > milestoneManager.width)
+for i, row in ipairs(rows) do
+    local icon, face = unpack(row.children)
+    assert(icon.shortcut.skill.milestoneSlot == i and icon.left < face.left)
+    assert(face.mouseVisible == false)
+    local edge = face.left
+    for tile = 3, #row.children do
+        local capture = row.children[tile]
+        assert(capture.left <= edge and capture.width == capture.height and capture.shortcut.data == '/loc')
+        edge = capture.left + capture.width
+    end
+    assert(edge == face.left + face.width)
 end
-local first, third = milestoneManager.quickslots[1], milestoneManager.quickslots[3]
-local native = first.shortcut
-first:MouseDown({Button = 2})
-assert(first.shortcut == native)
-first:MouseDown({Button = 1})
-local alias = first.shortcut
-assert(alias.kind == Turbine.UI.Lotro.ShortcutType.Alias)
-local cmd = alias.data:sub(7):gsub(';loc', 'Eriador: The Shire: 31.4S, 71.1W')
-TravelCommand:Execute('trav', cmd)
-assert(milestoneManager.page == 'skills' and not id(a) and not milestoneManager.request.time)
-third:MouseDown({Button = 1})
-assert(first.shortcut == native)
-TravelCommand:Execute('trav', cmd)
-assert(milestoneManager.page == 'skills' and not id(a))
-first:MouseDown({Button = 1})
-cmd = first.shortcut.data:sub(7):gsub(';loc', 'Eriador: The Shire: 31.4S, 71.1W')
-alias = first.shortcut
-first:MouseUp({Button = 1})
-first:MouseDown({Button = 1})
-assert(first.shortcut == alias)
-TravelCommand:Execute('trav', cmd)
+local firstFace, thirdFace = rows[1].children[2], rows[3].children[2]
+assert(firstFace.children[1].text == one.skill.name and firstFace.children[2].text == LC.milestoneNone)
+assert(thirdFace.children[1].text == three.skill.name and thirdFace.children[2].text == MilestoneTracking.Label(b))
+local icon, capture = rows[1].children[1], rows[1].children[#rows[1].children]
+local native = icon.shortcut
+icon:MouseDown({Button = 2})
+assert(icon.shortcut == native)
+icon:MouseDown({Button = 1})
+assert(not icon.shortcut and not milestoneManager.request)
+icon:MouseUp({Button = 1})
+icon:Update()
+assert(icon.shortcut == native)
+local loc = 'You are on Test server Test at r1 lx752 ly928 ox100.0 oy40.0 oz20.0 h0.0'
+capture:MouseDown({Button = 2})
+combat(loc, Turbine.ChatType.Standard)
+assert(not milestoneManager.request)
+capture:MouseDown({Button = 1})
+capture:MouseUp({Button = 1})
+combat(loc, Turbine.ChatType.Say)
+assert(not milestoneManager.request.received)
+combat(loc, Turbine.ChatType.Standard)
 assert(milestoneManager.page == 'skills' and not id(a))
 advance()
 assert(milestoneManager.page == 'review')
 button(LC.milestoneConfirm)
-assert(id(a) == '194' and not milestoneManager)
+assert(id(a) == '194' and id(b) == '154' and not milestoneManager)
+
+Turbine.UI.Display.GetHeight = function() return 480 end
 TravelCommand:Execute('trav', 'milestones')
-first = milestoneManager.quickslots[1]
-native = first.shortcut
-first:MouseDown({Button = 1})
-now = now + 31
+assert(skillList().scrollbar and milestoneManager.height <= 480)
+capture = skillList().items[3].children[3]
+capture:MouseDown({Button = 1})
+capture:DragDrop()
+combat(loc, Turbine.ChatType.Standard)
+assert(not milestoneManager.request)
+capture:MouseDown({Button = 1})
+capture:MouseUp({Button = 1})
+combat(loc:gsub(' ox', ' cInside ox'), Turbine.ChatType.Standard)
 advance()
-assert(first.shortcut.kind == Turbine.UI.Lotro.ShortcutType.Alias)
-first:MouseUp({Button = 1})
-now = now + 0.6
+assert(milestoneManager.page == 'edit' and milestoneManager.id == b)
+button(LC.milestoneBack)
+capture = skillList().items[3].children[3]
+capture:MouseDown({Button = 1})
+capture:MouseUp({Button = 1})
+now = now + 2.1
 advance()
-assert(first.shortcut == native and not milestoneManager.request)
-first:MouseDown({Button = 1})
-first:DragDrop()
-now = now + 0.6
+assert(milestoneManager.page == 'edit' and milestoneManager.id == b)
+local fallback
+for _, child in ipairs(milestoneManager.panel.children) do if child.shortcut then fallback = child end end
+fallback:MouseDown({Button = 1})
+local cmd = fallback.shortcut.data:sub(7):gsub(';loc', 'Eriador: The Shire: 31.4S, 71.1W')
+TravelCommand:Execute('trav', cmd)
 advance()
-assert(first.shortcut == native and not milestoneManager.request)
+assert(milestoneManager.page == 'review' and id(b) == '154')
 """)
+
+    def test_named_success_confirms_existing_destination_without_a_twii_click(self):
+        lua = session()
+        lua.execute("""
+local message = 'Kyareth applied a benefit with Return to Maergrind, The Noble Gate (Gundabad) on Kyareth.'
+Player.GetName = function() return 'Kyareth' end
+-- Recreate the provisional state of the destination before this report.
+MilestoneData.records[309].nameStatus = 'redbookLandmarkCandidate'
+assert(assign(a, 194))
+combat(message)
+assert(not MilestoneNames.Get(309) and id(a) == '194' and not id(b))
+assert(assign(b, 309) and MilestoneTracking.Label(b):match('^Near '))
+local version = MilestoneTracking.Version(b)
+local characterWrites = count('save', 'Character')
+combat(message, Turbine.ChatType.Say)
+assert(MilestoneTracking.Label(b):match('^Near '))
+combat(message)
+assert(MilestoneTracking.Label(b) == 'Maergrind, The Noble Gate (Gundabad)')
+assert(id(a) == '194' and id(b) == '309' and MilestoneTracking.Version(b) == version)
+assert(count('save', 'Character') == characterWrites)
+assert(MilestoneNames.Get(309) == MilestoneTracking.Label(b))
+""")
+        reloaded = session(disk=copy_lua(lua.globals().disk))
+        self.assertEqual(reloaded.eval("MilestoneNames.Get(309)"), "Maergrind, The Noble Gate (Gundabad)")
 
     def test_observed_names_survive_reload_and_other_characters(self):
         learned = session()
@@ -454,7 +508,7 @@ button(LC.milestoneConfirm)
 assert(MilestoneStore.Ready() and count('save') == 0)
 three.found = false
 combat('This location is now bound to your milestone skill.', Turbine.ChatType.Standard)
-assert(milestoneManager.page == 'skills' and #milestoneManager.quickslots == 1)
+assert(milestoneManager.page == 'skills' and #skillList().items == 1)
 selectSkill(a)
 button(LC.milestoneSearch)
 local input

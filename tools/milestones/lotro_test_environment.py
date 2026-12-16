@@ -164,11 +164,16 @@ function base:SetShortcut(value) self.shortcut = value end
 function base:SetText(value) self.text = value end
 function base:GetText() return self.text end
 function base:SetPosition(x, y) self.left, self.top = x, y end
+function base:GetPosition() return self.left, self.top end
 function base:SetSize(width, height) self.width, self.height = width, height end
 setmetatable(base, {__index = function(_, key)
     if string.sub(key, 1, 3) == 'Set' then return function() end end
 end})
 local widget = class(base)
+local listBox = class(base)
+function listBox:Constructor() self.items = {} end
+function listBox:AddItem(item) table.insert(self.items, item) end
+function listBox:SetVerticalScrollBar(scrollbar) self.scrollbar = scrollbar end
 local nativeShortcut = class(base)
 function nativeShortcut:Constructor(kind, data) self.kind, self.data = kind, data end
 function nativeShortcut:GetData() return self.data end
@@ -192,7 +197,7 @@ Turbine = {
     Chat = {},
     Shell = {WriteLine = function(message) table.insert(messages, message) end},
     UI = {
-        Window = base, Control = widget, Label = widget,
+        Window = base, Control = widget, Label = widget, ListBox = listBox,
         Color = function() return {} end,
         Display = {GetSize = function() return 1920, 1080 end,
             GetWidth = function() return 1920 end, GetHeight = function() return 1080 end},

@@ -66,6 +66,10 @@ function GetMilestoneCatalogueDestination(id, short)
     if record then return Display(record, short) end
 end
 
+function UniqueMilestoneCatalogueMatch(destination)
+    return observedNames[destination] or nil
+end
+
 -- Only the verified English combat grammar currently produces observations.
 function ResolveMilestoneCatalogueDestination(destination, currentId)
     local observed = MilestoneNames and MilestoneNames.Resolve(destination, currentId)
@@ -76,7 +80,7 @@ function ResolveMilestoneCatalogueDestination(destination, currentId)
         EnglishName(record) == destination then
         return record.id
     end
-    return observedNames[destination] or nil
+    return UniqueMilestoneCatalogueMatch(destination)
 end
 
 local function NormalizeMilestoneContext(text)
@@ -112,8 +116,7 @@ end
 
 -- Rounded client coordinates can place several stones within the same radius.
 -- Only a single marker in the reported world is eligible for confirmation.
-function IdentifyMilestoneLocation(raw)
-    local location = ParseMilestoneLocation(raw)
+local function MatchLocation(location)
     if not location or not location.worldRegion then return nil end
     local candidate
     for _, record in ipairs(MilestoneData.records) do
@@ -127,4 +130,28 @@ function IdentifyMilestoneLocation(raw)
         end
     end
     return candidate
+end
+
+function IdentifyMilestoneLocation(raw)
+    return MatchLocation(ParseMilestoneLocation(raw))
+end
+
+local locationPrefixes = {English = "You are ", German = "Ihr seid ",
+    French = "Vous vous trouvez ", Spanish = "Estás en ", Russian = "Ваше местонахождение"}
+
+function IdentifyMilestoneRawLocation(message)
+    local prefix
+    for language, text in pairs(locationPrefixes) do
+        if GLocale == Turbine.Language[language] then prefix = text break end
+    end
+    if not prefix or message:sub(1, #prefix) ~= prefix then return false end
+    local region, lx, ly, context, ox, oy = message:match(
+        " r(%d+) lx(%d+[.,]?%d*) ly(%d+[.,]?%d*)%s+(.-)ox([+-]?%d+[.,]?%d*) oy([+-]?%d+[.,]?%d*)%s+oz[+-]?%d")
+    if not region then return false end
+    if context ~= "" then return true end
+    region = tonumber(region)
+    if not MilestoneData.worlds[region] then return true end
+    return true, MatchLocation({worldRegion = region,
+        latitude = (math.floor(EuroNormalize(ly) / 8) * 160 + EuroNormalize(oy) - 24880) / 200,
+        longitude = (math.floor(EuroNormalize(lx) / 8) * 160 + EuroNormalize(ox) - 29360) / 200})
 end
