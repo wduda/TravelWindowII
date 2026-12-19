@@ -976,6 +976,7 @@ end
 
 -- function to add the list of shortcuts to the sort tab
 function OptionsPanel:AddSortList()
+    if self.sortListBox then self.sortListBox:SetParent(nil) end
     local sortListWidth = 370
 
     -- create a listbox for all the shortcuts to be sorted

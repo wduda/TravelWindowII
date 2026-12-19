@@ -12,8 +12,6 @@ function TravelShortcut:Constructor(sType, tType, skill)
     self.found = false
     self.skill = skill
     self.skill.shortcut = self
-    self.normalizedName = skill.name:lower()
-    self.normalizedLabel = self:GetLabel():lower()
     self.travelType = tType;
     self.acquireText = nil
 
@@ -100,12 +98,19 @@ function TravelShortcut:GetDescription()
     return self.skill.desc;
 end
 
+local function BoundLabel(shortcut)
+    if shortcut.skill.milestoneSlot then
+        local destination = MilestoneTracking.Label(shortcut.skill.id, Settings.useZoneNames == 0)
+        if destination then return string.format(LC.milestoneLabel, destination, shortcut.skill.milestoneSlot) end
+    end
+end
+
 function TravelShortcut:GetLabel()
-    return self.skill.label;
+    return BoundLabel(self) or self.skill.label
 end
 
 function TravelShortcut:GetListLabel()
-    return self.skill.listLabel;
+    return BoundLabel(self) or self.skill.listLabel
 end
 
 function TravelShortcut:SetIndex(value)
@@ -370,30 +375,23 @@ function SwapNavPanelSkill(first, second)
     _G.travel.dirty = true
 end
 
-function SortByName()
-    local comp = function(a, b)
-        if a.normalizedName > b.normalizedName then
-            return true;
-        elseif a.normalizedName == b.normalizedName then
-            return a:GetData() > b:GetData();
-        else
-            return false;
-        end
+local function SortAlphabetically(field)
+    local keys = {}
+    for _, shortcut in ipairs(TravelShortcuts) do
+        keys[shortcut] = (BoundLabel(shortcut) or shortcut.skill[field]):lower()
     end
-    SortShortcuts(TravelShortcuts, comp)
+    SortShortcuts(TravelShortcuts, function(a, b)
+        if keys[a] == keys[b] then return a:GetData() > b:GetData() end
+        return keys[a] > keys[b]
+    end)
+end
+
+function SortByName()
+    SortAlphabetically("name")
 end
 
 function SortByLabel()
-    local comp = function(a, b)
-        if a.normalizedLabel > b.normalizedLabel then
-            return true;
-        elseif a.normalizedName == b.normalizedName then
-            return a:GetData() > b:GetData();
-        else
-            return false;
-        end
-    end
-    SortShortcuts(TravelShortcuts, comp)
+    SortAlphabetically("label")
 end
 
 function SortByLevel()
@@ -426,7 +424,7 @@ function SortShortcuts(sc, comp)
 
     -- perform an optimized bubble sort
     local n = #sc;
-    while n > 2 do
+    while n > 1 do
         local new_n = 1;
         for i = 2, n do
             if comp(sc[i - 1], sc[i]) then

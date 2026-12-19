@@ -69,6 +69,9 @@ function SettingsMenu:Constructor(parentWindow)
         MenuItems:Add(ButtonMenu)
         MenuItems:Add(self.menuOptions)
     else
+        local milestones = Turbine.UI.MenuItem(LC.milestoneTitle)
+        milestones.Click = function() OpenMilestoneManager(false) end
+        MenuItems:Add(milestones)
         MenuItems:Add(Filters)
         MenuItems:Add(Mode)
         MenuItems:Add(ButtonMenu)

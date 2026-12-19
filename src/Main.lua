@@ -48,6 +48,11 @@ ToggleButton = TravelWindowII.src.TravelButton()
 
 -- create the travel window
 _G.travel = TravelWindow()
+AddCallback(Turbine.Chat, "Received", ChatLogHandler)
+if TravelInfo.gen then
+    MilestoneNames.Load()
+    MilestoneStore.Load()
+end
 
 NewShortcutEvent = function()
     _G.travel.dirty = true -- reset list of shortcuts
@@ -63,6 +68,10 @@ end
 
 -- handle unload event and save settings
 plugin.Unload = function()
+    RemoveCallback(Turbine.Chat, "Received", ChatLogHandler)
+    MilestoneTracking.ClearPendingClick()
+    MilestoneStore.Stop()
+    MilestoneNames.Stop()
     SaveSettings()
     SaveSettingsStrings(Turbine.DataScope.Account, AccountSettingsStrings)
 end
@@ -72,7 +81,11 @@ TravelCommand = Turbine.ShellCommand()
 
 -- handle the travel commands
 function TravelCommand:Execute(command, arguments)
-    if (arguments == "show") then
+    if arguments == "milestones" then
+        OpenMilestoneManager(false)
+    elseif arguments and arguments:match("^milestone%-location%s") then
+        if _G.milestoneManager then _G.milestoneManager:Location(arguments) end
+    elseif (arguments == "show") then
         _G.travel:SetVisible(true)
         _G.travel:Activate()
     elseif (arguments == "hide") then
@@ -84,18 +97,9 @@ function TravelCommand:Execute(command, arguments)
         _G.travel:ManualSkillScan();
     elseif (arguments == "update") then
         ShowUpdateNotification(true)
-    elseif (arguments == "debug") then
-        TravelDebugEnabled = not TravelDebugEnabled
+    elseif arguments == "debug" or arguments == "debug on" or arguments == "debug off" then
+        TravelDebugEnabled = arguments == "debug on" or (arguments == "debug" and not TravelDebugEnabled)
         _G.travel.MapTab:UpdateDebugLabelVisibility()
-        Turbine.Shell.WriteLine("Travel debug mode: " .. (TravelDebugEnabled and "on" or "off"))
-    elseif (arguments == "debug on") then
-        TravelDebugEnabled = true
-        _G.travel.MapTab:UpdateDebugLabelVisibility()
-        Turbine.Shell.WriteLine("Travel debug mode: on")
-    elseif (arguments == "debug off") then
-        TravelDebugEnabled = false
-        _G.travel.MapTab:UpdateDebugLabelVisibility()
-        Turbine.Shell.WriteLine("Travel debug mode: off")
     elseif arguments == "debug found" then
         for i = 1, #TravelShortcuts do
             local shortcut = TravelShortcuts[i]
@@ -113,7 +117,7 @@ function TravelCommand:Execute(command, arguments)
 end
 
 function TravelCommand:GetHelp()
-    Turbine.Shell.WriteLine(LC.help)
+    Turbine.Shell.WriteLine(LC.help .. LC.milestoneHelp)
 end
 
 -- add the command to the shell

@@ -2288,6 +2288,7 @@
 
 [[gen]]
     id="0x700256BA"
+    milestoneSlot=1
     name="Return Home"
     EN={}
     DE={label="1. Markstein"}
@@ -2299,6 +2300,7 @@
 
 [[gen]]
     id="0x70025792"
+    milestoneSlot=2
     name="Return Home 2"
     EN={}
     DE={label="2. Markstein"}
@@ -2311,6 +2313,7 @@
 
 [[gen]]
     id="0x70025793"
+    milestoneSlot=3
     name="Return Home 3"
     EN={}
     DE={label="3. Markstein"}
@@ -2323,6 +2326,7 @@
 
 [[gen]]
     id="0x70025794"
+    milestoneSlot=4
     name="Return Home 4"
     EN={}
     DE={label="4. Markstein"}
@@ -2335,6 +2339,7 @@
 
 [[gen]]
     id="0x70025795"
+    milestoneSlot=5
     name="Return Home 5"
     EN={}
     DE={label="5. Markstein"}
@@ -2347,6 +2352,7 @@
 
 [[gen]]
     id="0x70025796"
+    milestoneSlot=6
     name="Return Home 6"
     EN={}
     DE={label="6. Markstein"}
@@ -2359,6 +2365,7 @@
 
 [[gen]]
     id="0x7002FF62"
+    milestoneSlot=7
     name="Return Home 7"
     EN={}
     DE={label="7. Markstein"}
@@ -2371,6 +2378,7 @@
 
 [[gen]]
     id="0x7002FF61"
+    milestoneSlot=8
     name="Return Home 8"
     EN={}
     DE={label="8. Markstein"}
@@ -2383,6 +2391,7 @@
 
 [[gen]]
     id="0x7002FF60"
+    milestoneSlot=9
     name="Return Home 9"
     EN={}
     DE={label="9. Markstein"}
@@ -2395,6 +2404,7 @@
 
 [[gen]]
     id="0x7002FF5F"
+    milestoneSlot=10
     name="Return Home 10"
     EN={}
     DE={label="10. Markstein"}
@@ -2407,6 +2417,7 @@
 
 [[gen]]
     id="0x7002FF63"
+    milestoneSlot=11
     name="Return Home 11"
     EN={}
     DE={label="11. Markstein"}

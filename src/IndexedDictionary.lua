@@ -7,7 +7,7 @@ local ValidSkillKeys = {
     "EN", "DE", "FR", "ES", "RU",
     "map", "overlap", "level", "minLevel", "store", "autoLevel",
     "acquire", "cost", "amount", "token", "coords", "rep", "repLevel",
-    "quest", "deed", "vendor", "allegiance", "rank"
+    "quest", "deed", "vendor", "allegiance", "rank", "milestoneSlot"
 }
 
 function IndexedDictionary:Constructor(parent, title)
@@ -133,6 +133,20 @@ function IndexedDictionary:VerifySkill(skill)
 
     if skill.level == nil then
         Turbine.Shell.WriteLine("Skill missing level " .. skill.id);
+    end
+
+    if skill.milestoneSlot ~= nil then
+        local slot = skill.milestoneSlot
+        if type(slot) ~= "number" or slot < 1 or slot > 2147483647 or slot ~= math.floor(slot) then
+            Turbine.Shell.WriteLine("Invalid milestone slot for " .. skill.id)
+            return false
+        end
+        for _, existing in ipairs(self.skills) do
+            if existing.milestoneSlot == slot then
+                Turbine.Shell.WriteLine("Duplicate milestone slot " .. tostring(slot))
+                return false
+            end
+        end
     end
 
     for k, v in pairs(skill) do

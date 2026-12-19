@@ -134,6 +134,7 @@ function TravelListTab:AddItem(shortcut)
                 Menu:AddRemoveQsOption(shortcut)
                 Menu:ShowMenu();
             else
+                if args.Button == Turbine.UI.MouseButton.Left then TrackMilestoneQuickslotClick(shortcut) end
                 if (Settings.hideOnTravel == 1) then
                     self.parent:SetVisible(false);
                 end
