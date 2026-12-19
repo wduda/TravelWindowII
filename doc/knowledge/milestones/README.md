@@ -6,19 +6,19 @@ The [game behavior](../game-behavior.md), [plugin environment](../plugin-environ
 
 ## What a successful trip tells us
 
-A successful English combat message can name the destination or say only `Return Home N`. The plugin checks the category, actor, recipient and recent TWII skill click before using the message. A named success can correct the clicked skill. A matching generic success consumes the click and preserves the existing destination. The actual destination text takes priority over a catalogue caption. An identified skill keeps its numeric destination when its successful-use text supplies a corrected name. Exact matches to another known destination can repair the clicked skill. An unidentified name remains session-local until a destination is chosen. [Game and skill observations](game-and-skill-behavior.md)
+A successful English combat message can name the destination or say only `Return Home N`. The plugin checks the category, actor and recipient. A named success tied to a recent TWII click can correct that skill's assignment. A matching generic success consumes the click and preserves the existing destination. Without a tracked click, an exact, unique catalogue match can confirm the name of an already assigned destination. That confirmation updates the account name collection and refreshes the label while leaving the assignment intact. An unidentified name from a tracked click remains session-local until a destination is chosen. [Game and skill observations](game-and-skill-behavior.md)
 
 Observed names are stored separately under the Account-scope key TravelWindowII_MilestoneNames. Its version-1 document contains names[destinationId][language] entries with a latest name and a seen set of distinct names. IDs and schema versions are decimal strings. The character document TravelWindowII_Milestones keeps numeric bindings and history. The current successful-use parser supplies English observations, marked EN independently of the UI language.
 
 The name collection preserves alternatives for later catalogue review. A collected name changes displayed text and explicit A–Z comparisons. Saved skill order stays intact. A collection entry can improve later exact-name matching across characters. Undo restores the character assignment while leaving the source observations available for review.
 
-The identification popup uses native quickslots in milestone-slot order, including for a character with one learned milestone. The first click selects an icon and installs a location alias. The second activates that alias. Location confirmation waits until a later UI update so the alias remains alive during native dispatch. Review selected skill opens catalogue search and repair actions.
+The identification popup lists learned skills vertically in milestone-slot order. Each row has a native skill quickslot for the tooltip and an adjacent control labeled with the Return Home skill and known destination. The right-hand control runs the localized `/loc` command. TWII waits until a later UI update before opening the confirmation page. The edit screen offers the inline location capture and catalogue search when the raw command provides no usable match.
 
 A player reported seeing both forms for the same binding depending on whether its native tooltip had been displayed. The paired screenshots preserve the visible induction labels. They do not show combat chat. The fresh-session keyboard comparison is still open. [Tooltip report and reproduction](tooltip-loading.md)
 
 ## Catalogue and language
 
-All 351 markers retain their stable numeric IDs. The current captions comprise 38 observed or reported names, 230 wiki candidates, 70 Red Book nearest-landmark candidates and 13 geographic fallbacks. Destination 343 now has the candidate caption Kol Sákla in place of Shalar Bayan. Actual successful-use names continue to take priority. [Catalogue evidence](catalogue-format.md)
+`src/MilestoneData.lua` is the authoritative catalogue for destination IDs, names, and name evidence status. [Catalogue evidence](catalogue-format.md)
 
 The generated `MilestoneData.lua` holds destination records and multilingual place names. Its English names remain available for matching after the display language is selected. Milestone skill definitions stay in `SkillData.lua`. UI strings use `LocaleStrings.lua` and the existing language detector, with translations in English, German, French, Spanish and Russian.
 
@@ -26,9 +26,9 @@ The catalogue has 351 French and 351 German destination captions. Spanish and Ru
 
 ## Red Book enrichment, December 8
 
-The December 8 English export has 351 records. Every record matches an existing marker using the game object template, a narrow coordinate tolerance and area context for coincident phases. Existing numeric IDs and precise outdoor positions are preserved. The nearest-landmark inference remains distinct from a native destination name. High/medium candidates improve weak captions, while observed names and unambiguous wiki labels retain priority. An exact, attributable successful-use message can corroborate a unique candidate. Keep the raw export local and supply it when regenerating the checked-in catalogue. [Regeneration instructions](../../../tools/milestones/README.md#red-book-input)
+The December 8 English export has 351 records. Every record matches an existing marker using the game object template, a narrow coordinate tolerance and area context for coincident phases. Existing numeric IDs and precise outdoor positions are preserved. Its nearest-landmark captions are provisional. An exact, attributable successful-use message can corroborate a unique candidate. Catalogue rebuilds carry forward those captions and their evidence status, so the raw export is optional. [Regeneration instructions](../../../tools/milestones/README.md#red-book-input)
 
-The file marks five records as indoors, while the supplied description mentioned eight. Those five IDs remain available for manual identification and saved bindings. Their internal coordinates are omitted from runtime world positions and location suggestions. The 77 records on nonzero content layers remain in the catalogue with their layer numbers. Their presence can depend on the active game content. Duplicate outdoor captions include the localized coordinate-world name and position to distinguish phases.
+The file marks five records as indoors, while the supplied description mentioned eight. Those five IDs remain available for manual identification and saved bindings. Internal coordinates are omitted from runtime world positions and location suggestions. The Red Book audit records 77 nonzero-layer rows, whose presence can depend on active content. Duplicate outdoor captions include the localized coordinate-world name and position to distinguish phases.
 
 The export reports Rhovanion for some markers that the existing coordinate-world data places in Gondor. Its region text is retained as source metadata, while existing coordinate-world IDs continue to drive position matching. RB record numbers remain in the original evidence file and are omitted from runtime data.
 
@@ -43,7 +43,37 @@ The export reports Rhovanion for some markers that the existing coordinate-world
 
 ## Client checks
 
-The earlier trial has reported Classic and Mini capture, manual location capture, and independent destinations for skill 11 at Hobbiton-Bywater and skill 3 at the Twenty-first Hall. The production binding tests separately cover the new modules using simulated storage and UI. [Dated client observations](game-and-skill-behavior.md#current-test-and-storage-boundary) · [Offline test instructions](../../../tools/milestones/README.md#run-the-binding-tests)
+**December 15, 2026, same-character reload passed.** The player reported using three identification methods across all 11 milestone slots on one character. After reloading the plugin, all 11 slot-to-destination assignments and displayed labels were still present.
+
+**December 15, 2026, named travel confirmed Kol Sákla.** After a successful trip, the player reported the TWII message `Milestone 2 now leads to Kol Sákla (Parth Rhavas, the Lothfold).` The earlier location capture and native tooltip identify catalogue destination 343. The confirmed name keeps its destination ID and coordinates. [Earlier location and tooltip evidence](game-and-skill-behavior.md)
+
+**December 15, 2026, two indoor names confirmed.** The player reported `Kyareth applied a benefit with Return to Annâk-khurfu (Elderslade) on Kyareth.` TWII updated Milestone 4 to that name. This confirmed catalogue destination 62. The player also confirmed destination 230 as Hall of Vérnozal (Gundabad).
+
+The player reported full `/loc` output in the indoor areas they tested and usable `;loc` output in newer Mordor zones where `/loc` did not work. Coordinate matching currently covers outdoor records. Paired command samples at those sites are still needed to check the output fields and determine whether an indoor area name uniquely identifies the stone.
+
+Source inspection found that MoorMap retains the indoor indicator and vertical offset `oz`, and can distinguish overlapping floors at Annâk-khurfu. Offline replay of the Gath Forthnír sample reproduced its normalized coordinates. TWII recognizes `cInside` and leaves identification to catalogue search. A future indoor match would need verified indoor candidates and enough context to reject ambiguous floors. A close interior coordinate does not establish a safe point on a world overview. [Coordinate research](research.md#5-coordinates-and-map-presentation)
+
+**December 16, 2026, named travel confirmed Maergrind.** The player assigned destination 309 and reported `Kyareth applied a benefit with Return to Maergrind, The Noble Gate (Gundabad) on Kyareth.` The label stayed provisional during the client test. The offline harness reproduced that outcome when the success arrived without a tracked TWII click. The catalogue now uses the confirmed name, and the same chat message can confirm an assigned catalogue destination without a click.
+
+**December 16, 2026, named travel confirmed Festival Grounds.** For destination 32, the player reported `Kyareth applied a benefit with Return to Festival Grounds (Bree-land) on Kyareth.` TWII displayed `Milestone 2 now leads to Festival Grounds (Bree-land).`
+
+**December 16, 2026, named travel confirmed Gath Forthnír.** For destination 92, the player reported `Kyareth applied a benefit with Return to Gath Forthnír (Angmar) on Kyareth.` TWII displayed `Milestone 2 now leads to Gath Forthnír (Angmar).` The accompanying `/loc` output includes `r1 lx2008 ly1768 cInside ox92.83 oy-1.41 oz-47.71 h116.7`. The existing normalization yields 52.39295N, 54.46415E, about 0.012 coordinate units from the source marker. The full raw sample is in the local named-catalogue evidence.
+
+**December 16, 2026, the native tooltip confirmed Thorin's Hall - The Great Hall (Ered Luin).** The `/loc` sample for destination 177 includes `r1 lx1944 ly2000 cInside ox-4.43 oy44.76 oz-198.28`. Normalization yields 75.82380N, 47.57785E, about 0.013 coordinate units from the indoor marker. The full raw sample is in the local named-catalogue evidence.
+
+**December 16, 2026, destination 153 is blocked for name verification.** The player and a LOTRO forum post report that the Frostbluff milestone is unusable. The catalogue uses **Winter-home** as a provisional label. **Winter-home (Frostbluff)** is a possible native name awaiting a tooltip or named travel result. [Frostbluff forum report](https://forums.lotro.com/index.php?threads/sugar-plum-house-decorations.29012/post-270068)
+
+**December 16, 2026, the native tooltip confirmed Dhol Têg (Heledhris, Rift of Shornshards).** For destination 19, the `/loc` output includes `r6 lx455 ly741 ox157.07 oy107.53 oz565.79`. Normalization yields 50.26235S, 101.21465W, about 0.021 coordinate units from the source marker. The full raw sample is in the local named-catalogue evidence.
+
+**December 16, 2026, the native tooltip confirmed Dorngol (Heledhris, Rift of Shornshards).** For destination 83, the `/loc` output includes `r6 lx572 ly709 ox95.44 oy109.77 oz418.24`. Normalization yields 53.45115S, 89.52280W, about 0.011 coordinate units from the source marker. The full raw sample is in the local named-catalogue evidence.
+
+**December 16, 2026, the native tooltip confirmed Kûs Chela (Nan Ogol, the Fell-vale).** The player reported a successful location capture for destination 310. The `/loc` output includes `r6 lx723 ly875 ox70.10 oy76.52 oz579.74`. Normalization yields 36.81740S, 74.44950W, about 0.035 coordinate units from the source marker. The full raw sample is in the local named-catalogue evidence.
+
+Later native tooltip checks include Estolad Mernael (Mirkwood), Middlemead (Eastfold), Underharrow (Eastfold) and Hanamíku (The Hatokáli Fells). The catalogue carries the confirmations. At handoff its 61 provisional captions are the full local checklist. Seven are blocked: Frostbluff 153, inaccessible Hithaeglir 82/109/255/294, and off-map coordinates for 115/171. The 54 open entries are grouped by region in `inbox/milestone-name-checklist.md`.
+
+Source inspection of the supplied account save found eleven English destination names, all matching the catalogue at the time. This corroborates account-scope storage for that file. Same-character binding persistence was checked separately by reloading the plugin.
+
+The earlier trial has reported Classic and Mini capture, manual location capture, and independent destinations for skill 11 at Hobbiton-Bywater and skill 3 at the Twenty-first Hall. The production binding tests separately cover the new modules using simulated storage and UI. [Dated client observations](game-and-skill-behavior.md#november-prototype-tests-and-storage) · [Offline test instructions](../../../tools/milestones/README.md#run-the-binding-tests)
 
 Earlier on November 25, 2026 the five production test groups passed under Lua 5.1 and all 46 plugin Lua files compiled. Rebuilding the pinned snapshot reproduced the contents of 15 outputs, including the numeric ID ledger and the two Lua tables. The generators now place their new paths in the Lua file headers.
 
@@ -53,10 +83,12 @@ The December 1 working version adds account-wide observed names and the two-clic
 
 The December 8 enrichment passes 16 offline tests. All 351 identities match one-to-one, 61 English captions change, and the 38 observed/reported names retain their earlier labels. Indoor positions, content layers, coincident phases and candidate matching have regression coverage.
 
+The working checkout at handoff passed 18 offline tests and compiled 45 plugin Lua files under Lua 5.1. Catalogue regeneration produced identical output with and without Red Book. The checks include full alias coverage across the picker rows, fallback capture, consistent footer positions and catalogue identity preservation. Native rendering and mouse dispatch still need the client checks below.
+
 The following checks still need the game client.
 
-1. In Classic and Mini, bind at a known stone, identify the skill with two clicks and confirm the location. Check the destination in the list and in both pulldown travel modes.
-2. Reload the plugin, check the character’s bindings and log in to another character. Switch the client language and confirm the collected real name takes precedence over the catalogue caption.
+1. In Classic and Mini, bind at a known stone and check the vertical order, native icon tooltips, and destination labels. Click the text beside the bound skill and confirm the location. Try **Use my location** in newer Mordor if `/loc` supplies no usable result. Check whether the Edit button covers the alias artwork and receives clicks across its width. Check the destination in the list and in both pulldown travel modes.
+2. Log in to another character and confirm that the bindings are independent. Switch the client language and confirm the collected real name takes precedence over the catalogue caption.
 3. With an identified skill, compare an attributable named success with a generic success and exercise Undo. Check the Account-scope collection after reload and record the raw message and tooltip exposure when available.
 4. Repeat with one learned milestone and with gaps in the learned slots. Try a held press, a drag or release outside the slot, switching selections, timeout, closing and reopening. Confirm that the picker neither casts the native travel skill nor applies a stale capture to a different slot.
 5. Check missing and existing character files, including whether the client returns data immediately or calls back later. Verify that an unresolved read does not overwrite existing data and that changes made during a save appear after reload once acknowledged.

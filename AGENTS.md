@@ -6,9 +6,21 @@ When closing out a feature, extract the durable findings and decisions into the 
 
 Distinguish source inspection, offline tests, and reported client results. Keep relevant original screenshots beside the knowledge they support and describe whether they show a prototype or the final behavior. Keep raw research inputs in their ignored local directories.
 
+Use `src/MilestoneData.lua` as the authoritative catalogue for milestone destination IDs and names. Use `confirmed` for names with native evidence or an unambiguous wiki match. Use `unconfirmed` for provisional names. Milestone screenshots supplied for verification are temporary inputs.
+
+Keep learned skill IDs, TWII destination IDs and upstream marker IDs distinct. Carry forward the numeric allocation ledger and reserve retired destination IDs. Review changed source marker IDs before allocating new destinations. Use the place name directly in player-facing captions. Keep the local checklist focused on provisional captions. Record name confirmations in the catalogue and update the checklist by destination ID.
+
 ## map view changes
 
 Keep travel skill IDs and map placements aligned between `data/skill_input.toml` and the runtime table in `src/SkillData.lua`. Use a 5 px grid for new or changed shortcut coordinates. Confirm which map copies should remain, and check spacing with both class and reputation skills visible. Keep saved `MapType` IDs stable when adding or reordering region buttons. Use the existing hotspot table for region links, and verify an exit on the saved starting map after a fresh plugin load, before clicking a region button.
+
+For milestone Map View work, derive placement from the current character's identified destination. Treat the coordinate world, `MapType` and the artwork's pixel coordinates as separate values. Calibrate per artwork before placing shortcuts. Keep physical positions separate from visual offsets and require a verified representative point for an indoor destination.
+
+## repository workflow
+
+Search open and closed issues before filing an enhancement. Use the configured project SSH remote for Git operations and verify pushed refs. For a signed commit, use the project deploy key with command-scoped signing settings. GitHub CLI access and the repository deploy key are separate. Report the exact CLI error if it blocks requested issue or release work.
+
+Keep documentation-only integrations separate from milestone implementation edits in the game checkout. Verify the commit paths and the resulting branch ancestry before reporting the merge.
 
 ## skills
 
