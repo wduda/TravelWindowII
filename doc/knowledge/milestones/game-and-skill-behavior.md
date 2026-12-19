@@ -72,7 +72,7 @@ It changes no destination, ID, evidence or model revision and does not confirm a
 - Milestone diagnostics and checkpoint acknowledgements now use the existing scrollable LOC/debug output, newest first, retaining up to 100 session entries across window closure. Background diagnostics do not open the window; explicit acknowledged checkpoint clear discards old output. Full native rendering/scrolling acceptance remains pending.
 - Unload destroys plugin UI. Redundant explicit unload closes/pending-click cleanup were removed; store shutdown remains necessary to invalidate asynchronous work. Turbine libraries remain unchanged.
 
-## Current test and storage boundary
+## November prototype tests and storage
 
 | Compact test | Reported client result |
 |---|---|
@@ -83,7 +83,7 @@ It changes no destination, ID, evidence or model revision and does not confirm a
 | 5 — reload/character/settings isolation | Pending. The stakeholder plans to test and must wait five minutes between milestone uses. |
 | 6 — cleanup/no autosave | Pending. |
 
-Debug checkpoints are explicit Character-scope `load|save|clear|status` commands using only numeric identities/evidence/version metadata, encoded invariantly. They are separate from global options. Load replaces session rows; clear destroys the session set and checkpoint. Initialize a fresh disposable store **clear → acknowledgement → load before collecting records**. Preserve an existing set with an acknowledged save before reload. If save is unavailable, do not clear or load over unsaved observations. Debug-on, ordinary travel, options and unload do not autosave this experiment. A delayed callback does not prove a write was canceled or completed.
+The November prototype used `TravelWindowII_MilestoneDebug` for character-scoped checkpoints written through explicit debug commands. Existing `.plugindata` files under that key are artifacts of the prototype. The current feature reads and writes `TravelWindowII_Milestones` for character bindings and history, and `TravelWindowII_MilestoneNames` for account-wide destination names. [Current storage behavior](README.md#what-a-successful-trip-tells-us)
 
 The previously executed combined offline suite passed with **44 Lua files** compiling, covering parser/attribution, two-row model, output and asynchronous checkpoint cases. It used stubbed storage; real PluginData disk/callback/character/settings behavior remains pending. This documentation harvest did not rerun the harness or perform a game test.
 

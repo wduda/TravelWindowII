@@ -10,7 +10,7 @@ The milestone implementation notes describe the code under review in [PR #332](h
 |---|---|
 | [Game behavior](game-behavior.md) | Native skill bindings, successful-use messages, tooltip loading, locations and content layers. |
 | [Plugin environment](plugin-environment.md) | Lua and Turbine constraints, quickslot events, persistence, localization and verification. |
-| [Views and settings](views-and-settings.md) | Shared settings, font sizing, Mordor artwork and marker calibration, map connectors, borders and opacity. |
+| [Views and settings](views-and-settings.md) | Shared settings, Mordor map calibration and connectors, and the basis for milestone Map View placements. |
 | [Design decisions](design-decisions.md) | Stable identities, saved ordering, observed names, catalogue evidence and the two-click picker. |
 | [Milestone implementation](milestones/README.md) | Current data structures, source coverage, recorded observations and pending client checks. |
 
@@ -25,4 +25,4 @@ The milestone implementation notes describe the code under review in [PR #332](h
 
 Record the game build and client language when known, the action taken and the observed result. Distinguish a reported client result, source inspection, an offline test and an inference.
 
-Keep original screenshots under the topic's evidence directory and link them beside the finding they support. Credit community reports and retain their uncertainty. Update the relevant behavior or decision page when new evidence resolves an open question.
+Keep original screenshots under the topic's evidence directory and link them beside the finding they support. Treat screenshots supplied to verify individual milestone names as temporary inputs. Credit community reports and retain their uncertainty. Update the relevant behavior or decision page when new evidence resolves an open question.
