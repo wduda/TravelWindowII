@@ -30,6 +30,8 @@ def create_environment(root, disk=None, language="English"):
     lua = LuaRuntime(unpack_returned_tuples=True)
     execute_source(lua, root, "src/OldTurbineUtil/Class.lua")
     lua.execute(UI_STUBS)
+    # The fixture stubs import, so load the initializer's UI helper explicitly.
+    execute_source(lua, root, "src/utils/UI.lua")
     execute_source(lua, root, "src/__init__.lua")
     lua.globals().clientItemName = {
         "English": "Mushroom",
