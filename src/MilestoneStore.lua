@@ -14,9 +14,12 @@ function MilestoneStore.Status()
     return state
 end
 
-local function Refresh(labelsChanged)
+local function Refresh(bindingsChanged)
     if stopped then return end
-    if labelsChanged and _G.travel then _G.travel:ReloadLabels() end
+    if bindingsChanged and _G.travel then
+        _G.travel:ReloadLabels()
+        if _G.travel.MapTab then _G.travel.MapTab:UpdateLayout() end
+    end
     if _G.milestoneManager then _G.milestoneManager:StoreChanged() end
 end
 

@@ -17,6 +17,7 @@ RESEARCH = Path(__file__).resolve().parents[2] / "data/milestone-research"
 CATALOGUE = RESEARCH / "catalogue-proposal"
 REV = "2e707ebf14162607f586ecf2948f97fc212090d0"
 URL = "https://lotro-wiki.com/wiki/Milestone?oldid=2078902"
+MARKER_ALIASES = Path(__file__).with_name("marker-id-aliases.json")
 
 
 def clean(s):
@@ -81,9 +82,59 @@ def title(table):
     return ""
 
 
+def resolve_marker_ids(markers, ledger, aliases, numeric_ids, additions):
+    research_ids = {
+        destination: research for research, destination in numeric_ids.items()
+    }
+    if len(research_ids) != len(numeric_ids):
+        raise ValueError("Expected unique TWII destination IDs")
+    marker_ids = [marker["markerId"] for marker in markers]
+    if not marker_ids or len(set(marker_ids)) != len(marker_ids):
+        raise ValueError("Expected a nonempty inventory with unique marker IDs")
+    resolved = dict(ledger)
+    for marker_id, destination in aliases.items():
+        research_id = research_ids.get(destination)
+        if not research_id:
+            raise ValueError(
+                f"Unknown TWII destination {destination} for marker {marker_id}"
+            )
+        if resolved.setdefault(marker_id, research_id) != research_id:
+            raise ValueError(
+                f"Reviewed alias conflicts with the identity ledger for marker {marker_id}"
+            )
+    unknown = set(marker_ids) - resolved.keys()
+    if unknown - additions:
+        raise ValueError(
+            "Review unfamiliar marker IDs before allocating destinations: "
+            + ", ".join(sorted(unknown - additions))
+        )
+    if additions - set(marker_ids):
+        raise ValueError("Every --new-marker ID must appear in the supplied inventory")
+    active = [resolved[marker_id] for marker_id in marker_ids if marker_id in resolved]
+    if len(set(active)) != len(active):
+        raise ValueError("Two active markers resolve to the same TWII destination")
+    for marker_id in sorted(unknown):
+        ledger[marker_id] = resolved[marker_id] = "milestone-" + str(uuid.uuid4())
+    return resolved
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--wiki", required=True)
+    ap.add_argument(
+        "--markers",
+        type=Path,
+        help="Refreshed marker CSV with the pinned export's columns",
+    )
+    ap.add_argument(
+        "--marker-revision", help="Source revision for a refreshed marker CSV"
+    )
+    ap.add_argument(
+        "--new-marker",
+        action="append",
+        default=[],
+        help="Reviewed new stone's source marker ID",
+    )
     ap.add_argument(
         "--maximum-distance",
         type=float,
@@ -91,6 +142,8 @@ def main():
         help="Research screening only; coordinate units, not metres",
     )
     args = ap.parse_args()
+    if bool(args.markers) != bool(args.marker_revision):
+        ap.error("Pass --markers and --marker-revision together")
     wiki_path = Path(args.wiki)
     raw = wiki_path.read_bytes()
     if (
@@ -100,17 +153,18 @@ def main():
         raise ValueError("Expected the pinned wiki snapshot for revision 2078902")
     parser = Tables()
     parser.feed(raw.decode("utf-8-sig"))
-    with (RESEARCH / "evidence/2026-11-08-milestone-catalogue.csv").open(
-        encoding="utf-8-sig", newline=""
-    ) as f:
+    marker_path = (
+        args.markers or RESEARCH / "evidence/2026-11-08-milestone-catalogue.csv"
+    )
+    revision = args.marker_revision or REV
+    with marker_path.open(encoding="utf-8-sig", newline="") as f:
         markers = list(csv.DictReader(f))
-    assert len(markers) == 351
     named = json.loads(
         (RESEARCH / "named-catalogue/named-milestones.json").read_text(
             encoding="utf-8-sig"
         )
     )
-    names_by_marker = {r["marker"]["sourceId"]: r for r in named["records"]}
+    names_by_id = {r["id"]: r for r in named["records"]}
     author = json.loads(
         (CATALOGUE / "author-example-input.json").read_text(encoding="utf-8-sig")
     )
@@ -119,35 +173,48 @@ def main():
     ledger = json.loads(ledger_path.read_text(encoding="utf-8-sig"))
     if not ledger or len(set(ledger.values())) != len(ledger):
         raise ValueError("Expected a populated marker ledger with unique research IDs")
-    for marker in markers:
-        key = marker["markerId"]
-        if key in names_by_marker:
-            existing_id = ledger.setdefault(key, names_by_marker[key]["id"])
-            if existing_id != names_by_marker[key]["id"]:
-                raise ValueError(f"Conflicting research identity for marker {key}")
-        elif key not in ledger:
-            ledger[key] = "milestone-" + str(uuid.uuid4())
+    numeric_ids = json.loads(
+        (CATALOGUE / "numeric-id-ledger.json").read_text(encoding="utf-8")
+    )["idsByResearchId"]
+    aliases = json.loads(MARKER_ALIASES.read_text(encoding="utf-8"))
+    resolved = resolve_marker_ids(
+        markers, ledger, aliases, numeric_ids, set(args.new_marker)
+    )
+    for named_record in named["records"]:
+        key = named_record["marker"]["sourceId"]
+        if key in resolved and resolved[key] != named_record["id"]:
+            raise ValueError(f"Conflicting research identity for marker {key}")
 
     def write(name, data):
         (CATALOGUE / name).write_text(
             json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
         )
 
-    author_marker = next(m for m in markers if m["markerId"] == author_marker_id)
-    author_distance = math.hypot(
-        float(author_marker["latitude"]) - author["position"]["latitude"],
-        float(author_marker["longitude"]) - author["position"]["longitude"],
+    author_id = resolved[author_marker_id]
+    author_marker = next(
+        (m for m in markers if resolved[m["markerId"]] == author_id), None
     )
-    assert author_marker["worldRegion"] == str(author["position"]["worldRegion"])
-    assert (
-        author_marker["zoneId"] == author["position"]["zoneId"]
-        and author_distance < 0.1
-    )
-    names_by_marker[author_marker_id] = {
-        "id": ledger[author_marker_id],
-        "name": author["name"],
-        "nameStatus": author["nameStatus"],
-    }
+    author_association = None
+    if author_marker:
+        author_distance = math.hypot(
+            float(author_marker["latitude"]) - author["position"]["latitude"],
+            float(author_marker["longitude"]) - author["position"]["longitude"],
+        )
+        assert author_marker["worldRegion"] == str(author["position"]["worldRegion"])
+        assert (
+            author_marker["zoneId"] == author["position"]["zoneId"]
+            and author_distance < 0.1
+        )
+        names_by_id[author_id] = {
+            "name": author["name"],
+            "nameStatus": author["nameStatus"],
+        }
+        author_association = {
+            "markerId": author_marker["markerId"],
+            "sameWorldAndZone": True,
+            "distanceCoordinateUnits": author_distance,
+            "status": "spatialCandidateNotExplicitUpstreamLink",
+        }
     rows, incomplete, recovered = [], [], []
     for table in parser.tables:
         if "locationList" not in table["class"].split():
@@ -259,9 +326,16 @@ def main():
     )
     geo_by_id = {g["id"]: g for g in geo["entities"]}
     geo_by_world = {g["worldCode"]: g for g in geo["entities"] if g["kind"] == "region"}
+    missing_zones = {m["zoneId"] for m in markers} - geo_by_id.keys()
+    missing_worlds = {int(m["worldRegion"]) for m in markers} - geo_by_world.keys()
+    if missing_zones or missing_worlds:
+        raise ValueError(
+            f"Geography input is missing zones {sorted(missing_zones)} or worlds {sorted(missing_worlds)}"
+        )
     inventory = []
     for marker in markers:
-        named_record = names_by_marker.get(marker["markerId"])
+        research_id = resolved[marker["markerId"]]
+        named_record = names_by_id.get(research_id)
         zone = geo_by_id[marker["zoneId"]]
         hierarchy, node, seen = [], zone, set()
         while node and node["id"] not in seen:
@@ -272,16 +346,16 @@ def main():
         assert sum(node["kind"] == "territory" for node in hierarchy) == 1
         inventory.append(
             {
-                "id": ledger[marker["markerId"]],
+                "id": research_id,
                 "identityStatus": "newAuthorExampleDestinationId"
-                if marker["markerId"] == author_marker_id
+                if research_id == author_id
                 else "existingObservedDestinationId"
                 if named_record
                 else "provisionalResearchMarkerId",
                 "names": {"en": named_record["name"]} if named_record else {},
                 "nameStatus": named_record["nameStatus"] if named_record else "unknown",
                 "nameEvidence": "author-example-input.json"
-                if marker["markerId"] == author_marker_id
+                if research_id == author_id
                 else "../named-catalogue/named-milestones.json"
                 if named_record
                 else None,
@@ -289,7 +363,7 @@ def main():
                     "sourceId": marker["markerId"],
                     "templateDid": marker["objectDid"],
                     "sourceFile": marker["sourceFile"],
-                    "sourceRevision": REV,
+                    "sourceRevision": revision,
                 },
                 "position": {
                     "kind": "milestoneObject",
@@ -305,7 +379,8 @@ def main():
                 "wikiCandidateReferences": wiki_for_marker.get(marker["markerId"], []),
             }
         )
-    assert len({r["id"] for r in inventory}) == 351
+    named_count = sum(bool(record["names"]) for record in inventory)
+    author_count = int(author_association is not None)
     counts = {
         s: sum(r["screeningStatus"] == s for r in rows)
         for s in ("oneSpatialCandidate", "ambiguousSpatialCandidates", "noNearbyMarker")
@@ -341,11 +416,11 @@ def main():
             "count": len(markers),
             "worldCounts": worlds,
             "templateDidCount": len({m["objectDid"] for m in markers}),
-            "withPreviouslyObservedName": len(named["records"]),
-            "withoutPreviouslyObservedName": len(markers) - len(named["records"]),
-            "withoutObservedOrReportedName": len(markers) - len(names_by_marker),
-            "additionalAuthorExampleNames": 1,
-            "withObservedOrReportedName": len(names_by_marker),
+            "withPreviouslyObservedName": named_count - author_count,
+            "withoutPreviouslyObservedName": len(markers) - named_count + author_count,
+            "withoutObservedOrReportedName": len(markers) - named_count,
+            "additionalAuthorExampleNames": author_count,
+            "withObservedOrReportedName": named_count,
         },
         "screening": {
             "allWorldsCompared": True,
@@ -360,12 +435,7 @@ def main():
                 if len(values) > 1
             },
         },
-        "authorExampleAssociation": {
-            "markerId": author_marker_id,
-            "sameWorldAndZone": True,
-            "distanceCoordinateUnits": author_distance,
-            "status": "spatialCandidateNotExplicitUpstreamLink",
-        },
+        "authorExampleAssociation": author_association,
     }
     write("identity-ledger.json", dict(sorted(ledger.items())))
     write(
@@ -377,7 +447,7 @@ def main():
         {
             "schemaVersion": 1,
             "purpose": audit["purpose"],
-            "sourceRevisions": named["sourceRevisions"],
+            "sourceRevisions": {**named["sourceRevisions"], "lotroMapsDb": revision},
             "geographySource": {
                 key: geo[key]
                 for key in ("sourceRevision", "sourceFiles", "sourceSha256")

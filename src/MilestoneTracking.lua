@@ -13,6 +13,7 @@ MilestoneTracking = {}
 local rows, observed, versions, history = {}, {}, {}, {}
 local revision, pendingClick = 0, nil
 local historyLimit = 8
+local interactionTimeout = 30
 local priorSessionNames = setmetatable({}, {__mode = "k"})
 local waitingUses = {}
 
@@ -63,6 +64,10 @@ function MilestoneTracking.DestinationId(id)
     return rows[Key(id)]
 end
 
+function MilestoneTracking.DestinationLabel(id, short)
+    return GetMilestoneCatalogueDestination(id, short) or string.format(LC.milestoneUnknown, id)
+end
+
 function MilestoneTracking.Label(id, short)
     local k = Key(id)
     if observed[k] then
@@ -70,7 +75,7 @@ function MilestoneTracking.Label(id, short)
         return observed[k]
     end
     if rows[k] then
-        return GetMilestoneCatalogueDestination(rows[k], short) or string.format(LC.milestoneUnknown, rows[k])
+        return MilestoneTracking.DestinationLabel(rows[k], short)
     end
 end
 
@@ -78,7 +83,7 @@ function MilestoneTracking.ClearPendingClick()
     pendingClick = nil
 end
 
--- Each edit has one revision, even when repairing two assignments.
+-- Older saved edits can still contain two assignments. Undo restores them together.
 local function Apply(changes, sessionNames, remember)
     local delta, priorNames = {}, {}
     for k, new in pairs(changes) do
@@ -123,7 +128,7 @@ function MilestoneTracking.BeforeLabel(edit, key)
     local previousNames = priorSessionNames[edit]
     if previousNames and previousNames[key] then return previousNames[key] end
     local id = edit[key].before
-    if id ~= "0" then return GetMilestoneCatalogueDestination(id) or string.format(LC.milestoneUnknown, id) end
+    if id ~= "0" then return MilestoneTracking.DestinationLabel(id) end
 end
 
 function MilestoneTracking.Undo(expected)
@@ -136,21 +141,6 @@ function MilestoneTracking.Undo(expected)
         revision = revision + 1
         MilestoneStore.Changed()
     end
-    return true
-end
-
--- The preview identifies both rows and captures the same revision as Apply.
-function MilestoneTracking.Repair(from, to, move, expected)
-    if not MilestoneStore.Ready() or revision ~= expected or from == to then return false end
-    from, to = Key(from), Key(to)
-    if not rows[from] or (observed[to] and not rows[to]) then return false end
-    local restore = rows[to] or "0"
-    if move then
-        local latest = history[1]
-        if not latest or next(latest) ~= from or next(latest, from) ~= nil then return false end
-        restore = latest[from].before
-    end
-    Apply({[to] = rows[from], [from] = restore}, {}, true)
     return true
 end
 
@@ -295,9 +285,13 @@ function MilestoneTracking.ApplyWaitingUses()
     for id, destination in pairs(pending) do Learn(id, destination) end
 end
 
+function MilestoneTracking.IsExpired(started, now)
+    return now < started or now - started > interactionTimeout
+end
+
 function MilestoneTracking.CompleteUse(message, player, now)
     local click = pendingClick
-    if click and (now < click.time or now - click.time > 30) then
+    if click and MilestoneTracking.IsExpired(click.time, now) then
         click, pendingClick = nil, nil
     end
     if not click and (not MilestoneStore.Ready() or not next(rows)) then return end

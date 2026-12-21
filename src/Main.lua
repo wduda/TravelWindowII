@@ -83,8 +83,6 @@ TravelCommand = Turbine.ShellCommand()
 function TravelCommand:Execute(command, arguments)
     if arguments == "milestones" then
         OpenMilestoneManager(false)
-    elseif arguments and arguments:match("^milestone%-location%s") then
-        if _G.milestoneManager then _G.milestoneManager:Location(arguments) end
     elseif (arguments == "show") then
         _G.travel:SetVisible(true)
         _G.travel:Activate()
@@ -94,23 +92,12 @@ function TravelCommand:Execute(command, arguments)
         _G.travel:SetVisible(not _G.travel:IsVisible())
         _G.travel:Activate()
     elseif (arguments == "scan") then
-        _G.travel:ManualSkillScan();
+        _G.travel:ManualSkillScan()
     elseif (arguments == "update") then
         ShowUpdateNotification(true)
     elseif arguments == "debug" or arguments == "debug on" or arguments == "debug off" then
         TravelDebugEnabled = arguments == "debug on" or (arguments == "debug" and not TravelDebugEnabled)
         _G.travel.MapTab:UpdateDebugLabelVisibility()
-    elseif arguments == "debug found" then
-        for i = 1, #TravelShortcuts do
-            local shortcut = TravelShortcuts[i]
-            if not shortcut.found then
-                shortcut.found = true
-                if NewShortcutEvent then
-                    NewShortcutEvent()
-                end
-                return
-            end
-        end
     elseif (arguments ~= nil) then
         TravelCommand:GetHelp()
     end

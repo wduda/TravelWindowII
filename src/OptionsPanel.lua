@@ -458,6 +458,22 @@ function OptionsPanel:AddShortcutLabelFontOption()
     end
 end
 
+function OptionsPanel:SetMinimalUI(enabled)
+    Settings.useMinWindow = enabled and 1 or 0
+    local show = _G.travel:IsVisible()
+    if _G.update ~= nil and _G.update:IsVisible() then
+        _G.update:Close()
+        _G.update = nil
+    end
+    _G.travel:Close()
+    _G.travel = TravelWindow()
+    _G.travel:SetVisible(show)
+    _G.options:Close()
+    _G.options = TravelWindowII.src.OptionsWindow()
+    _G.options:SetVisible(true)
+    if _G.milestoneManager then _G.milestoneManager:RefreshStyle() end
+end
+
 function OptionsPanel:SetupGeneralTab()
     self.optionHeight = 0
     self.options = {}
@@ -548,25 +564,9 @@ function OptionsPanel:SetupGeneralTab()
     -- Increment Y position for next control
     self:NextY(10)
 
-    self:AddCheckBoxOption("useMinWindow", self.DEFAULT_X, 20,
-        function(sender, args)
-            if sender:IsChecked() then
-                Settings.useMinWindow = 1
-            else
-                Settings.useMinWindow = 0
-            end
-            local show = _G.travel:IsVisible()
-            if _G.update ~= nil and _G.update:IsVisible() then
-                _G.update:Close()
-                _G.update = nil
-            end
-            _G.travel:Close()
-            _G.travel = TravelWindow()
-            _G.travel:SetVisible(show)
-            _G.options:Close()
-            _G.options = TravelWindowII.src.OptionsWindow()
-            _G.options:SetVisible(true)
-        end)
+    self:AddCheckBoxOption("useMinWindow", self.DEFAULT_X, 20, function(sender)
+        self:SetMinimalUI(sender:IsChecked())
+    end)
     self:AddCheckBoxOption("hideOnStart", self.DEFAULT_X, self.DEFAULT_NEXTY)
     self:AddCheckBoxOption("hideOnCombat", self.DEFAULT_X, self.DEFAULT_NEXTY)
     self:AddCheckBoxOption("hideOnTravel", self.DEFAULT_X, self.DEFAULT_NEXTY)

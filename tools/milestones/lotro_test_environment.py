@@ -30,6 +30,7 @@ def create_environment(root, disk=None, language="English"):
     lua = LuaRuntime(unpack_returned_tuples=True)
     execute_source(lua, root, "src/OldTurbineUtil/Class.lua")
     lua.execute(UI_STUBS)
+    execute_source(lua, root, "src/__init__.lua")
     lua.globals().clientItemName = {
         "English": "Mushroom",
         "German": "Pilz",
@@ -38,10 +39,10 @@ def create_environment(root, disk=None, language="English"):
         "Russian": "Гриб",
     }[language]
     lua.execute("""
-MapType = {NONE = 0, ERIADOR = 1, RHOVANION = 2, ROHAN = 3, GONDOR = 4, HARADWAITH = 5, CREEPS = 6}
 PlayerAlignment, PlayerClass, PlayerRaceKey = Turbine.Gameplay.Alignment.FreePeople, 0, 1
 """)
     for name in [
+        "SettingsManager",
         "IndexedDictionary",
         "LocaleStrings",
         "TravelDictionary",
@@ -159,16 +160,28 @@ function base:SetParent(value)
     if value == nil then self.detachCount = (self.detachCount or 0) + 1 end
 end
 function base:SetWantsUpdates(value) self.updating = value end
+function base:SetEnabled(value) self.enabled = value end
 function base:SetMouseVisible(value) self.mouseVisible = value end
+function base:SetOpacity(value) self.opacity = value end
+function base:SetZOrder(value) self.zOrder = value end
 function base:SetShortcut(value) self.shortcut = value end
 function base:SetText(value) self.text = value end
 function base:GetText() return self.text end
 function base:SetPosition(x, y) self.left, self.top = x, y end
 function base:GetPosition() return self.left, self.top end
-function base:SetSize(width, height) self.width, self.height = width, height end
+function base:GetWidth() return self.width end
+function base:GetHeight() return self.height end
+function base:SetSize(width, height)
+    local changed = width ~= self.width or height ~= self.height
+    self.width, self.height = width, height
+    if changed and self.SizeChanged then self:SizeChanged() end
+end
+function base:SetBackColor(value) self.backColor = value end
 setmetatable(base, {__index = function(_, key)
     if string.sub(key, 1, 3) == 'Set' then return function() end end
 end})
+local window = class(base)
+function window:Close() self:SetVisible(false) end
 local widget = class(base)
 local listBox = class(base)
 function listBox:Constructor() self.items = {} end
@@ -197,14 +210,14 @@ Turbine = {
     Chat = {},
     Shell = {WriteLine = function(message) table.insert(messages, message) end},
     UI = {
-        Window = base, Control = widget, Label = widget, ListBox = listBox,
-        Color = function() return {} end,
+        Window = window, Control = widget, Label = widget, ListBox = listBox,
+        Color = function(a, r, g, b) return {alpha = b ~= nil and a or 1} end,
         Display = {GetSize = function() return 1920, 1080 end,
             GetWidth = function() return 1920 end, GetHeight = function() return 1080 end},
         MouseButton = {Left = 1, Right = 2},
-        ContentAlignment = {MiddleCenter = 1, MiddleLeft = 2},
+        ContentAlignment = {MiddleCenter = 1, MiddleLeft = 2, TopLeft = 3},
         Orientation = {Vertical = 1},
-        Lotro = {Window = base, Quickslot = widget, Font = {TrajanPro15 = 1, Verdana14 = 2},
+        Lotro = {Window = class(window), Quickslot = widget, Font = {TrajanPro15 = 1, Verdana14 = 2},
             TextBox = widget, ScrollBar = widget, Button = widget,
             ShortcutType = {Alias = 1, Skill = 2, Item = 3}, Shortcut = nativeShortcut}
     }

@@ -33,11 +33,11 @@ INVENTORY = [
 ]
 
 
-def parse_export(text):
+def parse_export(text, language="en"):
     with tempfile.TemporaryDirectory() as folder:
         path = Path(folder) / "export.lua"
         path.write_bytes(text.encode("utf-8"))
-        return read_export(path)
+        return read_export(path, language=language)
 
 
 class RedBookTest(unittest.TestCase):
@@ -50,6 +50,54 @@ class RedBookTest(unittest.TestCase):
         self.assertEqual(set(matched), {"outdoor", "indoor"})
         with self.assertRaises(ValueError):
             associate(self.rows[:1], INVENTORY)
+
+    def test_full_export_counts_camp_sites_but_only_matches_milestones(self):
+        mixed = EXPORT.replace("-- records: 2", "-- records: 3")
+        mixed = mixed.replace("rbId =", 'kind = "milestone", rbId =')
+        mixed = mixed.replace("layer = 1 },", "layer = 1, comments = {  } },")
+        mixed = mixed.replace(
+            "Milestones = {",
+            'Milestones = {\n  { kind = "camp site", language = "en", comments = {  } },',
+        )
+        rows, source = parse_export(mixed)
+        self.assertEqual(source["records"], 3)
+        self.assertEqual(source["campSitesExcluded"], 1)
+        self.assertEqual(set(associate(rows, INVENTORY)), {"outdoor", "indoor"})
+        with self.assertRaises(ValueError):
+            parse_export(mixed.replace("-- records: 3", "-- records: 2"))
+        with self.assertRaises(ValueError):
+            parse_export(mixed.replace("camp site", "unknown"))
+        with self.assertRaises(ValueError):
+            parse_export(mixed.replace("comments = {  }", "comments = { f() }"))
+
+    def test_world_resolves_coincident_phases_across_languages(self):
+        inventory = [
+            dict(
+                INVENTORY[0],
+                id=str(world),
+                position=dict(INVENTORY[0]["position"], worldRegion=world),
+            )
+            for world in (3, 4)
+        ]
+        export = EXPORT.replace(
+            "latitude = 3.456, longitude = -4.567",
+            "latitude = 1.234, longitude = -2.345",
+        )
+        export = export.replace('area = "First area"', 'regionNo = 4, area = "Stadt"')
+        export = export.replace('area = "Second area"', 'regionNo = 3, area = "Stadt"')
+        export = export.replace("language: en", "language: de").replace(
+            'language = "en"', 'language = "de"'
+        )
+        with self.assertRaises(ValueError):
+            parse_export(export)
+        rows, _ = parse_export(export, "de")
+        matched = associate(rows, inventory)
+        self.assertIs(matched["4"], rows[0])
+        self.assertIs(matched["3"], rows[1])
+        with self.assertRaises(ValueError):
+            associate([dict(rows[0], regionNo=1), rows[1]], inventory)
+        with self.assertRaises(ValueError):
+            parse_export(export.replace("regionNo = 4", "regionNo = true"), "de")
 
     def test_coincident_phases_require_area_context(self):
         row = dict(self.rows[0], latitude=1.0, longitude=2.0)

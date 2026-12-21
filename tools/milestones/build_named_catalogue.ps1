@@ -119,7 +119,10 @@ foreach ($key in $groups.Keys) {
         id = $ledger[$key]
         name = $first.name
         nameLanguage = 'en'
-        nameStatus = if ($first.evidenceKind -eq 'exportedCharacterAnchor') { 'observedInCharacterSnapshot' } else { 'reportedSuccessfulUse' }
+        nameStatus = if ($first.evidenceKind -eq 'exportedCharacterAnchor') { 'observedInCharacterSnapshot' }
+            elseif ($first.evidenceKind -eq 'nativeTooltip') { 'observedInNativeTooltip' }
+            elseif ($first.evidenceKind -eq 'reportedNameConfirmation') { 'reportedNameConfirmation' }
+            else { 'reportedSuccessfulUse' }
         companionDisplayLabel = 'Return to ' + $first.name
         worldRegion = [ordered]@{ code = [string]$first.worldRegion; geographicEntityId = $worldEntity[0].id; name = $worldEntity[0].name }
         zone = $geography[0]

@@ -59,7 +59,7 @@
     FR={label="Grand'Cave", zone="Comté"}
     ES={label="Michel Delving", zone="Shire"}
     RU={label="Занорье", zone="Шир"}
-    map=[{type="ERIADOR", x=360, y=390}]
+    map=[{type="ERIADOR", x=390, y=390}]
     overlap=["0x700062C8", "0x70023262"]
     level=1
 
@@ -83,7 +83,7 @@
     FR={label="Bree", zlabel="Porte Ouest", zone="Bree"}
     ES={label="Bree", zlabel="West Gate", zone="Bree"}
     RU={label="Бри", zlabel="Западные ворота", zone="Бри"}
-    map=[{type="ERIADOR", x=585, y=335}]
+    map=[{type="ERIADOR", x=590, y=335}]
     overlap=["0x700062F6", "0x7001BF90"]
     level=5
 
@@ -107,7 +107,7 @@
     FR={label="Noues des cygnes", detail="Lhan Garan", zone="Noues des cygnes"}
     ES={label="Swanfleet", detail="Lhan Garan", zone="Swanfleet"}
     RU={label="Лебедянь", detail="Лхан-Гаран", zone="Лебедянь"}
-    map=[{type="ERIADOR", x=825, y=490}]
+    map=[{type="ERIADOR", x=830, y=490}]
     overlap=["0x700634A4"]
     level=10
 
@@ -119,7 +119,7 @@
     FR={label="Cardolan", detail="Herne", zone="Cardolan"}
     ES={label="Cardolan", detail="Herne", zone="Cardolan"}
     RU={label="Кардолан", detail="Хэрне", zone="Кардолан"}
-    map=[{type="ERIADOR", x=560, y=495}]
+    map=[{type="ERIADOR", x=590, y=500}]
     overlap=["0x700634AE"]
     level=15
 
@@ -131,7 +131,7 @@
     FR={label="Andrath", zone="Cardolan"}
     ES={label="Andrath", zone="Cardolan"}
     RU={label="Андрат", zone="Кардолан"}
-    map=[{type="ERIADOR", x=580, y=465}]
+    map=[{type="ERIADOR", x=615, y=465}]
     overlap=["0x7006323D"]
     level=17
 
@@ -189,7 +189,7 @@
     FR={label="Tornhad", zone="L'Angle de Mitheithel"}
     ES={label="Tornhad", zone="Angle of Mitheithel"}
     RU={label="Торнхад", zone="Митейтельская стрелка"}
-    map=[{type="ERIADOR", x=775, y=435}]
+    map=[{type="ERIADOR", x=775, y=450}]
     overlap=["0x70060EA8"]
     level=40
 
@@ -201,7 +201,7 @@
     FR={label="Fondcombe", zone="Trouée des Trolls"}
     ES={label="Rivendell", zone="Trollshaws"}
     RU={label="Ривенделл", zone="Троллистая пуща"}
-    map=[{type="ERIADOR", x=865, y=410}]
+    map=[{type="ERIADOR", x=870, y=410}]
     overlap=["0x7000631F", "0x70023263"]
     level=40.1
 
@@ -304,7 +304,7 @@
     FR={label="Caras Galadhon", zone="Lothlórien"}
     ES={label="Caras Galadhon", zone="Lothlórien"}
     RU={label="Карас Галадон", zone="Лотлориэн"}
-    map=[{type="RHOVANION", x=120, y=660}]
+    map=[{type="RHOVANION", x=115, y=660}]
     overlap=["0x70048C8C"]
     level=60
 
@@ -338,7 +338,7 @@
     FR={label="Galtrev", zone="Pays de Dun"}
     ES={label="Galtrev", zone="Dunland"}
     RU={label="Галтрев", zone="Дунланд"}
-    map=[{type="ERIADOR", x=810, y=715}]
+    map=[{type="ERIADOR", x=815, y=715}]
     overlap=["0x7002C647"]
     level=65
 
@@ -398,7 +398,7 @@
     FR={label="Gouffre de Helm", zone="Rohan de l'Ouest"}
     ES={label="Helm's Deep", zone="West Rohan"}
     RU={label="Хельмова Падь", zone="Западный Рохан"}
-    map=[{type="ROHAN", x=275, y=565}]
+    map=[{type="ROHAN", x=280, y=565}]
     overlap=["0x7003DC82"]
     level=90
 
@@ -434,7 +434,7 @@
     FR={label="Minas Tirith", zone="Ancien Anórien"}
     ES={label="Minas Tirith", zone="Old Anórien"}
     RU={label="Минас Тирит", zone="Старый Анориен"}
-    map=[{type="GONDOR", x=670, y=345}]
+    map=[{type="GONDOR", x=665, y=345}]
     overlap=["0x7004497E"]
     level=100.1
 
@@ -458,7 +458,7 @@
     FR={label="Minas Tirith après la bataille", zone="Anórien"}
     ES={label="Minas Tirith after battle", zone="Anórien"}
     RU={label="Минас Тирит (после битвы)", zone="Анориен"}
-    map=[{type="GONDOR", x=670, y=375}]
+    map=[{type="GONDOR", x=665, y=380}]
     overlap=["0x70046CC0"]
     level=105
 
@@ -470,7 +470,7 @@
     FR={label="Osgiliath après la bataille", zone="Anórien"}
     ES={label="Osgiliath after-battle", zone="Anórien"}
     RU={label="Осгилиат (после битвы)", zone="Анориен"}
-    map=[{type="GONDOR", x=875, y=385}, {type="MORDOR", x=70, y=365}]
+    map=[{type="GONDOR", x=880, y=380}, {type="MORDOR", x=70, y=365}]
     overlap=["0x7004707D"]
     level=105.1
 
@@ -566,7 +566,7 @@
     FR={label="Beorninghus", zone="Val d'Anduin"}
     ES={label="Beorninghús", zone="Vales of Anduin"}
     RU={label="Беорнингус", zone="Долина Андуина"}
-    map=[{type="RHOVANION", x=390, y=300}]
+    map=[{type="RHOVANION", x=395, y=300}]
     overlap=["0x70041A22", "0x70052F12"]
     level=120
 
@@ -614,7 +614,7 @@
     FR={label="Annâk-khurfu", zone="Elderslade"}
     ES={label="Annâk-khurfu", zone="Elderslade"}
     RU={label="Аннак-Курфу", zone="Долина предков"}
-    map=[{type="RHOVANION", x=330, y=90}]
+    map=[{type="RHOVANION", x=335, y=90}]
     overlap=["0x7005856F"]
     level=130.1
 
@@ -638,7 +638,7 @@
     FR={label="Azanulbizar", detail="Amdân", zone="Azanulbizar"}
     ES={label="Azanulbizar", detail="Amdân", zone="Azanulbizar"}
     RU={label="Азанулбизар", detail="Амдан", zone="Азанулбизар"}
-    map=[{type="RHOVANION", x=210, y=555}]
+    map=[{type="RHOVANION", x=215, y=555}]
     overlap=["0x7005AA92"]
     level=130.3
 
@@ -662,7 +662,7 @@
     FR={label="Leitstath", zone="Gundabad"}
     ES={label="Leitstáth", zone="Gundabad"}
     RU={label="Лейтстат", zone="Гундабад"}
-    map=[{type="RHOVANION", x=270, y=65}]
+    map=[{type="RHOVANION", x=275, y=60}]
     overlap=["0x7005D484"]
     level=135
 
@@ -674,7 +674,7 @@
     FR={label="Carn Dûm", zone="Angmar"}
     ES={label="Carn Dûm", zone="Angmar"}
     RU={label="Карн-Дум", zone="Ангмар"}
-    map=[{type="ERIADOR", x=735, y=100}]
+    map=[{type="ERIADOR", x=735, y=130}]
     overlap=["0x70064ACA"]
     level=140.1
 
@@ -734,7 +734,7 @@
     FR={label="Jax Phanâl", zone="Umbar"}
     ES={label="Jax Phanâl", zone="Umbar"}
     RU={label="Джакс-Фанал", zone="Умбар"}
-    map=[{type="HARADWAITH", x=305, y=315}]
+    map=[{type="HARADWAITH", x=300, y=315}]
     overlap=["0x70068701"]
     level=146
 
@@ -770,7 +770,7 @@
     FR={label="Taverne de l'Aigle sanglant", zone="Umbar"}
     ES={label="Bloody Eagle Tavern", zone="Umbar"}
     RU={label="Таверна Кровавый Орёл", zone="Умбар"}
-    map=[{type="HARADWAITH", x=475, y=400}]
+    map=[{type="HARADWAITH", x=475, y=405}]
     overlap=["0x700697F2"]
     level=149
 
@@ -806,7 +806,7 @@
     FR={label="Urmâkh", zone="Ikorbân"}
     ES={label="Urmâkh", zone="Ikorbân"}
     RU={label="Urmâkh", zone="Ikorbân"}
-    map=[{type="HARADWAITH", x=640, y=410}]
+    map=[{type="HARADWAITH", x=635, y=410}]
     overlap=["0x7006C3B0"]
     level=150.3
 
@@ -818,7 +818,7 @@
     FR={label="Maurûsh", zone="Ikorbân"}
     ES={label="Maurûsh", zone="Ikorbân"}
     RU={label="Maurûsh", zone="Ikorbân"}
-    map=[{type="HARADWAITH", x=640, y=350}]
+    map=[{type="HARADWAITH", x=635, y=350}]
     overlap=["0x7006C3BC"]
     level=150.4
 
@@ -842,7 +842,7 @@
     FR={label="Dun Shûma", zone="Ikorbân"}
     ES={label="Dun Shûma", zone="Ikorbân"}
     RU={label="Dun Shûma", zone="Ikorbân"}
-    map=[{type="HARADWAITH", x=620, y=445}]
+    map=[{type="HARADWAITH", x=620, y=450}]
     overlap=["0x7006FD4B"]
     level=150.6
 
@@ -854,7 +854,7 @@
     FR={label="Sul Madásh", zone="Harad"}
     ES={label="Sul Madásh", zone="Harad"}
     RU={label="Sul Madásh", zone="Harad"}
-    map=[{type="HARADWAITH", x=810, y=470}]
+    map=[{type="HARADWAITH", x=815, y=470}]
     overlap=["0x70070715"]
     level=150.7
 
@@ -986,7 +986,7 @@
     FR={label="Noues des cygnes", detail="Lhan Garan", zone="Noues des cygnes"}
     ES={label="Swanfleet", detail="Lhan Garan", zone="Swanfleet"}
     RU={label="Лебедянь", detail="Лхан-Гаран", zone="Лебедянь"}
-    map=[{type="ERIADOR", x=825, y=490}]
+    map=[{type="ERIADOR", x=830, y=490}]
     overlap=["0x700634A4"]
     level=10
 
@@ -998,7 +998,7 @@
     FR={label="Cardolan", detail="Herne", zone="Cardolan"}
     ES={label="Cardolan", detail="Herne", zone="Cardolan"}
     RU={label="Кардолан", detail="Хэрне", zone="Кардолан"}
-    map=[{type="ERIADOR", x=560, y=495}]
+    map=[{type="ERIADOR", x=590, y=500}]
     overlap=["0x700634AE"]
     level=15
 
@@ -1010,7 +1010,7 @@
     FR={label="Andrath", zone="Cardolan"}
     ES={label="Andrath", zone="Cardolan"}
     RU={label="Андрат", zone="Кардолан"}
-    map=[{type="ERIADOR", x=580, y=465}]
+    map=[{type="ERIADOR", x=615, y=465}]
     overlap=["0x7006323D"]
     level=17
 
@@ -1068,7 +1068,7 @@
     FR={label="Tornhad", zone="L'Angle de Mitheithel"}
     ES={label="Tornhad", zone="Angle of Mitheithel"}
     RU={label="Торнхад", zone="Митейтельская стрелка"}
-    map=[{type="ERIADOR", x=775, y=435}]
+    map=[{type="ERIADOR", x=775, y=450}]
     overlap=["0x70060EA8"]
     level=40
 
@@ -1080,7 +1080,7 @@
     FR={label="Fondcombe", zone="Trouée des Trolls"}
     ES={label="Rivendell", zone="Trollshaws"}
     RU={label="Ривенделл", zone="Троллистая пуща"}
-    map=[{type="ERIADOR", x=865, y=410}]
+    map=[{type="ERIADOR", x=870, y=410}]
     overlap=["0x7000631F", "0x70023263"]
     level=40.1
 
@@ -1150,7 +1150,7 @@
     FR={label="Caras Galadhon", zone="Lothlórien"}
     ES={label="Caras Galadhon", zone="Lothlórien"}
     RU={label="Карас Галадон", zone="Лотлориэн"}
-    map=[{type="RHOVANION", x=120, y=660}]
+    map=[{type="RHOVANION", x=115, y=660}]
     overlap=["0x70048C8C"]
     level=60
 
@@ -1184,7 +1184,7 @@
     FR={label="Galtrev", zone="Pays de Dun"}
     ES={label="Galtrev", zone="Dunland"}
     RU={label="Галтрев", zone="Дунланд"}
-    map=[{type="ERIADOR", x=810, y=715}]
+    map=[{type="ERIADOR", x=815, y=715}]
     overlap=["0x7002C647"]
     level=65
 
@@ -1244,7 +1244,7 @@
     FR={label="Gouffre de Helm", zone="Rohan de l'Ouest"}
     ES={label="Helm's Deep", zone="West Rohan"}
     RU={label="Хельмова Падь", zone="Западный Рохан"}
-    map=[{type="ROHAN", x=275, y=565}]
+    map=[{type="ROHAN", x=280, y=565}]
     overlap=["0x7003DC82"]
     level=90
 
@@ -1280,7 +1280,7 @@
     FR={label="Minas Tirith", zone="Ancien Anórien"}
     ES={label="Minas Tirith", zone="Old Anórien"}
     RU={label="Минас Тирит", zone="Старый Анориен"}
-    map=[{type="GONDOR", x=670, y=345}]
+    map=[{type="GONDOR", x=665, y=345}]
     overlap=["0x7004497E"]
     level=100.1
 
@@ -1304,7 +1304,7 @@
     FR={label="Minas Tirith après la bataille", zone="Anórien"}
     ES={label="Minas Tirith after battle", zone="Anórien"}
     RU={label="Минас Тирит (после битвы)", zone="Анориен"}
-    map=[{type="GONDOR", x=670, y=375}]
+    map=[{type="GONDOR", x=665, y=380}]
     overlap=["0x70046CC0"]
     level=105
 
@@ -1316,7 +1316,7 @@
     FR={label="Osgiliath après la bataille", zone="Anórien"}
     ES={label="Osgiliath after-battle", zone="Anórien"}
     RU={label="Осгилиат (после битвы)", zone="Анориен"}
-    map=[{type="GONDOR", x=875, y=385}, {type="MORDOR", x=70, y=365}]
+    map=[{type="GONDOR", x=880, y=380}, {type="MORDOR", x=70, y=365}]
     overlap=["0x7004707D"]
     level=105.1
 
@@ -1412,7 +1412,7 @@
     FR={label="Beorninghus", zone="Val d'Anduin"}
     ES={label="Beorninghús", zone="Vales of Anduin"}
     RU={label="Беорнингус", zone="Долина Андуина"}
-    map=[{type="RHOVANION", x=390, y=300}]
+    map=[{type="RHOVANION", x=395, y=300}]
     overlap=["0x70041A22", "0x70052F12"]
     level=120
 
@@ -1460,7 +1460,7 @@
     FR={label="Annâk-khurfu", zone="Elderslade"}
     ES={label="Annâk-khurfu", zone="Elderslade"}
     RU={label="Аннак-Курфу", zone="Долина предков"}
-    map=[{type="RHOVANION", x=330, y=90}]
+    map=[{type="RHOVANION", x=335, y=90}]
     overlap=["0x7005856F"]
     level=130.1
 
@@ -1484,7 +1484,7 @@
     FR={label="Azanulbizar", detail="Amdân", zone="Azanulbizar"}
     ES={label="Azanulbizar", detail="Amdân", zone="Azanulbizar"}
     RU={label="Азанулбизар", detail="Амдан", zone="Азанулбизар"}
-    map=[{type="RHOVANION", x=210, y=555}]
+    map=[{type="RHOVANION", x=215, y=555}]
     overlap=["0x7005AA92"]
     level=130.3
 
@@ -1508,7 +1508,7 @@
     FR={label="Leitstath", zone="Gundabad"}
     ES={label="Leitstáth", zone="Gundabad"}
     RU={label="Лейтстат", zone="Гундабад"}
-    map=[{type="RHOVANION", x=270, y=65}]
+    map=[{type="RHOVANION", x=275, y=60}]
     overlap=["0x7005D484"]
     level=135
 
@@ -1520,7 +1520,7 @@
     FR={label="Carn Dûm", zone="Angmar"}
     ES={label="Carn Dûm", zone="Angmar"}
     RU={label="Карн-Дум", zone="Ангмар"}
-    map=[{type="ERIADOR", x=735, y=100}]
+    map=[{type="ERIADOR", x=735, y=130}]
     overlap=["0x70064ACA"]
     level=140.1
 
@@ -1580,7 +1580,7 @@
     FR={label="Jax Phanâl", zone="Umbar"}
     ES={label="Jax Phanâl", zone="Umbar"}
     RU={label="Джакс-Фанал", zone="Умбар"}
-    map=[{type="HARADWAITH", x=305, y=315}]
+    map=[{type="HARADWAITH", x=300, y=315}]
     overlap=["0x70068701"]
     level=146
 
@@ -1616,7 +1616,7 @@
     FR={label="Taverne de l'Aigle sanglant", zone="Umbar"}
     ES={label="Bloody Eagle Tavern", zone="Umbar"}
     RU={label="Таверна Кровавый Орёл", zone="Умбар"}
-    map=[{type="HARADWAITH", x=475, y=400}]
+    map=[{type="HARADWAITH", x=475, y=405}]
     overlap=["0x700697F2"]
     level=149
 
@@ -1652,7 +1652,7 @@
     FR={label="Urmâkh", zone="Ikorbân"}
     ES={label="Urmâkh", zone="Ikorbân"}
     RU={label="Urmâkh", zone="Ikorbân"}
-    map=[{type="HARADWAITH", x=640, y=410}]
+    map=[{type="HARADWAITH", x=635, y=410}]
     overlap=["0x7006C3B0"]
     level=150.3
 
@@ -1664,7 +1664,7 @@
     FR={label="Maurûsh", zone="Ikorbân"}
     ES={label="Maurûsh", zone="Ikorbân"}
     RU={label="Maurûsh", zone="Ikorbân"}
-    map=[{type="HARADWAITH", x=640, y=350}]
+    map=[{type="HARADWAITH", x=635, y=350}]
     overlap=["0x7006C3BC"]
     level=150.4
 
@@ -1688,7 +1688,7 @@
     FR={label="Dun Shûma", zone="Ikorbân"}
     ES={label="Dun Shûma", zone="Ikorbân"}
     RU={label="Dun Shûma", zone="Ikorbân"}
-    map=[{type="HARADWAITH", x=620, y=445}]
+    map=[{type="HARADWAITH", x=620, y=450}]
     overlap=["0x7006FD4B"]
     level=150.6
 
@@ -1724,7 +1724,7 @@
     FR={label="Sul Madásh", zone="Harad"}
     ES={label="Sul Madásh", zone="Harad"}
     RU={label="Sul Madásh", zone="Harad"}
-    map=[{type="HARADWAITH", x=810, y=470}]
+    map=[{type="HARADWAITH", x=815, y=470}]
     overlap=["0x70070715"]
     level=150.72
 
@@ -1842,7 +1842,7 @@
     FR={label="Tharbad", zone="Noues des cygnes"}
     ES={label="Tharbad", zone="Swanfleet"}
     RU={label="Тарбад", zone="Лебедянь"}
-    map=[{type="ERIADOR", x=650, y=525}]
+    map=[{type="ERIADOR", x=640, y=535}]
     level=5
 
 [[mariner]]
@@ -1853,7 +1853,7 @@
     FR={label="Tinnudir", zone="Evendim"}
     ES={label="Tinnudir", zone="Evendim"}
     RU={label="Тиннудир", zone="Эвендим"}
-    map=[{type="ERIADOR", x=420, y=250}]
+    map=[{type="ERIADOR", x=490, y=235}]
     level=30
 
 [[mariner]]
@@ -1887,7 +1887,7 @@
     FR={label="Lothlórien", detail="Egladil", zone="Lothlórien"}
     ES={label="Lothlórien", detail="Egladil", zone="Lothlórien"}
     RU={label="Лотлориэн", detail="Эгладил", zone="Лотлориэн"}
-    map=[{type="RHOVANION", x=245, y=670}]
+    map=[{type="RHOVANION", x=240, y=670}]
     overlap=["0x70048C8C"]
     level=60
 
@@ -1946,7 +1946,7 @@
     FR={label="Osgiliath après la bataille", zone="Anórien"}
     ES={label="Osgiliath after-battle", zone="Anórien"}
     RU={label="Осгилиат (после битвы)", zone="Анориен"}
-    map=[{type="GONDOR", x=875, y=385}, {type="MORDOR", x=70, y=365}]
+    map=[{type="GONDOR", x=880, y=380}, {type="MORDOR", x=70, y=365}]
     overlap=["0x7004707D"]
     level=105.1
 
@@ -1982,7 +1982,7 @@
     FR={label="Dol Amroth royal", zlabel="Dol Amroth", zone="Gondor royal"}
     ES={label="King's Dol Amroth", zlabel="Dol Amroth", zone="King's Gondor"}
     RU={label="Королевский Дол Амрот", zlabel="Дол Амрот", zone="Королевский Гондор"}
-    map=[{type="GONDOR", x=210, y=485},{type="HARADWAITH", x=385, y=70}]
+    map=[{type="GONDOR", x=210, y=485},{type="HARADWAITH", x=325, y=70}]
     overlap=["0x70068700"]
     level=142
 
@@ -2018,7 +2018,7 @@
     FR={label="Jax Phanâl", zone="Umbar"}
     ES={label="Jax Phanâl", zone="Umbar"}
     RU={label="Джакс-Фанал", zone="Умбар"}
-    map=[{type="HARADWAITH", x=305, y=315}]
+    map=[{type="HARADWAITH", x=300, y=315}]
     overlap=["0x70068701"]
     level=146
 
@@ -2066,7 +2066,7 @@
     FR={label="Urmâkh", zone="Ikorbân"}
     ES={label="Urmâkh", zone="Ikorbân"}
     RU={label="Urmâkh", zone="Ikorbân"}
-    map=[{type="HARADWAITH", x=640, y=410}]
+    map=[{type="HARADWAITH", x=635, y=410}]
     overlap=["0x7006C3B0"]
     level=150.2
 
@@ -2078,7 +2078,7 @@
     FR={label="Maurûsh", zone="Ikorbân"}
     ES={label="Maurûsh", zone="Ikorbân"}
     RU={label="Maurûsh", zone="Ikorbân"}
-    map=[{type="HARADWAITH", x=640, y=350}]
+    map=[{type="HARADWAITH", x=635, y=350}]
     overlap=["0x7006C3BC"]
     level=150.3
 
@@ -2126,7 +2126,7 @@
     FR={label="Sul Madásh", zone="Harad"}
     ES={label="Sul Madásh", zone="Harad"}
     RU={label="Sul Madásh", zone="Harad"}
-    map=[{type="HARADWAITH", x=810, y=470}]
+    map=[{type="HARADWAITH", x=815, y=470}]
     overlap=["0x70070715"]
     level=150.52
 
@@ -2199,7 +2199,7 @@
     FR={label="Bree", zlabel="Porte Ouest", zone="Bree"}
     ES={label="Bree", zlabel="West Gate", zone="Bree"}
     RU={label="Бри", zlabel="Западные ворота", zone="Бри"}
-    map=[{type="ERIADOR", x=525, y=335}]
+    map=[{type="ERIADOR", x=520, y=340}]
     level=5
 
 [[racials]]
@@ -2211,7 +2211,7 @@
     FR={label="Grand'Cave", zone="Comté"}
     ES={label="Michel Delving", zone="Shire"}
     RU={label="Занорье", zone="Шир"}
-    map=[{type="ERIADOR", x=405, y=440}]
+    map=[{type="ERIADOR", x=435, y=440}]
     level=1
 
 [[racials]]
@@ -2223,7 +2223,7 @@
     FR={label="Porte de Thorin", zone="Ered Luin"}
     ES={label="Thorin's Gate", zone="Ered Luin"}
     RU={label="Врата Торина", zone="Эред Луин"}
-    map=[{type="ERIADOR", x=310, y=270}]
+    map=[{type="ERIADOR", x=345, y=270}]
     level=1.2
 
 [[racials]]
@@ -2235,7 +2235,7 @@
     FR={label="Fondcombe", zone="Trouée des Trolls"}
     ES={label="Rivendell", zone="Trollshaws"}
     RU={label="Ривенделл", zone="Троллистая пуща"}
-    map=[{type="ERIADOR", x=900, y=375}]
+    map=[{type="ERIADOR", x=905, y=380}]
     level=40.1
 
 [[racials]]
@@ -2259,7 +2259,7 @@
     FR={label="Caras Galadhon", zone="Lothlórien"}
     ES={label="Caras Galadhon", zone="Lothlórien"}
     RU={label="Карас Галадон", zone="Лотлориэн"}
-    map=[{type="RHOVANION", x=120, y=690}]
+    map=[{type="RHOVANION", x=150, y=665}]
     level=60
 
 [[racials]]
@@ -2271,7 +2271,7 @@
     FR={label="Palais de Thorin", zone="Ered Luin"}
     ES={label="Thorin's Hall", zone="Ered Luin"}
     RU={label="Чертоги Торина", zone="Эред Луин"}
-    map=[{type="ERIADOR", x=345, y=310}]
+    map=[{type="ERIADOR", x=345, y=270}]
     level=1.2
 
 [[racials]]
@@ -2504,7 +2504,7 @@
     FR={label="Grand'Cave", tag="Shop", zone="Comté"}
     ES={label="Michel Delving", tag="Store", zone="Shire"}
     RU={label="Занорье", tag="Лавка", zone="Шир"}
-    map=[{type="ERIADOR", x=375, y=440}]
+    map=[{type="ERIADOR", x=400, y=440}]
     store=true
     level=1
 
@@ -2552,7 +2552,7 @@
     FR={label="Clegur", zone="Noues des cygnes"}
     ES={label="Clegur", zone="Swanfleet"}
     RU={label="Клегур", zone="Swanfleet"}
-    map=[{type="ERIADOR", x=725, y=555}]
+    map=[{type="ERIADOR", x=720, y=555}]
     level=7
 
 [[rep]]
@@ -2574,7 +2574,7 @@
     FR={label="Cardolan", detail="Herne", zone="Cardolan"}
     ES={label="Cardolan", detail="Herne", zone="Cardolan"}
     RU={label="Кардолан", detail="Хэрне", zone="Кардолан"}
-    map=[{type="ERIADOR", x=590, y=495}]
+    map=[{type="ERIADOR", x=625, y=500}]
     level=15
 
 [[rep]]
@@ -2585,7 +2585,7 @@
     FR={label="Andrath", zone="Cardolan"}
     ES={label="Andrath", zone="Cardolan"}
     RU={label="Андрат", zone="Кардолан"}
-    map=[{type="ERIADOR", x=550, y=465}]
+    map=[{type="ERIADOR", x=580, y=465}]
     level=17
 
 [[rep]]
@@ -2596,7 +2596,7 @@
     FR={label="Bourdeneuve", zone="Comté lointain"}
     ES={label="Nobottle", zone="Yondershire"}
     RU={label="Новодворье", zone="Дальний Шир"}
-    map=[{type="ERIADOR", x=410, y=350}]
+    map=[{type="ERIADOR", x=405, y=350}]
     level=20
 
 [[rep]]
@@ -2607,7 +2607,7 @@
     FR={label="Ost Guruth", zone="Terres Solitaires"}
     ES={label="Ost Guruth", zone="Lone-lands"}
     RU={label="Ост Гурут", zone="Пустоши"}
-    map=[{type="ERIADOR", x=725, y=400}]
+    map=[{type="ERIADOR", x=720, y=400}]
     store=true
     level=25
 
@@ -2619,7 +2619,7 @@
     FR={label="Tornhad", zone="L'Angle de Mitheithel"}
     ES={label="Tornhad", zone="Angle of Mitheithel"}
     RU={label="Торнхад", zone="Митейтельская стрелка"}
-    map=[{type="ERIADOR", x=745, y=435}]
+    map=[{type="ERIADOR", x=740, y=450}]
     level=40
 
 [[rep]]
@@ -2671,7 +2671,7 @@
     FR={label="Pont-à-Tréteaux", zone="Hauts du Nord"}
     ES={label="Trestlebridge", zone="North Downs"}
     RU={label="Примостье", zone="Северное нагорье"}
-    map=[{type="ERIADOR", x=560, y=285}]
+    map=[{type="ERIADOR", x=555, y=285}]
     level=40.3
 
 [[rep]]
@@ -2682,7 +2682,7 @@
     FR={label="Quai des marchands", zone="Evendim"}
     ES={label="Trader's Wharf", zone="Evendim"}
     RU={label="Торговая пристань", zone="Эвендим"}
-    map=[{type="ERIADOR", x=515, y=275}]
+    map=[{type="ERIADOR", x=515, y=270}]
     level=40.4
 
 [[rep]]
@@ -2693,7 +2693,7 @@
     FR={label="Forêt Noire", detail="Ost Galadh", zone="Forêt Noire"}
     ES={label="Mirkwood", detail="Ost Galadh", zone="Mirkwood"}
     RU={label="Лихолесье", detail="Ост Галад", zone="Лихолесье"}
-    map=[{type="RHOVANION", x=335, y=630}]
+    map=[{type="RHOVANION", x=330, y=630}]
     store=true
     level=61
 
@@ -2729,7 +2729,7 @@
     FR={label="Stangarde", zone="Grand Fleuve"}
     ES={label="Stangard", zone="Great River"}
     RU={label="Стангард", zone="Великая река"}
-    map=[{type="RHOVANION", x=170, y=720},{type="ROHAN", x=515, y=90}]
+    map=[{type="RHOVANION", x=165, y=720},{type="ROHAN", x=510, y=90}]
     store=true
     level=75
 
@@ -2741,7 +2741,7 @@
     FR={label="Neigebronne", zone="Rohan est"}
     ES={label="Snowbourn", zone="East Rohan"}
     RU={label="Сноуборн", zone="Восточный Рохан"}
-    map=[{type="ROHAN", x=485, y=500}]
+    map=[{type="ROHAN", x=480, y=500}]
     level=85
 
 [[rep]]
@@ -2752,7 +2752,7 @@
     FR={label="Forloi", zone="Landes farouches"}
     ES={label="Forlaw", zone="Wildermore"}
     RU={label="Форлоу", zone="Вилдермор"}
-    map=[{type="ROHAN", x=480, y=175}]
+    map=[{type="ROHAN", x=485, y=175}]
     level=85
 
 [[rep]]
@@ -2763,7 +2763,7 @@
     FR={label="Aldburg", zone="Rohan de l'Ouest"}
     ES={label="Aldburg", zone="West Rohan"}
     RU={label="Альдбург", zone="Западный Рохан"}
-    map=[{type="ROHAN", x=540, y=640}]
+    map=[{type="ROHAN", x=535, y=640}]
     level=88
 
 [[rep]]
@@ -2796,7 +2796,7 @@
     FR={label="Dol Amroth", zone="Gondor de l'Ouest"}
     ES={label="Dol Amroth", zone="Western Gondor"}
     RU={label="Дол Амрот", zone="Западный Гондор"}
-    map=[{type="GONDOR", x=195, y=550}]
+    map=[{type="GONDOR", x=190, y=550}]
     level=98
 
 [[rep]]
@@ -2807,7 +2807,7 @@
     FR={label="Arnach", zone="Gondor de l'Ouest"}
     ES={label="Arnach", zone="Eastern Gondor"}
     RU={label="Арнах", zone="Восточный Гондор"}
-    map=[{type="GONDOR", x=685, y=425}]
+    map=[{type="GONDOR", x=680, y=425}]
     level=100
 
 [[rep]]
@@ -2840,7 +2840,7 @@
     FR={label="Minas Tirith après la bataille", zone="Anórien"}
     ES={label="Minas Tirith after-battle", zone="Anórien"}
     RU={label="Минас Тирит (после битвы)", zone="Анориен"}
-    map=[{type="GONDOR", x=700, y=375}]
+    map=[{type="GONDOR", x=700, y=380}]
     level=105
 
 [[rep]]
@@ -2950,7 +2950,7 @@
     FR={label="Dale", zone="Eryn Lasgalen"}
     ES={label="Dale", zone="Eryn Lasgalen"}
     RU={label="Дейл", zone="Эрин Ласгален"}
-    map=[{type="RHOVANION", x=690, y=215}]
+    map=[{type="RHOVANION", x=685, y=215}]
     level=115
 
 [[rep]]
@@ -2961,7 +2961,7 @@
     FR={label="Jarnfast", zone="La Crevasse de Fer"}
     ES={label="Járnfast", zone="The Ironfold"}
     RU={label="Ярнфаст", zone="Железное взгорье"}
-    map=[{type="RHOVANION", x=860, y=110}]
+    map=[{type="RHOVANION", x=855, y=110}]
     level=116
 
 [[rep]]
@@ -2972,7 +2972,7 @@
     FR={label="Skarhald", zone="Ered Mithrin"}
     ES={label="Skarháld", zone="Ered Mithrin"}
     RU={label="Скархальд", zone="Эред Митрин"}
-    map=[{type="RHOVANION", x=400, y=90}]
+    map=[{type="RHOVANION", x=395, y=90}]
     level=117
 
 [[rep]]
@@ -2994,7 +2994,7 @@
     FR={label="Hultvis", zone="Val d'Anduin"}
     ES={label="Hultvís", zone="Vales of Anduin"}
     RU={label="Хультвис", zone="Долина Андуина"}
-    map=[{type="RHOVANION", x=345, y=400}]
+    map=[{type="RHOVANION", x=340, y=400}]
     level=120.1
 
 [[rep]]
@@ -3005,7 +3005,7 @@
     FR={label="Estolad Lân", zone="Imlad Morgul"}
     ES={label="Estolad Lân", zone="Imlad Morgul"}
     RU={label="Эстолад Лан", zone="Имлад Моргул"}
-    map=[{type="GONDOR", x=930, y=460}, {type="MORDOR", x=240, y=375}]
+    map=[{type="GONDOR", x=925, y=460}, {type="MORDOR", x=240, y=375}]
     level=125
 
 [[rep]]
@@ -3016,7 +3016,7 @@
     FR={label="Limlok", zone="Puits du Long Fleuve"}
     ES={label="Limlók", zone="Wells of Langflood"}
     RU={label="Лимлок", zone="Истоки Долгой реки"}
-    map=[{type="RHOVANION", x=315, y=230}]
+    map=[{type="RHOVANION", x=310, y=230}]
     level=130
 
 [[rep]]
@@ -3027,7 +3027,7 @@
     FR={label="Annâk-khurfu", zone="Elderslade"}
     ES={label="Annâk-khurfu", zone="Elderslade"}
     RU={label="Аннак-Курфу", zone="Долина предков"}
-    map=[{type="RHOVANION", x=300, y=90}]
+    map=[{type="RHOVANION", x=300, y=95}]
     level=130.1
 
 [[rep]]
@@ -3038,7 +3038,7 @@
     FR={label="Akrâz-zahar", zone="Eryn Lasgalen"}
     ES={label="Akrâz-zahar", zone="Eryn Lasgalen"}
     RU={label="Акраз-Захар", zone="Эрин Ласгален"}
-    map=[{type="RHOVANION", x=720, y=115}]
+    map=[{type="RHOVANION", x=715, y=115}]
     level=130.2
 
 [[rep]]
@@ -3060,7 +3060,7 @@
     FR={label="Porte Noble", zone="Gundabad"}
     ES={label="Noble Gate", zone="Gundabad"}
     RU={label="Благородные врата", zone="Гундабад"}
-    map=[{type="RHOVANION", x=160, y=130}]
+    map=[{type="RHOVANION", x=155, y=130}]
     level=131
 
 [[rep]]
@@ -3093,7 +3093,7 @@
     FR={label="Carn Dûm", zone="Angmar"}
     ES={label="Carn Dûm", zone="Angmar"}
     RU={label="Карн-Дум", zone="Angmar"}
-    map=[{type="ERIADOR", x=705, y=100}]
+    map=[{type="ERIADOR", x=700, y=130}]
     level=140.1
 
 [[rep]]
@@ -3104,7 +3104,7 @@
     FR={label="Pelargir", zone="Gondor royal"}
     ES={label="Pelargir", zone="King's Gondor"}
     RU={label="Пеларгир", zone="Королевский Гондор"}
-    map=[{type="GONDOR", x=640, y=625}]
+    map=[{type="GONDOR", x=635, y=625}]
     level=141
 
 [[rep]]
@@ -3115,7 +3115,7 @@
     FR={label="Dol Amroth royal", zlabel="Dol Amroth", zone="Gondor royal"}
     ES={label="King's Dol Amroth", zlabel="Dol Amroth", zone="King's Gondor"}
     RU={label="Королевский Дол Амрот", zlabel="Дол Амрот", zone="Королевский Гондор"}
-    map=[{type="GONDOR", x=180, y=485},{type="HARADWAITH", x=355, y=70}]
+    map=[{type="GONDOR", x=170, y=485},{type="HARADWAITH", x=365, y=70}]
     level=142
 
 [[rep]]
@@ -3126,7 +3126,7 @@
     FR={label="Lond Cirion", zone="Anfalas"}
     ES={label="Lond Cirion", zone="Anfalas"}
     RU={label="Лонд-Кирион", zone="Анфалас"}
-    map=[{type="GONDOR", x=225, y=420},{type="HARADWAITH", x=200, y=20}]
+    map=[{type="GONDOR", x=220, y=420},{type="HARADWAITH", x=195, y=20}]
     level=143
 
 [[rep]]
@@ -3137,7 +3137,7 @@
     FR={label="Halrax", zone="Les îles du Bouclier"}
     ES={label="Halrax", zone="Shield Isles"}
     RU={label="Халракс", zone="Острова Щита"}
-    map=[{type="HARADWAITH", x=245, y=260}]
+    map=[{type="HARADWAITH", x=250, y=260}]
     level=145
 
 [[rep]]
@@ -3159,7 +3159,7 @@
     FR={label="Bej Mâgha", zone="Umbar"}
     ES={label="Bej Mâgha", zone="Umbar"}
     RU={label="Бедж-Магда", zone="Умбар"}
-    map=[{type="HARADWAITH", x=380, y=380}]
+    map=[{type="HARADWAITH", x=385, y=380}]
     level=147
 
 [[rep]]
@@ -3170,7 +3170,7 @@
     FR={label="Umbar", detail="Baharbêl", zone="Umbar"}
     ES={label="Umbar", detail="Baharbêl", zone="Umbar"}
     RU={label="Умбар", detail="Бахарбель", zone="Умбар"}
-    map=[{type="HARADWAITH", x=475, y=370}]
+    map=[{type="HARADWAITH", x=470, y=370}]
     level=148
 
 [[rep]]
@@ -3181,7 +3181,7 @@
     FR={label="Taverne de l'Aigle Sanglant", zone="Umbar"}
     ES={label="Bloody Eagle Tavern", zone="Umbar"}
     RU={label="Таверна Кровавый Орёл", zone="Умбар"}
-    map=[{type="HARADWAITH", x=445, y=400}]
+    map=[{type="HARADWAITH", x=440, y=405}]
     level=149
 
 [[rep]]
@@ -3192,7 +3192,7 @@
     FR={label="Gardiens des écrits", tag="Quête", zone="Umbar"}
     ES={label="Ledger-Keepers", tag="Quest", zone="Umbar"}
     RU={label="Хранители книг", tag="Задание", zone="Умбар"}
-    map=[{type="HARADWAITH", x=415, y=340}]
+    map=[{type="HARADWAITH", x=415, y=335}]
     level=150
 
 [[rep]]
@@ -3203,7 +3203,7 @@
     FR={label="L'Ordre de l'Aigle", tag="Quête", zone="Umbar"}
     ES={label="Order of the Eagle", tag="Quest", zone="Umbar"}
     RU={label="Орден орла", tag="Задание", zone="Умбар"}
-    map=[{type="HARADWAITH", x=415, y=370}]
+    map=[{type="HARADWAITH", x=420, y=370}]
     level=150
 
 [[rep]]
@@ -3214,7 +3214,7 @@
     FR={label="Iridír", zone="Ikorbân"}
     ES={label="Iridír", zone="Ikorbân"}
     RU={label="Iridír", zone="Ikorbân"}
-    map=[{type="HARADWAITH", x=585, y=325}]
+    map=[{type="HARADWAITH", x=590, y=325}]
     level=150.1
 
 [[rep]]
@@ -3225,7 +3225,7 @@
     FR={label="Jirush", zone="Ikorbân"}
     ES={label="Jirush", zone="Ikorbân"}
     RU={label="Jirush", zone="Ikorbân"}
-    map=[{type="HARADWAITH", x=590, y=415}]
+    map=[{type="HARADWAITH", x=595, y=415}]
     level=150.2
 
 [[rep]]
@@ -3258,7 +3258,7 @@
     FR={label="Utug-bûr", zone="Ikorbân"}
     ES={label="Utug-bûr", zone="Ikorbân"}
     RU={label="Utug-bûr", zone="Ikorbân"}
-    map=[{type="HARADWAITH", x=700, y=310}]
+    map=[{type="HARADWAITH", x=705, y=310}]
     level=150.5
 
 [[rep]]
@@ -3269,7 +3269,7 @@
     FR={label="Dun Shûma", zone="Ikorbân"}
     ES={label="Dun Shûma", zone="Ikorbân"}
     RU={label="Dun Shûma", zone="Ikorbân"}
-    map=[{type="HARADWAITH", x=590, y=445}]
+    map=[{type="HARADWAITH", x=585, y=450}]
     level=150.6
 
 [[rep]]
@@ -3280,7 +3280,7 @@
     FR={label="Ahâba", zone="Harad"}
     ES={label="Ahâba", zone="Harad"}
     RU={label="Ahâba", zone="Harad"}
-    map=[{type="HARADWAITH", x=560, y=540}]
+    map=[{type="HARADWAITH", x=560, y=535}]
     level=150.7
 
 [[rep]]
@@ -3291,7 +3291,7 @@
     FR={label="Zajâna", zone="Harad"}
     ES={label="Zajâna", zone="Harad"}
     RU={label="Zajâna", zone="Harad"}
-    map=[{type="HARADWAITH", x=650, y=580}]
+    map=[{type="HARADWAITH", x=645, y=580}]
     level=150.71
 
 [[rep]]
@@ -3302,7 +3302,7 @@
     FR={label="Jiret-menêsh", zone="Harad"}
     ES={label="Jiret-menêsh", zone="Harad"}
     RU={label="Jiret-menêsh", zone="Harad"}
-    map=[{type="HARADWAITH", x=600, y=530}]
+    map=[{type="HARADWAITH", x=595, y=530}]
     level=150.72
 
 [[rep]]

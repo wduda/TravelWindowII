@@ -279,31 +279,6 @@ function AddNavPanelSkills()
     end
 end
 
-function IsShortcutEnabled(id)
-    for i = 1, #TravelShortcuts do
-        local shortcut = TravelShortcuts[i]
-        if shortcut:GetData() == id then
-            return shortcut:IsEnabled()
-        end
-    end
-
-    return false
-end
-
-function IsShortcutTrained(id)
-    for i = 1, #TravelShortcuts do
-        local shortcut = TravelShortcuts[i]
-        if shortcut:GetData() == id then
-            if shortcut.found then
-                return true
-            end
-            return false
-        end
-    end
-
-    return false
-end
-
 function GetTravelOrder(scope)
     local order = {}
     for i = 1, #TravelShortcuts do

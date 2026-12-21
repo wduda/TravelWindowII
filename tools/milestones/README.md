@@ -8,7 +8,7 @@ Run these commands from the root of a checkout that includes the milestone imple
 python tools/milestones/build_catalogue.py <lotro-data>/lore/labels
 ```
 
-The command reads `marker-inventory.json`, `geography-input.json` and `numeric-id-ledger.json` under `data/milestone-research/catalogue-proposal/`. It carries the current names, confirmation statuses and indoor flags forward from `src/MilestoneData.lua` by TWII destination ID, then writes the updated catalogue. The review CSV and JSON audits alongside the inputs retain marker IDs, geographic hierarchy, icon provenance and candidate details. Keep a backup of the existing ledgers with the research inputs. Saved characters refer to the numeric destinations allocated there, so carry the ledger forward and reserve retired IDs. Git ignores the entire `data/milestone-research/` directory.
+The command reads `marker-inventory.json`, `geography-input.json` and `numeric-id-ledger.json` under `data/milestone-research/catalogue-proposal/`. It carries the current names, confirmation statuses, indoor flags and reviewed map positions forward from `src/MilestoneData.lua` by TWII destination ID, then writes the updated catalogue. The review CSV and JSON audits alongside the inputs retain marker IDs, geographic hierarchy, icon provenance and candidate details. Keep a backup of the existing ledgers with the research inputs. Saved characters refer to the numeric destinations allocated there, so carry the ledger forward and reserve retired IDs. Git ignores the entire `data/milestone-research/` directory.
 
 For localized names, use Companion revision `7097ff870cdeace51b7b34debc38b6a9969ae0c4`. Supply its `lore/labels` directory with `en`, `fr`, `de`, `es` and `ru` subdirectories, or a cache named `<lang>-<table>.xml`. The generator reads `geoAreas`, `landmarks`, `dungeons` and `travelsMap` and uses an exact English name when it yields a unique translation. [Pinned translation sources](https://github.com/LotroCompanion/lotro-data/tree/7097ff870cdeace51b7b34debc38b6a9969ae0c4/lore/labels)
 
@@ -18,11 +18,34 @@ Each destination carries a scalar-name table keyed by `EN`, `DE`, `FR`, `ES` and
 
 Milestone UI text uses the flat `LC.milestone…` keys in `LocaleStrings.lua`. The existing client-language detection and translation-key checks apply to all five UI languages.
 
+### Review map positions
+
+Use the [area and artwork checks](../../doc/knowledge/views-and-settings.md#milestone-quickslots-on-region-maps) to choose each overview. Edit the destination's single `map` line in `src/MilestoneData.lua` using the [catalogue format](../../doc/knowledge/milestones/catalogue-format.md). The builder checks literal map names, distinct overviews, full frame bounds and the 5 px grid. Run the map tests with the binding suite to check other shortcuts and region exits. New destinations stay in the tray until reviewed. Leave the learned skill definitions in `SkillData.lua` and `skill_input.toml` on `MapType.NONE`.
+
+### Interactive map preview
+
+Run the following from the checkout root with the same Python environment as the [binding tests](#run-the-binding-tests).
+
+```powershell
+python -B tools/milestones/build_map_preview.py
+Start-Process ./data/milestone-research/map-preview/Milestone-maps.html
+```
+
+The [builder](build_map_preview.py) fills the [HTML template](map_preview.html) from the current Lua catalogue, travel skills and region exits using the offline Map View fixture. Rebuild and refresh the browser after editing placements. The generated page works offline. Search by destination name or TWII ID, click a frame or list entry, and toggle the other milestones, regular shortcuts and exits. Select a shared location from the list to inspect each stone separately. Switching regions keeps the current destination selected if it appears on both.
+
+Hover over a blue square for the skill names and their classes or sources. A shared square lists every skill at that position. Where two squares partially overlap, hovering over the intersection shows both sets of skills. Tab to focus one square at a time and press Escape to dismiss the tooltip.
+
+The local artwork folder is `data/milestone-research/map-preview/artwork/`. For a new checkout supply uncropped 1,024 × 768 PNGs named `Eriador.png`, `Rhovanion.png`, `Rohan.png`, `Gondor.png`, `Mordor.png` and `Haradwaith.png` there or pass `--artwork <folder>`. An optional `areas.json` in that folder maps TWII destination IDs to local area labels. Missing entries use the catalogue territory. Keep the artwork and generated HTML in ignored local storage.
+
+The preview shows every candidate and all classes and races together. In game the character's bindings and available space determine which icons appear on the map. All enabled, learned milestone skills remain in the tray by default. Check native tooltips and clicks in LOTRO.
+
 ## Red Book input
 
 Use the optional `--redbook` flag to audit the selected English export against the inventory or supply context for new destinations. The default build uses Companion marker and geography data with the captions already in the checked-in catalogue. A raw export supplied for auditing belongs in the [local inbox](../../inbox/README.md).
 
-The importer reads the exported Lua table as data. It requires a one-to-one match to the existing inventory using object-template DID and coordinates within 0.001 per axis. This accommodates export rounding. Matching areas distinguish coincident phases. The export's gameId is shared across multiple stones and is independent of the destination ID. The generated local `redbook-audit.json` records every join and source hash.
+The importer reads the exported Lua table as data. Both milestone-only exports and combined milestone and camp site exports are supported, including the empty trailing `comments` table. The header count covers all rows. Camp sites are counted and excluded before milestone matching. Use `read_export(path, language="de")` or `language="fr"` for offline comparisons. The catalogue builder expects English.
+
+Each milestone must match exactly one inventory record by object-template DID, coordinate world (`regionNo` when supplied) and coordinates within 0.001 per axis. This accommodates export rounding. Matching areas break remaining ties, including coincident phases in older English files. The export's gameId is shared across multiple stones and is independent of the destination ID. The generated local `redbook-audit.json` records every join and source hash.
 
 For new destinations, the default build uses available name evidence, wiki labels and then the containing area or dungeon. A source placeholder uses the territory. If an export is supplied, high- or medium-confidence nearest-landmark hints can supply a candidate where the base caption is weak. These hints and geographic captions remain provisional until corroborated in-game. Without an export, new dungeon markers are treated as indoor. Indoor records have no runtime world coordinates. The Red Book audit retains content layers when an export is supplied.
 

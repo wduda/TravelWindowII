@@ -7,6 +7,7 @@ Never regenerate that ledger for a new snapshot or reuse retired numeric IDs.
 import argparse
 import csv
 import json
+import re
 from collections import Counter, defaultdict
 from pathlib import Path
 from xml.etree import ElementTree
@@ -58,7 +59,7 @@ def read_captions(path, records):
     return captions
 
 
-def place_names(folder, records, worlds, geography, captions_path):
+def place_names(folder, records, worlds, geography, captions_path, existing):
     english = read_labels(folder, "en")
     captions = read_captions(captions_path, records)
     destinations = {row["destinationId"]: {"EN": row["label"]} for row in records}
@@ -68,7 +69,7 @@ def place_names(folder, records, worlds, geography, captions_path):
         if key in territories and territories[key]["EN"] != row["territory"]:
             raise ValueError(f"Conflicting English labels for territory {key}")
         territories[key] = {"EN": row["territory"]}
-    world_names = {code: {"EN": name} for code, (name, _) in worlds.items()}
+    world_names = {code: {"EN": name} for code, name in worlds.items()}
     regions = {
         region["worldCode"]: region["id"]
         for region in geography["entities"]
@@ -83,23 +84,29 @@ def place_names(folder, records, worlds, geography, captions_path):
                 names[name].add(target)
         count = 0
         for row in records:
+            destination = row["destinationId"]
             matches = names[row["label"]]
-            caption = captions.get(str(row["destinationId"]), {}).get(lang)
-            target = next(iter(matches)) if len(matches) == 1 else caption
+            caption = captions.get(str(destination), {}).get(lang)
+            if destination in existing:
+                target = caption or existing[destination]["names"][lang]
+            else:
+                target = next(iter(matches)) if len(matches) == 1 else caption
             if target:
                 count += 1
-            destinations[row["destinationId"]][lang] = target or row["label"]
+            destinations[destination][lang] = target or row["label"]
         if lang in ("DE", "FR") and count != len(records):
             raise ValueError(
                 f"{lang} has {count}/{len(records)} translated destination captions. "
                 "Supply reviewed translations for the missing entries with --captions."
             )
         for key, values in territories.items():
-            values[lang] = translated.get(("geoAreas", str(key))) or values["EN"]
+            territory = translated.get(("geoAreas", str(key))) or values["EN"]
+            # Companion marks feminine plural territory names with a grammar tag.
+            values[lang] = territory.removesuffix("[fp]")
         for code, values in world_names.items():
             source_id = regions[code]
             values[lang] = translated.get(("geoAreas", str(source_id))) or values["EN"]
-        print(lang, count, "translated destination captions")
+        print(lang, count, "destination captions populated")
     return destinations, territories, world_names
 
 
@@ -109,11 +116,83 @@ def localized(values):
     )
 
 
+def confirmation_status(evidence):
+    if evidence in ("confirmed", "wikiCandidate") or evidence.startswith(
+        ("observed", "reported")
+    ):
+        return "confirmed"
+    return "unconfirmed"
+
+
+def is_display_only(evidence):
+    return evidence.startswith("geo") or evidence in (
+        "ambiguousWikiCandidate",
+        "wikiLabelCollision",
+    )
+
+
+def validate_map(value, destination):
+    """Only carry literal, reviewed SkillData-style map entries into generated Lua."""
+    location = r"\{MapType\.(ERIADOR|RHOVANION|ROHAN|GONDOR|MORDOR|HARADWAITH), ([0-9]+), ([0-9]+)\}"
+    if not re.fullmatch(r"\{" + location + r"(?:, " + location + r")*\}", value):
+        raise ValueError(f"Invalid map for destination {destination}")
+    seen = set()
+    for region, left, top in re.findall(location, value):
+        x, y = int(left), int(top)
+        if region in seen or x % 5 or y % 5 or not (3 <= x <= 1024 - 34 and 3 <= y <= 768 - 34):
+            raise ValueError(f"Invalid {region} placement for destination {destination}")
+        seen.add(region)
+
+
+def read_existing_catalogue(path):
+    # Read the generator's record layout as data, including hand-reviewed captions.
+    text = path.read_text(encoding="utf-8-sig")
+    _, separator, body = text.partition("    records = {\n")
+    if not separator:
+        raise ValueError(f"Expected a generated milestone catalogue in {path}")
+    records = {}
+    for block in re.findall(
+        r"^        \{\n(.*?)^        \},$", body, re.MULTILINE | re.DOTALL
+    ):
+        fields = dict(re.findall(r"^            (\w+) = (.+),$", block, re.MULTILINE))
+        destination = int(fields["id"])
+        tokens = re.findall(r'([A-Z]{2}) = ("(?:[^"\\]|\\.)*")', fields["names"])
+        names = {language: json.loads(value) for language, value in tokens}
+        if (
+            destination in records
+            or set(names) != set(LANGUAGES)
+            or not all(names.values())
+        ):
+            raise ValueError(f"Invalid existing caption for destination {destination}")
+        evidence = json.loads(fields["nameStatus"])
+        status = confirmation_status(evidence)
+        records[destination] = {
+            "names": names,
+            "nameStatus": status,
+            "displayOnly": status == "unconfirmed"
+            and (fields.get("displayOnly") == "true" or is_display_only(evidence)),
+            "indoors": fields.get("indoors") == "true",
+        }
+        if re.search(r"^\s*map\s*=", block, re.MULTILINE):
+            if records[destination]["indoors"]:
+                raise ValueError(f"Unexpected indoor placement for destination {destination}")
+            validate_map(fields.get("map", ""), destination)
+            records[destination]["map"] = fields["map"]
+    if not records or len(records) != len(
+        re.findall(r"^            id = ", body, re.MULTILINE)
+    ):
+        raise ValueError(f"Could not read all destination captions in {path}")
+    return records
+
+
 def main(labels_folder, redbook_path, captions_path):
     inventory = json.loads(INVENTORY.read_text(encoding="utf-8"))
     records = inventory["records"]
-    redbook_rows, redbook_source = read_export(redbook_path)
-    redbook_records = associate(redbook_rows, records)
+    existing = read_existing_catalogue(OUTPUT)
+    redbook_rows, redbook_source, redbook_records = [], None, {}
+    if redbook_path:
+        redbook_rows, redbook_source = read_export(redbook_path)
+        redbook_records = associate(redbook_rows, records)
     assert len({r["id"] for r in records}) == len(records)
     assert len({r["marker"]["sourceId"] for r in records}) == len(records)
     ledger = json.loads(LEDGER.read_text(encoding="utf-8"))
@@ -134,25 +213,23 @@ def main(labels_folder, redbook_path, captions_path):
             ids[record["id"]] = ledger["nextId"]
             ledger["nextId"] += 1
 
-    # Companion region labels plus MoorMap's inspected inline-location alias.
-    # The location resolver uses these English world aliases.
     worlds = {
-        1: ("Eriador", ["Eriador"]),
-        2: ("Rhovanion", ["Rhovanion"]),
-        3: ("Gondor", ["Gondor"]),
-        4: ("Gondor (After Battle) / Mordor", ["Gondor (After Battle)", "Mordor"]),
-        5: ("Haradwaith", ["Haradwaith"]),
-        6: ("Mordor (Outer)", ["Mordor (Outer)"]),
-        14: ("Tales of Yore", ["Tales of Yore"]),
+        1: "Eriador",
+        2: "Rhovanion",
+        3: "Gondor",
+        4: "Gondor (After Battle) / Mordor",
+        5: "Haradwaith",
+        6: "Mordor (Outer)",
+        14: "Tales of Yore",
     }
     runtime_fields = []
-    named, wiki_only = 0, 0
-    fallback_counts = Counter()
+    confirmed = 0
     fallbacks = []
     review_rows = []
     redbook_audit = []
-    redbook_count = 0
     for record in sorted(records, key=lambda r: ids[r["id"]]):
+        destination = ids[record["id"]]
+        previous = existing.get(destination)
         p, zone, hierarchy = record["position"], record["zone"], record["hierarchy"]
         territory = next(r for r in hierarchy if r["kind"] == "territory")
         geographic_region = hierarchy[-1]
@@ -170,16 +247,13 @@ def main(labels_folder, redbook_path, captions_path):
         )
         name = record["names"].get("en")
         if name:
-            named += 1
             label, quality = name, record["nameStatus"]
         elif strong_labels:
-            wiki_only += 1
             label = " / ".join(strong_labels)
             quality = (
                 "wikiCandidate" if len(strong_labels) == 1 else "wikiLabelCollision"
             )
         elif labels:
-            wiki_only += 1
             label, quality = " / ".join(labels), "ambiguousWikiCandidate"
         else:
             # A location label is useful for review, but is not an anchor name.
@@ -197,75 +271,69 @@ def main(labels_folder, redbook_path, captions_path):
                 "territory": "geoTerritoryFallback",
             }[label_source["kind"]]
         original_label, original_quality = label, quality
-        source = redbook_records[record["id"]]
-        if use_candidate(quality, source):
-            redbook_count += 1
-            if quality in ("ambiguousWikiCandidate", "wikiLabelCollision"):
-                wiki_only -= 1
+        source = redbook_records.get(record["id"], {})
+        indoors = source.get("indoors", zone["kind"] == "dungeon")
+        if not previous and source and use_candidate(quality, source):
             label, quality = source["placeName"], "redbookLandmarkCandidate"
+        status = confirmation_status(quality)
+        display_only = is_display_only(quality)
+        if previous:
+            label = previous["names"]["EN"]
+            status = previous["nameStatus"]
+            indoors = previous["indoors"]
+            display_only = previous["displayOnly"]
+        if label != original_label or not display_only:
             label_source = None
-        if label_source:
-            fallback_counts[quality] += 1
-        landmark = [f"confidence = {quoted(source['placeConf'])}"]
-        for field in ("area", "territory", "region"):
-            landmark.append(f"{field} = {quoted(source[field])}")
-        if source.get("placeName"):
-            landmark += [
-                f"name = {quoted(source['placeName'])}",
-                f"distance = {source['placeDist']!r}",
-            ]
-        redbook_audit.append(
-            {
-                "destinationId": ids[record["id"]],
-                "sourceMarkerId": record["marker"]["sourceId"],
-                "originalLabel": original_label,
-                "originalNameStatus": original_quality,
-                "label": label,
-                "nameStatus": quality,
-                "coordinateDifference": {
-                    "latitude": abs(p["latitude"] - source["latitude"]),
-                    "longitude": abs(p["longitude"] - source["longitude"]),
-                },
-                "redbook": source,
-            }
-        )
+        confirmed += status == "confirmed"
+        if source:
+            redbook_audit.append(
+                {
+                    "destinationId": destination,
+                    "sourceMarkerId": record["marker"]["sourceId"],
+                    "originalLabel": original_label,
+                    "originalNameStatus": original_quality,
+                    "label": label,
+                    "nameStatus": status,
+                    "coordinateDifference": {
+                        "latitude": abs(p["latitude"] - source["latitude"]),
+                        "longitude": abs(p["longitude"] - source["longitude"]),
+                    },
+                    "redbook": source,
+                }
+            )
         fields = [
-            f"id = {ids[record['id']]}",
-            f"sourceMarkerId = {quoted(record['marker']['sourceId'])}",
+            f"id = {destination}",
             f"worldRegion = {p['worldRegion']}",
-            f"indoors = {str(source['indoors']).lower()}",
-            f"layer = {source['layer']}",
-            "redbook = {" + ", ".join(landmark) + "}",
-            f"zoneId = {record['zone']['id']}",
-            f"zoneType = {quoted(zone['kind'])}",
-            f"nameStatus = {quoted(quality)}",
-            f"area = {quoted(zone['name'])}",
+            f"nameStatus = {quoted(status)}",
             f"territoryId = {territory['id']}",
-            f"coordinateRegionId = {record['coordinateWorld']['id']}",
-            f"geographicRegionId = {geographic_region['id']}",
         ]
-        if not source["indoors"]:
+        if display_only:
+            fields.append("displayOnly = true")
+        if indoors:
+            fields.append("indoors = true")
+        else:
             fields += [
                 f"latitude = {p['latitude']!r}",
                 f"longitude = {p['longitude']!r}",
             ]
-        if icon:
-            fields += [f"iconId = {icon}", f"iconSourceId = {icon_source['id']}"]
-        if labels:
-            fields.append("wikiLabels = {" + ", ".join(quoted(s) for s in labels) + "}")
+            if previous and "map" in previous:
+                fields.append("map = " + previous["map"])
         runtime_fields.append(fields)
         review_row = {
-            "destinationId": ids[record["id"]],
+            "destinationId": destination,
             "label": label,
-            "nameStatus": quality,
+            "nameStatus": status,
+            "displayOnly": display_only,
+            "inventoryNameEvidence": original_quality,
             "worldRegion": p["worldRegion"],
-            "latitude": "" if source["indoors"] else p["latitude"],
-            "longitude": "" if source["indoors"] else p["longitude"],
-            "indoors": str(source["indoors"]).lower(),
-            "layer": source["layer"],
+            "latitude": "" if indoors else p["latitude"],
+            "longitude": "" if indoors else p["longitude"],
+            "indoors": str(indoors).lower(),
+            "layer": source.get("layer", ""),
             "redbookPlace": source.get("placeName", ""),
-            "redbookConfidence": source["placeConf"],
+            "redbookConfidence": source.get("placeConf", ""),
             "redbookDistance": source.get("placeDist", ""),
+            "wikiLabels": " | ".join(labels),
             "zoneId": zone["id"],
             "zoneType": zone["kind"],
             "area": zone["name"],
@@ -283,7 +351,7 @@ def main(labels_folder, redbook_path, captions_path):
             "researchId": record["id"],
         }
         review_rows.append(review_row)
-        if label_source:
+        if display_only:
             fallbacks.append(review_row)
     geography = json.loads(GEOGRAPHY.read_text(encoding="utf-8"))
     if geography["sourceRevision"] != REVISION:
@@ -291,38 +359,21 @@ def main(labels_folder, redbook_path, captions_path):
             "Expected the pinned geography revision for translation matching"
         )
     destinations, territories, world_names = place_names(
-        labels_folder, review_rows, worlds, geography, captions_path
+        labels_folder, review_rows, worlds, geography, captions_path, existing
     )
     lines = [
         "-- Generated by tools/milestones/build_catalogue.py",
-        "-- Wiki and geographic labels are candidates. Preserve their evidence status.",
+        "-- Confirmed names have native evidence or an unambiguous wiki match.",
         "-- Numeric IDs belong to TWII; never replace them with row positions or source IDs.",
+        "-- Optional map entries are reviewed {MapType, left, top} origins on 1024 x 768 artwork.",
         "MilestoneData = {",
-        "    schemaVersion = 3,",
-        "    catalogueVersion = 3,",
-        "    redbookSource = {"
-        + ", ".join(
-            f"{key} = {quoted(redbook_source[key])}"
-            for key in ("file", "sha256", "exportedAt", "language")
-        )
-        + "},",
-        "    sourceRevision = "
-        + quoted(inventory["sourceRevisions"]["lotroMapsDb"])
-        + ",",
-        "    geographyRevision = "
-        + quoted(inventory["geographySource"]["sourceRevision"])
-        + ",",
         "    worlds = {",
     ]
-    for code, (name, aliases) in worlds.items():
+    for code in world_names:
         lines.append(f"        [{code}] = {localized(world_names[code])},")
     lines += ["    },", "    territories = {"]
     for key, values in sorted(territories.items()):
         lines.append(f"        [{key}] = {localized(values)},")
-    lines += ["    },", "    worldAliases = {"]
-    for code, (_, aliases) in worlds.items():
-        for alias in aliases:
-            lines.append(f"        [{quoted(alias.lower())}] = {code},")
     lines += ["    },", "    records = {"]
     for row, fields in zip(review_rows, runtime_fields):
         fields.append("names = " + localized(destinations[row["destinationId"]]))
@@ -341,14 +392,13 @@ def main(labels_folder, redbook_path, captions_path):
         writer.writeheader()
         writer.writerows(review_rows)
     fallback_report = [
-        "# Geographic fallback review queue",
+        "# Display-only caption review queue",
         "",
-        "Generated by `build_catalogue.py`. These are geographic labels, **not established native milestone names**.",
-        "They are excluded from exact skill-name prediction and name-based destination resolution. IDs remain distinct even when labels repeat.",
+        "Generated by `build_catalogue.py`. Geographic and ambiguous captions are excluded from name-based destination resolution. IDs remain distinct even when labels repeat.",
         "",
         "Placeholder area names remain in the Area column; the label then uses the containing territory.",
         "",
-        "| ID | Display label | Evidence class | Area / dungeon | Territory | World | Marker ID |",
+        "| ID | Display label | Inventory evidence | Area / dungeon | Territory | World | Marker ID |",
         "|---:|---|---|---|---|---:|---|",
     ]
     for row in fallbacks:
@@ -357,7 +407,7 @@ def main(labels_folder, redbook_path, captions_path):
             for k in (
                 "destinationId",
                 "label",
-                "nameStatus",
+                "inventoryNameEvidence",
                 "area",
                 "territory",
                 "worldRegion",
@@ -375,22 +425,23 @@ def main(labels_folder, redbook_path, captions_path):
         "catalogueVersion": 3,
         "sourceRevisions": inventory["sourceRevisions"],
         "geographySource": inventory["geographySource"],
+        "redbookSource": redbook_source,
         "counts": {
             "markers": len(records),
-            "withObservedOrReportedName": named,
-            "withWikiLabelOnly": wiki_only,
-            "withGeographicLabelOnly": len(fallbacks),
-            "withRedbookLandmarkCandidate": redbook_count,
-            "indoorMarkers": sum(row["indoors"] for row in redbook_rows),
-            "conditionalLayerMarkers": sum(row["layer"] != 0 for row in redbook_rows),
-            "geographicLabelClasses": dict(fallback_counts),
+            "confirmedNames": confirmed,
+            "unconfirmedNames": len(records) - confirmed,
+            "displayOnlyCaptions": len(fallbacks),
+            "indoorMarkers": sum(row["indoors"] == "true" for row in review_rows),
+            "conditionalLayerMarkers": sum(row["layer"] != 0 for row in redbook_rows)
+            if redbook_source
+            else None,
             "zoneTypes": dict(Counter(r["zoneType"] for r in review_rows)),
             "withIcon": sum(bool(r["iconId"]) for r in review_rows),
             "coordinateRegionDiffersFromAncestor": sum(
                 r["coordinateRegionId"] != r["geographicRegionId"] for r in review_rows
             ),
         },
-        "nativeNameRule": "Only existing observed/reported names populate inventory.names. Wiki, geographic and nearest-landmark labels remain candidates until corroborated by actual successful use.",
+        "nativeNameRule": "Existing catalogue names and confirmation statuses are retained. Native evidence and unambiguous wiki matches confirm new names. Ambiguous wiki, geographic and nearest-landmark captions remain unconfirmed.",
         "placeholderMarkerIds": [
             r["sourceMarkerId"]
             for r in review_rows
@@ -401,37 +452,28 @@ def main(labels_folder, redbook_path, captions_path):
     (CATALOGUE / "geography-audit.json").write_text(
         json.dumps(audit, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
-    (CATALOGUE / "redbook-audit.json").write_text(
-        json.dumps(
-            {
-                "schemaVersion": 1,
-                "source": redbook_source,
-                "matching": "Object-template DID and coordinates within 0.001 per axis. Area resolves coincident phases. A complete one-to-one association is required.",
-                "counts": {
-                    "matched": len(redbook_records),
-                    "indoor": sum(row["indoors"] for row in redbook_rows),
-                    "conditionalLayer": sum(row["layer"] != 0 for row in redbook_rows),
-                    "landmarkCandidateCaptions": redbook_count,
-                    "changedEnglishCaptions": sum(
-                        row["label"] != row["originalLabel"] for row in redbook_audit
-                    ),
-                    "confidence": dict(
-                        Counter(row["placeConf"] for row in redbook_rows)
-                    ),
-                    "layers": dict(
-                        sorted(Counter(row["layer"] for row in redbook_rows).items())
-                    ),
-                },
-                "records": redbook_audit,
+    if redbook_source:
+        redbook_report = {
+            "schemaVersion": 1,
+            "source": redbook_source,
+            "matching": "Object-template DID, regionNo when supplied and coordinates within 0.001 per axis. Area resolves remaining ties. A complete one-to-one association is required.",
+            "counts": {
+                "matched": len(redbook_records),
+                "indoor": sum(row["indoors"] for row in redbook_rows),
+                "conditionalLayer": sum(row["layer"] != 0 for row in redbook_rows),
+                "confidence": dict(Counter(row["placeConf"] for row in redbook_rows)),
+                "layers": dict(
+                    sorted(Counter(row["layer"] for row in redbook_rows).items())
+                ),
             },
-            ensure_ascii=False,
-            indent=2,
+            "records": redbook_audit,
+        }
+        (CATALOGUE / "redbook-audit.json").write_text(
+            json.dumps(redbook_report, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
         )
-        + "\n",
-        encoding="utf-8",
-    )
     print(
-        f"Generated {len(records)} records: {named} observed/reported, {wiki_only} wiki-labelled, {len(fallbacks)} geography-labelled, {redbook_count} Red Book candidates"
+        f"Generated {len(records)} records: {confirmed} confirmed, {len(records) - confirmed} unconfirmed"
     )
 
 
@@ -443,8 +485,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "--redbook",
         type=Path,
-        required=True,
-        help="Path to a local English Red Book milestone export",
+        help="Optional local English Red Book milestone export for enrichment and audit",
     )
     parser.add_argument(
         "--captions",
@@ -454,7 +495,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     missing = [
         path
-        for path in (INVENTORY, GEOGRAPHY, LEDGER, args.redbook, args.captions)
+        for path in (INVENTORY, GEOGRAPHY, LEDGER, OUTPUT, args.redbook, args.captions)
         if path is not None and not path.is_file()
     ]
     if missing:
