@@ -16,7 +16,9 @@ The November marker inventory joined all 351 records to the hierarchy using map 
 
 The December Red Book export supplied nearest-landmark candidates after one-to-one marker association. The catalogue retains those captions and their confirmation status when rebuilding without the export. New stones use available native evidence, then wiki or geographic captions. Red Book's candidate name, distance and confidence fields leave the landmark type unspecified. [Current coverage and sources](README.md#red-book-enrichment-december-8)
 
-At handoff the catalogue has 351 destinations. The 290 confirmed names comprise 60 with native evidence and 230 unambiguous wiki matches accepted by the maintainer. The 61 unconfirmed captions comprise 53 Red Book candidates and 8 geographic fallbacks. The local checklist tracks 54 ready to verify and 7 blocked. Source metadata moved out of the runtime catalogue, reducing it from about 339 KB to 142 KB before the confirmation-status cleanup. The same 351 IDs, captions and positions survived the change.
+The catalogue has 351 destinations. The 290 confirmed names comprise 61 with native evidence and 229 unambiguous wiki matches accepted by the maintainer. The 61 unconfirmed captions comprise 53 Red Book candidates and 8 geographic fallbacks. The local checklist tracks 54 ready to verify and 7 blocked. Source metadata moved out of the runtime catalogue, reducing it from about 339 KB to 142 KB before the confirmation-status cleanup. The same 351 IDs, captions and positions survived the change.
+
+**Annunlos (The Lone-lands), destination 63.** The player confirmed the English in-game name shown under Current in Milestone Bindings. The Record suggestion used the wiki name The Forsaken Inn. The marker inventory also identifies the area as Annunlos. The English caption changed while the destination ID, Eriador placement and other languages stayed the same.
 
 ## Direct DAT extraction and native names
 

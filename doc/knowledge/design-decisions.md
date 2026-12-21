@@ -22,7 +22,7 @@ A new tracked milestone click replaces earlier click attribution. A non-mileston
 
 ## Let the player recognize and confirm the stone
 
-The binding popup lists native quickslots vertically so the game's tooltips let the player recognize the affected skill. The adjacent Return Home label is the location capture control. Explicit confirmation lets the player review the nearby match before saving it. The capture samples the player's current position, so the player stays beside the bound stone until confirmation. [Player flow](../../MANUAL.md#identify-a-newly-bound-milestone)
+A single learned milestone opens directly in the comparison. The player clicks **Use my location** to request a suggestion. For multiple skills the popup lists native quickslots vertically so the player can recognize the affected skill by its tooltip and click the adjacent Return Home label to capture location. Explicit confirmation lets the player review the nearby match before saving it. The capture samples the player's current position, so the player stays beside the bound stone until confirmation. [Player flow](../../MANUAL.md#identify-a-newly-bound-milestone)
 
 Rounded coordinates can include several stones. Automatic location suggestions require a unique outdoor candidate in the reported coordinate world. Catalogue search supports manual identification, including indoor stones. Content-layer evidence stays in the source audit because a conditional stone can be absent in another phase. See `src/MilestoneLocation.lua` in the [milestone implementation PR](https://github.com/wduda/TravelWindowII/pull/332/files).
 

@@ -57,13 +57,12 @@ Identifying a milestone or learning a more accurate destination name updates its
 
 ### Identify a newly bound milestone
 
-1. Bind a milestone in the game and stay beside that stone. The popup lists the learned skills from top to bottom in milestone-number order. Hover over an icon to see its native tooltip.
-2. Click the text to the right of the skill you just bound to capture your location. Each row shows the Return Home skill and its currently identified destination.
-3. Compare **Current** with **Record**. Hover over the skill icon to check the native tooltip. If the proposed destination is correct, choose **Confirm**. If it is wrong or missing, choose **Search catalogue** on the same page.
-   Confirming a destination closes the popup opened by a new bind. If you opened **Milestone Bindings** yourself, Confirm takes you back to the skill list.
+1. Bind a milestone in the game and stay beside the stone.
+2. With one learned milestone, the comparison opens directly. Click **Use my location**. With several, hover over the icons to check their tooltips, then click the text beside the skill you just bound.
+3. Compare **Current** with **Record**. Check the skill icon's tooltip and choose **Confirm** to save. If the suggestion is wrong or missing, choose **Search catalogue**. Confirming closes the popup opened by a new bind.
 4. Travel using that skill from TWII. When the game reports its destination by name, TWII uses that exact destination text in the list and pulldown.
 
-Close any milestone page with **Later**, the red square in Mini, or the window close button in Classic. Closing discards an unconfirmed change. Reopen the picker from **Milestone Bindings** or with `/trav milestones`.
+Close any milestone page with **Later**, the red square in Mini, or the window close button in Classic. Closing discards an unconfirmed change. Reopen the window from **Milestone Bindings** or with `/trav milestones`.
 
 Switch **Use minimal UI** in General options to change the style immediately. The open milestone page keeps its position, selection and search text.
 
@@ -77,7 +76,7 @@ Catalogue labels use the available place name. An indoor entry is marked **Indoo
 
 If a successful-use name exactly identifies another known destination, TWII corrects the used skill's association. A generic message such as `Return Home 4` preserves the known destination and name.
 
-If travel reports only the generic skill name, open the skill's native tooltip to check its destination or use **Review selected skill** to identify it manually. Travel via TWII to let the plugin correct the assignment for that skill. Travel from the game hotbar can also confirm the name of an already assigned destination when the success message uniquely matches the catalogue.
+If travel reports only the generic skill name, open the skill's native tooltip to check its destination or use **Search catalogue** to identify it manually. Travel via TWII to let the plugin correct the assignment for that skill. Travel from the game hotbar can also confirm the name of an already assigned destination when the success message uniquely matches the catalogue.
 
 ### Remember real destination names
 
@@ -89,12 +88,12 @@ The latest accepted name is used for display. Earlier distinct names stay in the
 
 ### Correct an assignment
 
-Open **Milestone Bindings**. At the stone, click the text beside the skill to get a location suggestion. From anywhere, click the skill icon and choose **Review selected skill** to skip the location lookup.
+Open **Milestone Bindings**. With one learned milestone you can search or forget immediately. With several, click the skill icon and choose **Review selected skill** to skip the location lookup.
 
 - Choose **Search catalogue** to find a replacement. **Confirm** becomes available when there is a destination to record.
 - Choose **Forget binding** to preview clearing the record, then **Confirm**. **Back** keeps the previous suggestion. Forget is disabled for an unidentified skill. The game binding stays in place.
 
-Use **Undo** in the skill list to review and reverse a recorded change. Collected destination names are retained.
+After a manual correction, the window stays open. Use **Undo** to review and reverse the change. Collected destination names are retained.
 
 ### Language and save messages
 

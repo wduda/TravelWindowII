@@ -28,6 +28,14 @@ local function AliasFace(parent, x, y, width)
     return face
 end
 
+local function RowText(face, x, w, text, alignment)
+    local label = Widget(Turbine.UI.Label, face, x, 0, w, quickslotSize, text)
+    label:SetFont(Turbine.UI.Lotro.Font.Verdana14)
+    label:SetTextAlignment(alignment)
+    label:SetMultiline(true)
+    label:SetMouseVisible(false)
+end
+
 local function AliasQuickslots(parent, x, y, width, alias)
     local slots = {}
     -- LOTRO's Quickslot hit area stays square even when the control is widened.
@@ -192,6 +200,10 @@ function MilestoneWindow:Text(y, h, text)
     return label
 end
 
+function MilestoneWindow:IsActive(panel)
+    return _G.milestoneManager == self and self.panel == panel and self.window:IsVisible()
+end
+
 function MilestoneWindow:Button(x, y, w, text, action)
     local panel = self.panel
     local button = Widget(Turbine.UI.Lotro.Button, panel, x, y, w, 28, text)
@@ -200,7 +212,7 @@ function MilestoneWindow:Button(x, y, w, text, action)
         return button
     end
     button.Click = function()
-        if _G.milestoneManager == self and self.panel == panel then action() end
+        if self:IsActive(panel) then action() end
     end
     return button
 end
@@ -264,7 +276,8 @@ function MilestoneWindow:ReviewAction(content, accept)
 end
 
 function MilestoneWindow:StoreChanged()
-    if self.page == "storage" or (self.page == "skills" and not self.request) then
+    local picking = self.page == "skills" or self.page == "single"
+    if self.page == "storage" or (picking and not self.request) then
         self:ShowPicker()
     end
 end
@@ -291,6 +304,13 @@ function MilestoneWindow:ShowPicker(notice)
         return
     end
     local skills = MilestoneTracking.GetLearnedShortcuts()
+    self.singleSkill = #skills == 1
+    if self.singleSkill then
+        self.id = skills[1].skill.id
+        self.version = MilestoneTracking.Version(self.id)
+        self:ReviewBinding(nil, notice)
+        return
+    end
     if #skills == 0 then
         self:Page("empty")
         self:Text(0, 48, notice or LC.milestoneNoSkills)
@@ -306,13 +326,12 @@ function MilestoneWindow:ShowPicker(notice)
     self:Page("skills", footer + 132)
     self:Text(0, 24, notice or (self.fromBind and LC.milestoneChoose or LC.milestoneManage))
     self:Text(24, 34, LC.milestonePickerGuide)
-    local panel = self.panel
     local listWidth = right - left
-    local list = Widget(Turbine.UI.ListBox, panel, left, listTop, listWidth, listHeight)
+    local list = Widget(Turbine.UI.ListBox, self.panel, left, listTop, listWidth, listHeight)
     if listHeight < #skills * rowHeight then
         listWidth = listWidth - 14
         list:SetWidth(listWidth)
-        local scrollbar = Widget(Turbine.UI.Lotro.ScrollBar, panel, right - 12, listTop, 12, listHeight)
+        local scrollbar = Widget(Turbine.UI.Lotro.ScrollBar, self.panel, right - 12, listTop, 12, listHeight)
         scrollbar:SetOrientation(Turbine.UI.Orientation.Vertical)
         list:SetVerticalScrollBar(scrollbar)
     end
@@ -323,44 +342,46 @@ function MilestoneWindow:ShowPicker(notice)
         local row = Turbine.UI.Control()
         row:SetSize(listWidth, rowHeight)
         list:AddItem(row)
-        self:SkillRow(row, listWidth, shortcut, panel, review)
+        self:SkillRow(row, listWidth, shortcut, review)
     end
     self:NamesAction(footer + 32)
     self:StoreButtons(footer + 64)
     self:CloseButton(footer + 64)
 end
 
-function MilestoneWindow:SkillRow(row, rowWidth, shortcut, panel, review)
+function MilestoneWindow:SkillRow(row, rowWidth, shortcut, review)
+    local panel = self.panel
     local id = shortcut.skill.id
     local function Select()
-        if self ~= _G.milestoneManager or self.panel ~= panel or not self.window:IsVisible() then return false end
         self.id, self.version = id, MilestoneTracking.Version(id)
-        self:ClearRequest()
         review:SetVisible(true)
-        return true
     end
-    TooltipQuickslot(row, 0, 0, shortcut, Select)
+    TooltipQuickslot(row, 0, 0, shortcut, function()
+        if not self:IsActive(panel) then return end
+        self:ClearRequest()
+        Select()
+    end)
 
     local faceLeft = quickslotSize + rowGap
     local faceWidth = rowWidth - faceLeft
-    local face = AliasFace(row, faceLeft, 0, faceWidth)
-    local function RowText(x, w, text, alignment, multiline)
-        local label = Widget(Turbine.UI.Label, face, x, 0, w, quickslotSize, text)
-        label:SetFont(Turbine.UI.Lotro.Font.Verdana14)
-        label:SetTextAlignment(alignment)
-        label:SetMultiline(multiline)
-        label:SetMouseVisible(false)
-    end
+    local face = self:LocationRow(row, faceLeft, 0, faceWidth, Select)
     local nameWidth = 160
-    RowText(8, nameWidth, shortcut.skill.name, Turbine.UI.ContentAlignment.MiddleLeft, true)
-    RowText(16 + nameWidth, faceWidth - nameWidth - 24, RowName(id), Turbine.UI.ContentAlignment.MiddleRight, true)
+    RowText(face, 8, nameWidth, shortcut.skill.name, Turbine.UI.ContentAlignment.MiddleLeft)
+    RowText(face, 16 + nameWidth, faceWidth - nameWidth - 24, RowName(id), Turbine.UI.ContentAlignment.MiddleRight)
+end
 
+-- Keep the Alias tiles under the same mouse-transparent face in both layouts.
+function MilestoneWindow:LocationRow(parent, x, y, w, selectSkill)
+    local panel = self.panel
+    local face = AliasFace(parent, x, y, w)
     local command = GLocale == Turbine.Language.German and "/pos" or
         GLocale == Turbine.Language.French and "/emp" or "/loc"
     local alias = Turbine.UI.Lotro.Shortcut(Turbine.UI.Lotro.ShortcutType.Alias, command)
     local function Pressed(capture, args)
-        if args.Button ~= Turbine.UI.MouseButton.Left or not Select() then return end
-        self.request = {id = id, time = Turbine.Engine.GetGameTime(), capture = capture}
+        if args.Button ~= Turbine.UI.MouseButton.Left or not self:IsActive(panel) then return end
+        self:ClearRequest()
+        if selectSkill then selectSkill() end
+        self.request = {id = self.id, time = Turbine.Engine.GetGameTime(), capture = capture}
     end
     local function Released(capture, args)
         local request = self.request
@@ -380,7 +401,7 @@ function MilestoneWindow:SkillRow(row, rowWidth, shortcut, panel, review)
         end
         capture:SetShortcut(alias)
     end
-    for _, capture in ipairs(AliasQuickslots(row, faceLeft, 0, faceWidth, alias)) do
+    for _, capture in ipairs(AliasQuickslots(parent, x, y, w, alias)) do
         capture.MouseDown = Pressed
         capture.MouseUp = Released
         capture.MouseClick = Released
@@ -388,6 +409,7 @@ function MilestoneWindow:SkillRow(row, rowWidth, shortcut, panel, review)
         capture.MouseEnter = function() face:SetBackColor(rowHover) end
         capture.MouseLeave = function() face:SetBackColor(rowBackground) end
     end
+    return face
 end
 
 function MilestoneWindow:NamesAction(y)
@@ -448,7 +470,16 @@ function MilestoneWindow:ReviewBinding(candidate, hint)
         return Assign(candidate.id)
     end
     local top, footer = self:Review({preview}, candidate and ConfirmDestination, self.fromBind)
-    if not candidate then self:Text(top - 72, 60, hint or LC.milestoneSearchHint) end
+    if self.singleSkill and not candidate then
+        self.page = "single"
+        local face = self:LocationRow(self.panel, left, top - 84, right - left)
+        RowText(face, 0, right - left, LC.milestoneUseLocation, Turbine.UI.ContentAlignment.MiddleCenter)
+        if hint then self:Text(top - 44, 42, hint) end
+        self:NamesAction(4)
+        self:StoreButtons(math.floor((top + footer) / 2))
+    elseif not candidate then
+        self:Text(top - 72, 60, hint or LC.milestoneSearchHint)
+    end
     self:Button(rightColumn, top, columnWidth, LC.milestoneSearch, function() self:Search(Back) end)
     self:Button(left, footer, columnWidth, LC.milestoneForget, current and Forget)
 end
@@ -502,7 +533,7 @@ function MilestoneWindow:RawLocation(message)
     local matched, candidate = IdentifyMilestoneRawLocation(message)
     if not matched then return end
     request.received = true
-    -- Keep the picker alive until native Alias dispatch has finished.
+    -- Keep the location row alive until native Alias dispatch has finished.
     self.panel.Update = function() self:FinishLocation(request, candidate) end
     self.panel:SetWantsUpdates(true)
 end

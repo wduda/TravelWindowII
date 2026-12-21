@@ -714,7 +714,7 @@ MilestoneData = {
             latitude = -34.0625,
             longitude = -40.746258,
             map = {{MapType.ERIADOR, 670, 395}},
-            names = {EN = "The Forsaken Inn", DE = "Die Verlassene Herberge", FR = "L'Auberge Abandonnée", ES = "La Posada Abandonada", RU = "Таверна 'Забытый приют'"},
+            names = {EN = "Annunlos", DE = "Die Verlassene Herberge", FR = "L'Auberge Abandonnée", ES = "La Posada Abandonada", RU = "Таверна 'Забытый приют'"},
         },
         {
             id = 64,

@@ -66,6 +66,26 @@ function skillList()
     end
     error('missing skill list')
 end
+function locationTrigger(command)
+    assert(milestoneManager.page == 'single' and not milestoneManager.request)
+    assert(findButton(LC.milestoneConfirm).enabled == false and findButton(LC.milestoneSearch))
+    local face, first, edge
+    for _, child in ipairs(milestoneManager.panel.children) do
+        assert(not child.items)
+        if child.children and child.children[1].text == LC.milestoneUseLocation then
+            face = child
+            assert(face.mouseVisible == false and face.children[1].mouseVisible == false)
+            edge = face.left
+        elseif child.shortcut and child.shortcut.kind == Turbine.UI.Lotro.ShortcutType.Alias then
+            assert(child.shortcut.data == command and child.top == face.top and child.height == face.height)
+            assert(child.left <= edge and child.left >= face.left)
+            first = first or child
+            edge = child.left + child.width
+        end
+    end
+    assert(first and edge == face.left + face.width)
+    return first
+end
 function selectSkill(id)
     for _, row in ipairs(skillList().items) do
         local qs = row.children[1]
@@ -100,9 +120,9 @@ combat('This location is now bound to your milestone skill.', Turbine.ChatType.S
 -- An unresolved first read requires explicit setup during the bind.
 button(LC.milestoneInitialize)
 button(LC.milestoneConfirm)
-local list = skillList()
-assert(#list.items == 1 and not list.scrollbar and list.items[1].children[1].shortcut == one)
-local capture = list.items[1].children[3]
+local capture = locationTrigger('/loc')
+assert(milestoneManager.panel.children[1].shortcut == one and not id(a))
+assert(findButton(LC.milestoneForget).enabled == false)
 capture:MouseDown({Button = 1})
 capture:MouseUp({Button = 1})
 combat('You are on Test server Test at r1 lx752 ly928 ox100.0 oy40.0 oz20.0 h0.0', Turbine.ChatType.Standard)
@@ -117,15 +137,49 @@ assert(not milestoneManager and id(a) == '194' and not id(b) and count('save') =
                 restored.execute("""
 three.found = false
 TravelCommand:Execute('trav', 'milestones')
-assert(#skillList().items == 1 and id(a) == '194')
-selectSkill(a)
+assert(id(a) == '194' and locationTrigger('/loc'))
 button(LC.milestoneSearch)
 chooseDestination(2)
 button(LC.milestoneConfirm)
-assert(milestoneManager.page == 'skills' and id(a) == '2')
+assert(id(a) == '2' and locationTrigger('/loc'))
 button(LC.milestoneUndo)
 button(LC.milestoneConfirm)
 assert(id(a) == '194' and not id(b))
+""")
+
+    def test_single_skill_location_retry_and_cancellation(self):
+        for language, command in (("English", "/loc"), ("German", "/pos"), ("French", "/emp")):
+            with self.subTest(language=language):
+                lua = session(language, self.disk)
+                lua.globals().command = command
+                lua.execute("""
+one.found = false
+TravelCommand:Execute('trav', 'milestones')
+local capture = locationTrigger(command)
+assert(milestoneManager.panel.children[1].shortcut == three)
+capture:MouseDown({Button = 2})
+assert(not milestoneManager.request)
+capture:MouseDown({Button = 1})
+capture:DragDrop()
+assert(not milestoneManager.request)
+capture:MouseDown({Button = 1})
+capture:MouseUp({Button = 1})
+now = now + 2.1
+advance()
+capture = locationTrigger(command)
+capture:MouseDown({Button = 1})
+capture:MouseUp({Button = 1})
+button(LC.milestoneSearch)
+assert(not milestoneManager.request)
+button(LC.milestoneBack)
+capture:MouseDown({Button = 1})
+assert(not milestoneManager.request)
+capture = locationTrigger(command)
+button(LC.milestoneForget)
+button(LC.milestoneBack)
+assert(locationTrigger(command) and id(b) == '154' and count('save') == 0)
+button(LC.milestoneLater)
+assert(not milestoneManager)
 """)
 
     def test_native_picker_rows_and_location_capture(self):
@@ -849,8 +903,7 @@ button(LC.milestoneConfirm)
 assert(MilestoneStore.Ready() and count('save') == 0)
 three.found = false
 combat('This location is now bound to your milestone skill.', Turbine.ChatType.Standard)
-assert(milestoneManager.page == 'skills' and #skillList().items == 1)
-selectSkill(a)
+assert(locationTrigger('/loc'))
 button(LC.milestoneSearch)
 chooseDestination(194)
 button(LC.milestoneLater)
