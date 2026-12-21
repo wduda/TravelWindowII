@@ -13,7 +13,7 @@ Use the toggle button or type `/trav toggle` to show or hide the window. The com
 | `/trav show` | Show the travel window. |
 | `/trav hide` | Hide the travel window. |
 | `/trav toggle` | Show or hide the travel window. |
-| `/trav scan` | Rescan your character's travel skills. |
+| `/trav scan` | Open the Skill Explorer to browse native skill IDs. |
 | `/trav update` | Open the update notification. |
 | `/trav milestones` | Open milestone identification and review in builds with the milestone feature. |
 
@@ -35,6 +35,10 @@ In Map view, use the region buttons or click a highlighted map connector to swit
 
 Free Peoples characters can choose **Eriador**, **Rhovanion**, **Rohan**, **Gondor**, **Mordor**, or **Haradwaith**. Map View remembers the selected region when you reload. Monster Players see their own map.
 
+After you [identify a milestone skill](#milestone-bindings), look for its icon near the destination on the regional map. Click it to use the skill. Some destinations appear on two maps. For example, Stangard appears on both Rohan and Rhovanion. Rebinding the skill or undoing a change updates the icon immediately.
+
+The navigation tray below the map keeps all your enabled, learned milestone skills in their usual order. You can use the same skill from the tray or the map. Unidentified skills and destinations without a position on the current map appear only in the tray. If two icons would overlap, the first milestone in tray order gets the map position.
+
 On Mordor, hover over the printed exits to Rohan, Rhovanion, or Gondor and click to follow the highlighted connector. The lower edge around Harondor and Near Harad leads to Haradwaith. To return to Mordor, use the printed **To Mordor** exit on Rohan, Gondor, or Haradwaith, or select the **Mordor** button from any Free Peoples map.
 
 Draugardh travel shortcuts appear on Mordor. Some destinations near the Gondor border, including Estolad Lân, after-battle Osgiliath, and Bâr Thorenion, can be used from either map.
@@ -45,7 +49,7 @@ Use the options' sorting tab to move skills manually or choose **Sort by Name**,
 
 Each sort button reorders the skills once. TWII remembers the resulting order and restores it when you reload.
 
-## Milestone bindings
+## Milestone Bindings
 
 These instructions require a build that includes the milestone implementation. [Milestone implementation PR](https://github.com/wduda/TravelWindowII/pull/332)
 
@@ -53,24 +57,26 @@ Identifying a milestone or learning a more accurate destination name updates its
 
 ### Identify a newly bound milestone
 
-1. Bind a milestone in the game and stay beside that stone. The popup lists the learned skills from top to bottom in milestone-number order. Hover over an icon to see its native tooltip.
-2. Click the text to the right of the skill you just bound to capture your location. Each row shows the Return Home skill and its currently identified destination.
-3. Review the proposed destination and confirm it. The comparison shows the current destination and the proposed record. Hover over the icon beside the milestone heading to see the skill's native tooltip again. If the game supplies no usable location, choose **Use my location** to try the other capture method or search the catalogue.
+1. Bind a milestone in the game and stay beside the stone.
+2. With one learned milestone, the comparison opens directly. Click **Use my location**. With several, hover over the icons to check their tooltips, then click the text beside the skill you just bound.
+3. Compare **Current** with **Record**. Check the skill icon's tooltip and choose **Confirm** to save. If the suggestion is wrong or missing, choose **Search catalogue**. Confirming closes the popup opened by a new bind.
 4. Travel using that skill from TWII. When the game reports its destination by name, TWII uses that exact destination text in the list and pulldown.
 
-**Later** closes the popup. Reopen it from the **Milestone bindings** menu or with `/trav milestones`.
+Close any milestone page with **Later**, the red square in Mini, or the window close button in Classic. Closing discards an unconfirmed change. Reopen the window from **Milestone Bindings** or with `/trav milestones`.
+
+Switch **Use minimal UI** in General options to change the style immediately. The open milestone page keeps its position, selection and search text.
 
 TWII remembers which destination belongs to each character's milestone skills. Identifying a destination records what the game skill does. To change where a skill takes you, bind it at a stone in the game.
 
 ### Choose a catalogue entry
 
-The location capture suggests a nearby stone. Check the suggestion before confirming. To search by destination or territory, choose **Review selected skill**, then **Search catalogue**. Use **Back** from Search to return to the skill's edit page.
+Choose **Search catalogue** on the comparison page and type a destination or territory. Choose a result to review it, then **Confirm** to save. **Back** from Search restores the previous suggestion without requesting your location again.
 
 Catalogue labels use the available place name. An indoor entry is marked **Indoors** and can be selected manually. A destination name learned from successful travel takes priority over the catalogue caption.
 
 If a successful-use name exactly identifies another known destination, TWII corrects the used skill's association. A generic message such as `Return Home 4` preserves the known destination and name.
 
-If travel reports only the generic skill name, open the skill's native tooltip to check its destination or use **Review selected skill** to identify it manually. Travel via TWII to let the plugin correct the assignment for that skill. Travel from the game hotbar can also confirm the name of an already assigned destination when the success message uniquely matches the catalogue.
+If travel reports only the generic skill name, open the skill's native tooltip to check its destination or use **Search catalogue** to identify it manually. Travel via TWII to let the plugin correct the assignment for that skill. Travel from the game hotbar can also confirm the name of an already assigned destination when the success message uniquely matches the catalogue.
 
 ### Remember real destination names
 
@@ -82,9 +88,12 @@ The latest accepted name is used for display. Earlier distinct names stay in the
 
 ### Correct an assignment
 
-Open **Milestone bindings**, select a skill icon and choose **Review selected skill**. You can search for its destination, forget the recorded binding or review the available correction actions. **Swap bindings** exchanges two recorded destinations. **Correct skill** is offered when the latest single-skill change can be moved to another slot. Review both destinations before confirming. Use **Back** to return from the skill-selection page to the edit page.
+Open **Milestone Bindings**. With one learned milestone you can search or forget immediately. With several, click the skill icon and choose **Review selected skill** to skip the location lookup.
 
-Use **Undo** to review and reverse a recorded binding change. The collected destination names are retained.
+- Choose **Search catalogue** to find a replacement. **Confirm** becomes available when there is a destination to record.
+- Choose **Forget binding** to preview clearing the record, then **Confirm**. **Back** keeps the previous suggestion. Forget is disabled for an unidentified skill. The game binding stays in place.
+
+After a manual correction, the window stays open. Use **Undo** to review and reverse the change. Collected destination names are retained.
 
 ### Language and save messages
 
@@ -92,7 +101,7 @@ Automatic binding and successful-use detection currently recognizes English game
 
 If the game cannot confirm completion of the first file load, the window offers an explicit first-use initialization. Use it when creating a new store. Allow an existing store to finish loading before making that choice.
 
-Save errors appear in chat. Open **Milestone bindings** to retry. The **Destination-name collection** page provides the retry for collected names.
+Save errors appear in chat. Open **Milestone Bindings** to retry. The **Destination-name collection** page provides the retry for collected names.
 
 ## Further reading
 

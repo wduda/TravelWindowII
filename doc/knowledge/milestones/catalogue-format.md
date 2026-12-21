@@ -2,6 +2,8 @@
 
 `src/MilestoneData.lua` is the authoritative catalogue for destination IDs, names, and name evidence status. The runtime keeps the coordinate world, territory, and either an outdoor position or an indoor flag. Shared tables hold translated territory and world labels. The inventory and build audits retain source IDs, geographic hierarchy, icon provenance and Red Book evidence, including content layers when available. [Milestone implementation PR](https://github.com/wduda/TravelWindowII/pull/332/files)
 
+A destination can also have a `map` list, for example `{{MapType.RHOVANION, 240, 710}, {MapType.ROHAN, 525, 130}}` for Stangard (218). Each entry stores one reviewed shortcut origin in that overview's artwork pixels. Physical coordinates are unchanged. The builder carries reviewed placements forward by destination ID. A missing list leaves the skill in the tray. [Calibration and coverage](../views-and-settings.md#milestone-quickslots-on-region-maps)
+
 Character saves refer to the numeric destination ID. The local append-only allocation ledger maps the research GUID to that ID. A changed label, map source ID or source ordering must preserve the allocation. The feature's `tools/milestones/marker-id-aliases.json` associates seven historical ID changes with their existing TWII destinations. These changes came from comparing two revisions of the Companion map database at identical world coordinates. Red Book enrichment was a separate join. Refreshed imports require either a reviewed alias or an explicit indication that an unfamiliar marker is a new destination. Keep retired IDs reserved. [Maintenance workflow](../../../tools/milestones/README.md#refresh-the-research-inputs)
 
 ## Evidence classes
@@ -14,7 +16,9 @@ The November marker inventory joined all 351 records to the hierarchy using map 
 
 The December Red Book export supplied nearest-landmark candidates after one-to-one marker association. The catalogue retains those captions and their confirmation status when rebuilding without the export. New stones use available native evidence, then wiki or geographic captions. Red Book's candidate name, distance and confidence fields leave the landmark type unspecified. [Current coverage and sources](README.md#red-book-enrichment-december-8)
 
-At handoff the catalogue has 351 destinations. The 290 confirmed names comprise 60 with native evidence and 230 unambiguous wiki matches accepted by the maintainer. The 61 unconfirmed captions comprise 53 Red Book candidates and 8 geographic fallbacks. The local checklist tracks 54 ready to verify and 7 blocked. Source metadata moved out of the runtime catalogue, reducing it from about 339 KB to 142 KB before the confirmation-status cleanup. The same 351 IDs, captions and positions survived the change.
+The catalogue has 351 destinations. The 290 confirmed names comprise 61 with native evidence and 229 unambiguous wiki matches accepted by the maintainer. The 61 unconfirmed captions comprise 53 Red Book candidates and 8 geographic fallbacks. The local checklist tracks 54 ready to verify and 7 blocked. Source metadata moved out of the runtime catalogue, reducing it from about 339 KB to 142 KB before the confirmation-status cleanup. The same 351 IDs, captions and positions survived the change.
+
+**Annunlos (The Lone-lands), destination 63.** The player confirmed the English in-game name shown under Current in Milestone Bindings. The Record suggestion used the wiki name The Forsaken Inn. The marker inventory also identifies the area as Annunlos. The English caption changed while the destination ID, Eriador placement and other languages stayed the same.
 
 ## Direct DAT extraction and native names
 
@@ -35,7 +39,7 @@ The supplied HTML contains 49 `locationList` tables and 309 rows with coordinate
 
 These rows reference 289 distinct marker candidates. The 260 single-candidate rows point to 259 distinct markers: Iridír and Sûru share one wiki coordinate and candidate marker. That is a collision to investigate, not permission to merge the names. The wiki also lists Ost Lontir and Tadrent in King's Gondor with the same coordinates. The local screening CSV records the competing candidates.
 
-The 0.15 limit is an intentionally broad **research screening radius in the game's coordinate units**, not metres, not a calibrated binding tolerance, and not an authorization to save a binding. It is distinct from the old named-anchor screening limit of 0.1. The screen compares all world codes and does not silently infer them from wiki headings. This deliberately exposes overlapping Gondor/King's Gondor coordinates as ambiguous; real `;loc` matching must first require a reliable world/region code.
+The 0.15 limit is an intentionally broad **research screening radius in the game's coordinate units**, not metres, not a calibrated binding tolerance, and not an authorization to save a binding. It is distinct from the old named-anchor screening limit of 0.1. The screen compares all world codes and does not silently infer them from wiki headings. This deliberately exposes overlapping Gondor/King's Gondor coordinates as ambiguous. The runtime matcher restricts candidates to the numeric world reported by `/loc` before comparing distances.
 
 Examples that explain why the schema preserves uncertainty:
 

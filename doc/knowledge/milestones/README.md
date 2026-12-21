@@ -12,7 +12,15 @@ Observed names are stored separately under the Account-scope key TravelWindowII_
 
 The name collection preserves alternatives for later catalogue review. A collected name changes displayed text and explicit A–Z comparisons. Saved skill order stays intact. A collection entry can improve later exact-name matching across characters. Undo restores the character assignment while leaving the source observations available for review.
 
-The identification popup lists learned skills vertically in milestone-slot order. Each row has a native skill quickslot for the tooltip and an adjacent control labeled with the Return Home skill and known destination. The right-hand control runs the localized `/loc` command. TWII waits until a later UI update before opening the confirmation page. The edit screen offers the inline location capture and catalogue search when the raw command provides no usable match.
+With one learned milestone, both a new bind and `/trav milestones` open the comparison for its actual skill ID. **Use my location** runs the same native command as the multi-skill picker. The icon remains available for tooltip inspection. A unique match replaces the location row with the proposed destination. A timeout or unusable reply leaves the row available for another attempt.
+
+With several learned milestones, the picker lists them in milestone-slot order. Clicking the text beside a native skill icon requests the player's location once. After native dispatch, a unique outdoor match opens the comparison with a proposed destination. A reply with no usable match or a two-second timeout opens the same comparison with guidance and Confirm disabled. Selecting the icon and choosing **Review selected skill** skips capture.
+
+**Search catalogue** and **Forget binding** use the selected skill and its original binding version. Back restores the previous proposal without another location command. Forget requires a current record or observed label and a separate confirmation showing **Unidentified**. Undo and retrying an unsaved character write are available on the initial single-skill comparison or in the multi-skill picker. Older version-1 histories can contain two skills in one edit. Loading, previewing and undoing that edit still handles both skills together.
+
+`OpenMilestoneManager` sets `fromBind` once per opening. Redrawing the picker preserves that flag through first-use storage initialization, retries and stale selections. The [single-skill test](../../../tools/milestones/test_bindings.py) reproduced a bind popup that stayed open after first-use setup in Classic and Mini. It now checks that confirmation closes the popup and that manual corrections after reload return to the single-skill comparison for Undo.
+
+All milestone pages share a single window. When General options change the style, `OptionsPanel:SetMinimalUI` calls `MilestoneWindow:RefreshStyle` only for an open manager. It moves the active panel to a new native window before closing the old one. The panel owns the pending location update, so switching styles preserves the request, search text and confirmation callbacks. Closing the active window cancels the request. Mini uses the [same red square](../../../src/__init__.lua) as the main window. Classic uses its native close button. [Window implementation](../../../src/MilestoneWindow.lua)
 
 A player reported seeing both forms for the same binding depending on whether its native tooltip had been displayed. The paired screenshots preserve the visible induction labels. They do not show combat chat. The fresh-session keyboard comparison is still open. [Tooltip report and reproduction](tooltip-loading.md)
 
@@ -32,6 +40,16 @@ The file marks five records as indoors, while the supplied description mentioned
 
 The export reports Rhovanion for some markers that the existing coordinate-world data places in Gondor. Its region text is retained as source metadata, while existing coordinate-world IDs continue to drive position matching. RB record numbers remain in the original evidence file and are omitted from runtime data.
 
+## Red Book exports, December 21
+
+The English, German and French combined exports each contain 351 milestones and 129 Hunter camp sites. Offline comparison with the earlier milestone-only exports found identical shared fields for all 351 stones in each language. The numerical `regionNo` agrees with every catalogue coordinate world. It separates ten pairs with the same template and position in worlds 3 and 4, including Dol Amroth (122 and 213). The exporter sorts rows differently by language. Match using the inventory and numeric allocation ledger. [Importer](../../../tools/milestones/redbook.py) · [Map comparison](../views-and-settings.md#red-book-map-geometry)
+
+The unmodified combined Milestones and Maps exports in all three languages are retained locally under ignored `inbox/redbook-2026-12-21/`. Keep the 129 camp sites for a separate Hunter feature. The milestone importer excludes them before matching and allocates no TWII milestone IDs to them.
+
+Red Book describes Place as the nearest named landmark. Of 282 exact English Place matches, 279 also agree with both localized captions. For Gondamon (8), Walstow (105) and Faldham (302), German and French return the generic map-note strings `Kartennotiz-Fenster` and `Note de carte CP` at different distances from the English results. Preserve the reviewed names and evidence statuses. The generator strips the trailing `[fp]` grammar tag from translated territories, correcting the French and Spanish captions for The Wastes (78, 147, 210). Automatic German and French chat tracking still needs localized binding and successful-use messages, including generic numbered travel and their chat categories.
+
+The full exports include block, cell and local X/Y/Z. The five indoor records have nonzero cells and all 346 outdoor records have zero cells. All 351 instance values are zero. The exported blocks match the reported indoor samples for Gath Forthnír (92) and Thorin's Hall (177). Their horizontal differences are about 0.012 and 0.013 coordinate units and their absolute Z differences are 0.07 and 0.05 respectively. These are offline comparisons with two player samples. Further client checks need to establish how to distinguish floors and instances. The catalogue keeps indoor destinations available for manual search.
+
 ## Screenshot evidence
 
 | Original capture | What it records |
@@ -43,13 +61,15 @@ The export reports Rhovanion for some markers that the existing coordinate-world
 
 ## Client checks
 
+The player confirmed in game that the single-skill comparison works with the **Use my location** row. The report did not specify the window style or cover every recovery path.
+
 **December 15, 2026, same-character reload passed.** The player reported using three identification methods across all 11 milestone slots on one character. After reloading the plugin, all 11 slot-to-destination assignments and displayed labels were still present.
 
 **December 15, 2026, named travel confirmed Kol Sákla.** After a successful trip, the player reported the TWII message `Milestone 2 now leads to Kol Sákla (Parth Rhavas, the Lothfold).` The earlier location capture and native tooltip identify catalogue destination 343. The confirmed name keeps its destination ID and coordinates. [Earlier location and tooltip evidence](game-and-skill-behavior.md)
 
 **December 15, 2026, two indoor names confirmed.** The player reported `Kyareth applied a benefit with Return to Annâk-khurfu (Elderslade) on Kyareth.` TWII updated Milestone 4 to that name. This confirmed catalogue destination 62. The player also confirmed destination 230 as Hall of Vérnozal (Gundabad).
 
-The player reported full `/loc` output in the indoor areas they tested and usable `;loc` output in newer Mordor zones where `/loc` did not work. Coordinate matching currently covers outdoor records. Paired command samples at those sites are still needed to check the output fields and determine whether an indoor area name uniquely identifies the stone.
+The player reported full `/loc` output in the indoor areas they tested and usable `;loc` output in newer Mordor zones where `/loc` did not work. The current picker uses only the slash command. Choose a catalogue entry when that command fails or the stone is indoors. Paired command samples at those sites are still needed to check the output fields and determine whether an indoor area name uniquely identifies the stone.
 
 Source inspection found that MoorMap retains the indoor indicator and vertical offset `oz`, and can distinguish overlapping floors at Annâk-khurfu. Offline replay of the Gath Forthnír sample reproduced its normalized coordinates. TWII recognizes `cInside` and leaves identification to catalogue search. A future indoor match would need verified indoor candidates and enough context to reject ambiguous floors. A close interior coordinate does not establish a safe point on a world overview. [Coordinate research](research.md#5-coordinates-and-map-presentation)
 
@@ -83,12 +103,16 @@ The December 1 working version adds account-wide observed names and the two-clic
 
 The December 8 enrichment passes 16 offline tests. All 351 identities match one-to-one, 61 English captions change, and the 38 observed/reported names retain their earlier labels. Indoor positions, content layers, coincident phases and candidate matching have regression coverage.
 
-The working checkout at handoff passed 18 offline tests and compiled 45 plugin Lua files under Lua 5.1. Catalogue regeneration produced identical output with and without Red Book. The checks include full alias coverage across the picker rows, fallback capture, consistent footer positions and catalogue identity preservation. Native rendering and mouse dispatch still need the client checks below.
+The Lua 5.1 suite compiles the plugin and simulates the UI and character stores. Regenerating with the existing ledger and catalogue produced byte-identical Lua and ledger files using either December 21 English export or no Red Book export. The checks include picker row hit areas, comparison actions, missing or late location replies, catalogue selection, confirmed removal, Undo and catalogue identity preservation. Native rendering and mouse dispatch still need the client checks below.
 
-The following checks still need the game client.
+The expanded Map View tests exercise catalogue placements, fresh-load exits, binding changes, tray fallback and resizing across all six Free Peoples maps. [Artwork measurements and pending client checks](../views-and-settings.md#milestone-quickslots-on-region-maps)
 
-1. In Classic and Mini, bind at a known stone and check the vertical order, native icon tooltips, and destination labels. Click the text beside the bound skill and confirm the location. Try **Use my location** in newer Mordor if `/loc` supplies no usable result. Check whether the Edit button covers the alias artwork and receives clicks across its width. Check the destination in the list and in both pulldown travel modes.
+Use these in-game checks for regression testing and remaining client coverage.
+
+1. With multiple learned milestones in Classic and Mini, click the row text at a known outdoor stone. Check for one location command, the correct Current and Record values and a native tooltip that matches the picker. Check that clicking the comparison icon restores it without casting. Open Search and go Back, then choose a different result. Check that the suggestion changes without another command. Verify Later and window close discard it. Confirm a change and check the list and both pulldown modes.
 2. Log in to another character and confirm that the bindings are independent. Switch the client language and confirm the collected real name takes precedence over the catalogue caption.
 3. With an identified skill, compare an attributable named success with a generic success and exercise Undo. Check the Account-scope collection after reload and record the raw message and tooltip exposure when available.
-4. Repeat with one learned milestone and with gaps in the learned slots. Try a held press, a drag or release outside the slot, switching selections, timeout, closing and reopening. Confirm that the picker neither casts the native travel skill nor applies a stale capture to a different slot.
+4. On a character with only Return Home learned, bind at a known stone. If first-use setup appears, complete it only for a new store. Check that the comparison opens directly and hovering over the skill shows its tooltip. Click **Use my location** once. Check for one location reply, a proposed destination and no visible Alias text. Confirm should close the popup. After reload, open `/trav milestones`, correct the destination via Search and verify the comparison stays open for Undo. Repeat with gaps in the learned slots. Try a held press, a drag or release outside the slot, switching selections, timeout, closing and reopening. Confirm that the picker neither casts the native travel skill nor applies a stale capture to a different slot.
 5. Check missing and existing character files, including whether the client returns data immediately or calls back later. Verify that an unresolved read does not overwrite existing data and that changes made during a save appear after reload once acknowledged.
+6. Check a timeout or an indoor location. Confirm should be disabled until a catalogue selection is made. Try Forget on an identified skill, go Back, then repeat and confirm. Verify the game binding is intact, Forget is disabled on the unidentified skill, and Undo restores the TWII record.
+7. Switch Classic to Mini and back during catalogue search and confirmation. Check the position, typed filter, page, tooltip and buttons after each switch. Hover over the Mini red square and click it during a location request. Reopen the picker and check that no late reply changes the selection. Check the native Classic close button and the Mini square after resizing the main window.
