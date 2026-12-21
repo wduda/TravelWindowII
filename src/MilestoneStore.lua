@@ -14,13 +14,15 @@ function MilestoneStore.Status()
     return state
 end
 
-local function Refresh(bindingsChanged)
-    if stopped then return end
-    if bindingsChanged and _G.travel then
+local function RefreshPicker()
+    if not stopped and _G.milestoneManager then _G.milestoneManager:StoreChanged() end
+end
+
+local function RefreshTravel(bindingsChanged)
+    if not stopped and _G.travel then
         _G.travel:ReloadLabels()
-        if _G.travel.MapTab then _G.travel.MapTab:UpdateLayout() end
+        if bindingsChanged and _G.travel.MapTab then _G.travel.MapTab:UpdateLayout() end
     end
-    if _G.milestoneManager then _G.milestoneManager:StoreChanged() end
 end
 
 function MilestoneStore.Save()
@@ -30,6 +32,7 @@ function MilestoneStore.Save()
     writing = operation
     local function Complete(success)
         if writing ~= operation then return end
+        local previousStatus = MilestoneStore.Status()
         writing = nil
         if stopped then return end
         state = "ready"
@@ -40,7 +43,7 @@ function MilestoneStore.Save()
         else
             Turbine.Shell.WriteLine(LC.milestoneUnsaved)
         end
-        Refresh()
+        if previousStatus ~= MilestoneStore.Status() then RefreshPicker() end
     end
     local ok = pcall(Turbine.PluginData.Save, Turbine.DataScope.Character, key, data, Complete)
     if not ok and writing == operation then
@@ -50,10 +53,11 @@ function MilestoneStore.Save()
     end
 end
 
-function MilestoneStore.Changed()
+function MilestoneStore.Changed(bindingsChanged)
     dirty = true
     MilestoneStore.Save()
-    Refresh(true)
+    RefreshTravel(bindingsChanged)
+    RefreshPicker()
 end
 
 function MilestoneStore.Load()
@@ -70,7 +74,8 @@ function MilestoneStore.Load()
             state = "invalid"
             Turbine.Shell.WriteLine(LC.milestoneInvalid)
         end
-        Refresh(state == "ready")
+        if state == "ready" then RefreshTravel(true) end
+        RefreshPicker()
     end
     local ok, data = pcall(Turbine.PluginData.Load, Turbine.DataScope.Character, key, Complete)
     if not ok and state == "loading" then
@@ -88,7 +93,7 @@ function MilestoneStore.Initialize()
     generation = generation + 1
     state = "ready"
     MilestoneTracking.ApplyWaitingUses()
-    Refresh()
+    RefreshPicker()
     return true
 end
 

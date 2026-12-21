@@ -86,6 +86,7 @@ end
 -- Older saved edits can still contain two assignments. Undo restores them together.
 local function Apply(changes, sessionNames, remember)
     local delta, priorNames = {}, {}
+    local bindingsChanged = false
     for k, new in pairs(changes) do
         local old = rows[k] or "0"
         if new ~= old or observed[k] ~= sessionNames[k] then
@@ -96,6 +97,7 @@ local function Apply(changes, sessionNames, remember)
     if not next(delta) then return false end
     revision = revision + 1
     for k, pair in pairs(delta) do
+        if pair.before ~= pair.after then bindingsChanged = true end
         rows[k] = pair.after ~= "0" and pair.after or nil
         observed[k] = sessionNames[k]
         versions[k] = revision
@@ -105,18 +107,28 @@ local function Apply(changes, sessionNames, remember)
         table.insert(history, 1, delta)
         history[historyLimit + 1] = nil
     end
-    MilestoneStore.Changed()
+    MilestoneStore.Changed(bindingsChanged)
     return true
+end
+
+-- A confirmation can add account evidence without consuming a character Undo step.
+local function Record(key, destinationId, name)
+    local id = destinationId and Key(destinationId)
+    local label = name or (id and MilestoneTracking.DestinationLabel(id))
+    local changed = rows[key] ~= id or MilestoneTracking.Label(key) ~= label
+    if changed then
+        Apply({[key] = id or "0"}, {[key] = name}, true)
+    end
+    if id and name then MilestoneNames.Observe(id, name, "EN") end
+    return changed
 end
 
 function MilestoneTracking.Assign(skillId, destinationId, expected)
     if not MilestoneStore.Ready() or MilestoneTracking.Version(skillId) ~= expected then return false end
     if destinationId and not GetMilestoneCatalogueDestination(destinationId) then return false end
     local key = Key(skillId)
-    local name = not rows[key] and observed[key] or nil
-    Apply({[key] = destinationId and Key(destinationId) or "0"},
-        {[key] = destinationId and name or nil}, true)
-    if destinationId and name then MilestoneNames.Observe(destinationId, name, "EN") end
+    local name = destinationId and not rows[key] and observed[key] or nil
+    Record(key, destinationId, name)
     return true
 end
 
@@ -139,7 +151,7 @@ function MilestoneTracking.Undo(expected)
     -- Even a session-only observation can leave a numeric no-op after reload.
     if not Apply(changes, previousNames, false) then
         revision = revision + 1
-        MilestoneStore.Changed()
+        MilestoneStore.Changed(false)
     end
     return true
 end
@@ -270,9 +282,7 @@ end
 local function Learn(skillId, destination)
     local key = Key(skillId)
     local id = ResolveMilestoneCatalogueDestination(destination, rows[key]) or rows[key]
-    local changed = Apply({[key] = id and Key(id) or "0"}, {[key] = destination}, true)
-    if id then MilestoneNames.Observe(id, destination, "EN") end
-    if changed then
+    if Record(key, id, destination) then
         local label = MilestoneTracking.Label(skillId)
         local message = id and LC.milestoneLearned or LC.milestoneObservedOnly
         Turbine.Shell.WriteLine(string.format(message, MilestoneTracking.GetSlotById(skillId), label))

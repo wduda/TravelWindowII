@@ -217,6 +217,25 @@ assert(not findSlot(map.quickslots, 1) and findSlot(map.quickslots, 2))
 assert(findSlot(map.panelQuickslots, 1) and findSlot(map.panelQuickslots, 2))
 """)
 
+    def test_caption_only_changes_keep_the_native_map_slot(self):
+        lua = map_environment()
+        lua.execute("""
+PlayerClass = Turbine.Gameplay.Class.Hunter
+openMap(false)
+map.regionButtons[1].Click()
+loadMode = 'callback'
+MilestoneStore.Load()
+assign(1, 2)
+local slot = assert(findSlot(map.quickslots, 1))
+slot:MouseClick({Button = Turbine.UI.MouseButton.Left})
+HandleMilestoneChat('DifferentPlayer applied a benefit with Return to New Place (The Shire) on DifferentPlayer.',
+    Turbine.ChatType.PlayerCombat)
+assert(MilestoneTracking.Label(milestones[1]:GetData()) == 'New Place (The Shire)')
+assert(findSlot(map.quickslots, 1) == slot)
+local _, revision = MilestoneTracking.Latest()
+assert(MilestoneTracking.Undo(revision) and findSlot(map.quickslots, 1) == slot)
+""")
+
     def test_binding_refresh_and_character_reload(self):
         lua = map_environment()
         lua.execute("""

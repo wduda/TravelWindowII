@@ -52,7 +52,11 @@ end
 
 local function TooltipQuickslot(parent, x, y, shortcut, selectSkill)
     local icon = Widget(Turbine.UI.Lotro.Quickslot, parent, x, y, quickslotSize, quickslotSize)
-    icon:SetShortcut(shortcut)
+    -- A missing native skill must not prevent the rest of the picker from opening.
+    local function ShowIcon()
+        if not pcall(icon.SetShortcut, icon, shortcut) then icon:SetVisible(false) end
+    end
+    ShowIcon()
     icon:SetAllowDrop(false)
     icon:SetUseOnRightClick(false)
     icon.MouseDown = function(_, args)
@@ -63,7 +67,7 @@ local function TooltipQuickslot(parent, x, y, shortcut, selectSkill)
     local function RestoreIcon()
         -- Restore after native dispatch, which can run after MouseUp.
         icon.Update = function()
-            icon:SetShortcut(shortcut)
+            ShowIcon()
             icon:SetWantsUpdates(false)
             icon.Update = nil
         end
@@ -82,8 +86,11 @@ local function Preview(id, before, after)
 end
 
 local function GetLearnedShortcut(id)
-    for _, sc in ipairs(MilestoneTracking.GetLearnedShortcuts()) do
-        if tonumber(sc.skill.id) == tonumber(id) then return sc end
+    local skillId = tonumber(id)
+    for _, shortcut in ipairs(TravelShortcuts) do
+        if shortcut.found and MilestoneTracking.GetSlot(shortcut) and tonumber(shortcut.skill.id) == skillId then
+            return shortcut
+        end
     end
 end
 
@@ -435,7 +442,10 @@ end
 
 function MilestoneWindow:StoreButtons(y)
     if MilestoneStore.Status() == "unsaved" then
-        self:Button(left, y, footerButtonWidth, LC.milestoneRetry, MilestoneStore.Save)
+        self:Button(left, y, footerButtonWidth, LC.milestoneRetry, function()
+            MilestoneStore.Save()
+            self:ShowPicker()
+        end)
     end
     local edit, version = MilestoneTracking.Latest()
     if edit then
@@ -512,11 +522,9 @@ function MilestoneWindow:Search(back)
     input.TextChanged = function()
         local filter = input:GetText():lower()
         choices, offset = {}, 1
-        for _, record in ipairs(MilestoneData.records) do
-            local caption = MilestoneCatalogueCaption(record)
-            if caption:lower():find(filter, 1, true) then table.insert(choices, {record = record, caption = caption}) end
+        for _, entry in ipairs(GetMilestoneSearchEntries()) do
+            if entry.text:find(filter, 1, true) then table.insert(choices, entry) end
         end
-        table.sort(choices, function(a, b) return a.caption < b.caption end)
         info:SetVisible(#choices == 0)
         prev:SetVisible(#choices > pagesize)
         forward:SetVisible(#choices > pagesize)

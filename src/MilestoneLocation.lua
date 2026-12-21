@@ -1,7 +1,8 @@
 local matchRadius = 0.15
 
 local recordsById = {}
-local destinationNames, displayCounts = {}, {}
+local destinationNames = {}
+local displayCounts, searchEntries
 
 local function EnglishName(record)
     return record.names.EN .. " (" .. MilestoneData.territories[record.territoryId].EN .. ")"
@@ -29,6 +30,7 @@ for _, record in ipairs(MilestoneData.records) do
 end
 
 function RefreshMilestoneCatalogueNames()
+    searchEntries = nil
     displayCounts = {}
     for _, record in ipairs(MilestoneData.records) do
         local caption = Display(record)
@@ -46,6 +48,17 @@ function MilestoneCatalogueCaption(record)
     local ew = record.longitude < 0 and LC.milestoneWest or LC.milestoneEast
     return string.format(LC.milestoneCoordinates, caption, world, math.abs(record.latitude), ns,
         math.abs(record.longitude), ew)
+end
+
+function GetMilestoneSearchEntries()
+    if searchEntries then return searchEntries end
+    searchEntries = {}
+    for _, record in ipairs(MilestoneData.records) do
+        local caption = MilestoneCatalogueCaption(record)
+        table.insert(searchEntries, {record = record, caption = caption, text = caption:lower()})
+    end
+    table.sort(searchEntries, function(a, b) return a.caption < b.caption end)
+    return searchEntries
 end
 
 function GetMilestoneCatalogueDestination(id, short)

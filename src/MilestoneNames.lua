@@ -33,6 +33,7 @@ end
 
 function MilestoneNames.Get(id, short)
     id = tostring(id)
+    if not pending[id] and not records[id] then return nil end
     local names = {}
     for language in pairs(languages) do
         local entry = pending[id] and pending[id][language] or records[id] and records[id][language]
@@ -67,6 +68,7 @@ function MilestoneNames.Save()
     writing = operation
     local function Complete(success)
         if writing ~= operation then return end
+        local previousStatus = MilestoneNames.Status()
         writing = nil
         if stopped then return end
         state = "ready"
@@ -75,6 +77,9 @@ function MilestoneNames.Save()
             if dirty then MilestoneNames.Save() end
         else
             Turbine.Shell.WriteLine(LC.milestoneNamesUnsaved)
+        end
+        if _G.milestoneManager and previousStatus ~= MilestoneNames.Status() then
+            _G.milestoneManager:StoreChanged()
         end
     end
     local data = {schema = "1", names = TableCopy(records)}

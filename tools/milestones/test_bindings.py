@@ -89,7 +89,7 @@ end
 function selectSkill(id)
     for _, row in ipairs(skillList().items) do
         local qs = row.children[1]
-        if qs.shortcut.skill and qs.shortcut.skill.id == id then
+        if qs.shortcut and qs.shortcut.skill and qs.shortcut.skill.id == id then
             qs:MouseDown({Button = 1})
             button(LC.milestoneReviewSelected)
             return
@@ -180,6 +180,25 @@ button(LC.milestoneBack)
 assert(locationTrigger(command) and id(b) == '154' and count('save') == 0)
 button(LC.milestoneLater)
 assert(not milestoneManager)
+""")
+
+    def test_unavailable_native_icon_leaves_other_skills_usable(self):
+        lua = session()
+        lua.execute("""
+local create = Turbine.UI.Lotro.Quickslot
+Turbine.UI.Lotro.Quickslot = function()
+    local slot = create()
+    local set = slot.SetShortcut
+    function slot:SetShortcut(shortcut)
+        if shortcut == one then error('unavailable skill') end
+        set(self, shortcut)
+    end
+    return slot
+end
+TravelCommand:Execute('trav', 'milestones')
+assert(not skillList().items[1].children[1].visible)
+selectSkill(b)
+assert(milestoneManager.page == 'review' and milestoneManager.id == b)
 """)
 
     def test_native_picker_rows_and_location_capture(self):
@@ -337,6 +356,25 @@ button(LC.milestoneBack)
 checkProposal(2)
 button(LC.milestoneLater)
 assert(not milestoneManager and count('save') == 0 and id(b) == '154')
+""")
+
+    def test_search_picks_up_new_account_names(self):
+        lua = session()
+        lua.execute("""
+TravelCommand:Execute('trav', 'milestones')
+selectSkill(a)
+button(LC.milestoneSearch)
+local name = 'Newly observed stone (The Shire)'
+MilestoneNames.Observe(194, name, 'EN')
+for _, child in ipairs(milestoneManager.panel.children) do
+    if child.TextChanged then
+        child:SetText('OBSERVED')
+        child:TextChanged()
+    end
+end
+button(name)
+button(LC.milestoneConfirm)
+assert(id(a) == '194')
 """)
 
     def test_search_back_cannot_forget_a_newer_binding(self):
@@ -623,6 +661,19 @@ assert(disk.__account.TravelWindowII_MilestoneNames.names['343'].DE.seen['Kol SÃ
 assert(disk.Alpha[expectedStoreKey].bindings[tostring(tonumber(b))] == '343')
 """)
 
+    def test_late_name_write_failure_offers_retry_in_open_picker(self):
+        lua = session()
+        lua.execute("""
+nameSaveMode = 'deferred'
+MilestoneNames.Observe(194, 'New name (The Shire)', 'EN')
+TravelCommand:Execute('trav', 'milestones')
+finishWrite(false)
+button(LC.milestoneNamesReview)
+button(LC.milestoneRetry)
+finishWrite(true)
+assert(MilestoneNames.Status() == 'ready' and not findButton(LC.milestoneNamesReview))
+""")
+
     def test_observed_name_storage_failures(self):
         names = session(disk=self.disk, names_mode="deferred")
         names.execute("""
@@ -870,6 +921,37 @@ assert(count('save') == countBefore)
 verifyNumericWire(disk.Alpha[expectedStoreKey])
 """)
 
+    def test_confirming_a_known_name_preserves_the_last_binding_edit(self):
+        lua = session()
+        lua.execute("""
+assert(assign(a, 194))
+local _, revision = MilestoneTracking.Latest()
+click(one)
+use('Return to Hobbiton-Bywater (The Shire)')
+assert(MilestoneNames.Get(194) == 'Hobbiton-Bywater (The Shire)')
+assert(count('save') == 1 and count('save', 'Account') == 1)
+assert(MilestoneTracking.Undo(revision) and not id(a))
+-- The opposite order also leaves just one edit to undo.
+click(one)
+use('Return to Hobbiton-Bywater (The Shire)')
+_, revision = MilestoneTracking.Latest()
+assert(assign(a, 194))
+assert(MilestoneTracking.Undo(revision) and not id(a))
+""")
+
+    def test_late_save_preserves_the_next_skill_selection(self):
+        lua = session()
+        lua.execute("""
+saveMode = 'deferred'
+assert(assign(a, 194))
+TravelCommand:Execute('trav', 'milestones')
+skillList().items[2].children[1]:MouseDown({Button = Turbine.UI.MouseButton.Left})
+finishWrite(true)
+assert(findButton(LC.milestoneReviewSelected).visible)
+button(LC.milestoneReviewSelected)
+assert(milestoneManager.page == 'review' and milestoneManager.id == b)
+""")
+
     def test_store_callbacks_and_failures(self):
         lua = session(disk=self.disk, mode="deferred")
         lua.execute("""
@@ -888,6 +970,7 @@ assert(MilestoneStore.Status() == 'unsaved')
 TravelCommand:Execute('trav', 'milestones')
 button(LC.milestoneRetry)
 finishWrite(true)
+assert(not findButton(LC.milestoneRetry))
 assert(disk.Alpha[expectedStoreKey].bindings[tostring(tonumber(b))] == '194')
 """)
         bad = session(disk={"Alpha": {"TravelWindowII_Milestones": {"schema": "2"}}})
