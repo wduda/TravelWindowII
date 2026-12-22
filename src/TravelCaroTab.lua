@@ -208,12 +208,12 @@ function TravelCaroTab:SetSize(width, height)
 
     -- adjust the size and location of the 5 quickslots
     self.quickslots[1]:SetStretchMode(1);
-    self.quickslots[1]:AttachEdges(GetStandardEdges())
+    self.quickslots[1]:AttachEdges(TravelWindowII.src.utils.GetStandardEdges())
     self.quickslots[1]:SetSize(22, 22);
     self.quickslots[1]:SetPosition(self:GetWidth() / 2 - 71 + self.wPadding, (self:GetHeight() - offset) / 2);
 
     self.quickslots[2]:SetStretchMode(1);
-    self.quickslots[2]:AttachEdges(GetStandardEdges())
+    self.quickslots[2]:AttachEdges(TravelWindowII.src.utils.GetStandardEdges())
     self.quickslots[2]:SetSize(28, 28);
     self.quickslots[2]:SetPosition(self:GetWidth() / 2 - 49 + self.wPadding, (self:GetHeight() - offset) / 2 + 3);
 
@@ -221,12 +221,12 @@ function TravelCaroTab:SetSize(width, height)
     self.quickslots[3]:SetPosition(self:GetWidth() / 2 - 22 + self.wPadding, (self:GetHeight() - offset) / 2 + 5);
 
     self.quickslots[4]:SetStretchMode(1);
-    self.quickslots[4]:AttachEdges(GetStandardEdges())
+    self.quickslots[4]:AttachEdges(TravelWindowII.src.utils.GetStandardEdges())
     self.quickslots[4]:SetSize(28, 28);
     self.quickslots[4]:SetPosition(self:GetWidth() / 2 + 13 + self.wPadding, (self:GetHeight() - offset) / 2 + 3);
 
     self.quickslots[5]:SetStretchMode(1);
-    self.quickslots[5]:AttachEdges(GetStandardEdges())
+    self.quickslots[5]:AttachEdges(TravelWindowII.src.utils.GetStandardEdges())
     self.quickslots[5]:SetSize(22, 22);
     self.quickslots[5]:SetPosition(self:GetWidth() / 2 + 40 + self.wPadding, (self:GetHeight() - offset) / 2);
 end

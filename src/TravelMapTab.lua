@@ -369,7 +369,7 @@ end
 function TravelMapTab:LoadMap()
     self.mapLabel:SetBackground(REGION_ARTWORK[self.currentRegion].image)
     self.mapLabel:SetStretchMode(1)
-    self.mapLabel:AttachEdges(GetStandardEdges())
+    self.mapLabel:AttachEdges(TravelWindowII.src.utils.GetStandardEdges())
     if self.tabId ~= nil then
         self:RebuildRegionHotspots()
     end
@@ -593,7 +593,7 @@ function TravelMapTab:UpdateMapSize(width, height)
     self.mapLabel:SetStretchMode(nil)
     self.mapLabel:SetSize(self.mapWidth, self.mapHeight)
     self.mapLabel:SetStretchMode(1)
-    self.mapLabel:AttachEdges(GetStandardEdges())
+    self.mapLabel:AttachEdges(TravelWindowII.src.utils.GetStandardEdges())
     self.mapLabel:SetSize(mapW, mapH)
 
     -- The constructor runs before the tab is mounted. Refresh the hotspot hitboxes
@@ -632,7 +632,7 @@ function TravelMapTab:UpdateNavPanelLayout(width, height)
         local posX = self.startQsX + ((i - 1) * self.colWidth)
         qs:SetPosition(posX, self.startQsY)
         qs:SetStretchMode(1)
-        qs:AttachEdges(GetStandardEdges())
+        qs:AttachEdges(TravelWindowII.src.utils.GetStandardEdges())
         qs:SetSize(self.colWidth, self.colWidth)
     end
 end
@@ -776,7 +776,7 @@ function TravelMapTab:AddSingleShortcut(location, shortcut, travelShortcut)
     end
 
     -- Stretch the complete frame after its native-size quickslot and border edges are in place.
-    border:AttachEdges(GetStandardEdges())
+    border:AttachEdges(TravelWindowII.src.utils.GetStandardEdges())
     self:UpdateMapQuickslot(qs)
     border:SetVisible(true)
     qs:SetVisible(true)

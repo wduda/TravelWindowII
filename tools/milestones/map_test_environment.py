@@ -12,11 +12,13 @@ local base = Turbine.UI.Control.base
 function base:GetSize() return self.width, self.height end
 function base:SetHeight(height) self.height = height end
 function base:GetShortcut() return self.shortcut end
-function base:AttachEdges() end
+function base:AttachEdges(left, top, right, bottom)
+    local edge = Turbine.UI.EdgeAttachmentType
+    assert(left == edge.Same and top == edge.Same and right == edge.Opposite and bottom == edge.Opposite)
+end
 function base:SetBackground(value) self.background = value end
 Turbine.UI.FontStyle = {Outline = 1}
 Turbine.UI.BlendMode = {Overlay = 1, None = 2}
-function GetStandardEdges() end
 
 TravelInfo = TravelDictionary()
 TravelInfo:SetSkillLabels()

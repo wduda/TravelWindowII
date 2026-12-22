@@ -55,7 +55,7 @@ function OptionsWindow:Constructor()
     self.titleLabel:SetText(LC.optionsTitle)
 
     if self.isMinWindow then
-        self.closeButton = CreateMiniCloseButton(self, self.titleLabel, self.titleBarHeight - 2)
+        self.closeButton = TravelWindowII.src.utils.CreateMiniCloseButton(self, self.titleLabel, self.titleBarHeight - 2)
     end
 
     self.PositionChanged = function(_, _)

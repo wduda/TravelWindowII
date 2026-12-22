@@ -121,7 +121,7 @@ local function MiniWindow()
     local title = Widget(Turbine.UI.Label, window, 0, 0, width, 20, LC.milestoneTitle)
     title:SetTextAlignment(Turbine.UI.ContentAlignment.MiddleCenter)
     title:SetFont(Turbine.UI.Lotro.Font.TrajanPro15)
-    window.closeButton = CreateMiniCloseButton(window, title)
+    window.closeButton = TravelWindowII.src.utils.CreateMiniCloseButton(window, title)
 
     local dragX, dragY
     title.MouseDown = function(_, args)

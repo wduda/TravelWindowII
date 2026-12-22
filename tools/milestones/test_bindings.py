@@ -437,6 +437,25 @@ button(LC.milestoneConfirm)
 assert(milestoneManager.page == 'skills' and id(b) == '2' and count('save') == 1)
 """)
 
+    def test_options_window_starts_in_classic_and_mini(self):
+        lua = create_environment(root)
+        execute_source(lua, root, "src/OptionsWindow.lua")
+        lua.execute("""
+Turbine.UI.BlendMode = {Undefined = 0}
+TravelWindowII.src.OptionsPanel = Turbine.UI.Control
+for _, mini in ipairs({0, 1}) do
+    Settings.useMinWindow = mini
+    local window = OptionsWindow()
+    assert(not window:IsVisible() and window.Panel.parent == window)
+    assert((window.closeButton ~= nil) == (mini == 1))
+    if mini == 1 then
+        window:SetVisible(true)
+        window.closeButton:MouseClick({Button = Turbine.UI.MouseButton.Left})
+        assert(not window:IsVisible())
+    end
+end
+""")
+
     def test_main_mini_close_does_not_depend_on_title_resize_events(self):
         lua = session()
         lua.execute("""

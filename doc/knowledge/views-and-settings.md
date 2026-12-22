@@ -12,6 +12,8 @@ The list and pulldown use a common skill-label font setting. The list also recal
 
 The player reported a Mini main window regression before the fix. The red square stayed near the left edge when placement depended on the title label's resize event. The main window positions it directly during initial layout and on every window resize. The fixed-width Options and milestone titles already have their final widths when the square is created. Check the right margin after loading into Map View, switching views and resizing in the client.
 
+After the [UI helpers](../../src/utils/UI.lua) moved into the `utils` package, the player reported a missing global `CreateMiniCloseButton` at Mini startup in `OptionsWindow.lua`. Call both helpers through `TravelWindowII.src.utils`, as with `FontMetric`. The Lua harness now loads the helpers in a separate package and exercises the Options constructor. This reproduced the reported error and a missing `GetStandardEdges` in Map View. Check a fresh Mini load, the red squares on all three windows, and switching between Map View and Carousel in the client.
+
 ## Map layout and input
 
 Region connectors use rectangles and artwork centers in the base 1024 × 768 map space. The hotspot and its mouse-transparent overlay are children of the stretched map control. Both the connector and the matching navigation button go through the region switch method. Right click opens the context menu. The creep map has no connectors. `/trav debug` exposes the base-map mouse coordinates for placing or checking connectors. [Map view](../../src/TravelMapTab.lua)

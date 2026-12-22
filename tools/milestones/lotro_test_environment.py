@@ -29,9 +29,7 @@ def copy_lua(value):
 def create_environment(root, disk=None, language="English"):
     lua = LuaRuntime(unpack_returned_tuples=True)
     execute_source(lua, root, "src/OldTurbineUtil/Class.lua")
-    lua.execute(UI_STUBS)
-    # The fixture stubs import, so load the initializer's UI helper explicitly.
-    execute_source(lua, root, "src/utils/UI.lua")
+    lua.execute(UI_STUBS, (root / "src/utils/UI.lua").read_text(encoding="utf-8-sig"))
     execute_source(lua, root, "src/__init__.lua")
     lua.globals().clientItemName = {
         "English": "Mushroom",
@@ -145,7 +143,15 @@ function SaveSettingsStrings() accountSaves = accountSaves + 1 end
 
 
 UI_STUBS = r"""
-function import() end
+-- Keep the UI helpers in their own package so calls from src must qualify them.
+local uiSource = ...
+function import(name)
+    if name == "TravelWindowII.src.utils.UI" then
+        local utils = setmetatable({}, {__index = _G})
+        TravelWindowII.src.utils = utils
+        setfenv(assert(loadstring(uiSource, name)), utils)()
+    end
+end
 now = 100
 messages = {}
 local base = {}
@@ -216,6 +222,7 @@ Turbine = {
         Color = function(a, r, g, b) return {alpha = b ~= nil and a or 1} end,
         Display = {GetSize = function() return 1920, 1080 end,
             GetWidth = function() return 1920 end, GetHeight = function() return 1080 end},
+        EdgeAttachmentType = {Same = 1, Opposite = 2},
         MouseButton = {Left = 1, Right = 2},
         ContentAlignment = {MiddleCenter = 1, MiddleLeft = 2, TopLeft = 3},
         Orientation = {Vertical = 1},

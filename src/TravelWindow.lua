@@ -121,7 +121,7 @@ function TravelWindow:Constructor()
     self.resizeLabel:SetZOrder(100) -- put above the shortcuts; which are set to 90
 
     if self.isMinWindow then
-        self.closeButton = CreateMiniCloseButton(self, self.titleLabel)
+        self.closeButton = TravelWindowII.src.utils.CreateMiniCloseButton(self, self.titleLabel)
     end
 
     --[[ Event Handlers ]] --
