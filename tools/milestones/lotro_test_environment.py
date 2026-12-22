@@ -206,7 +206,7 @@ end
 function nativeShortcut:SetData(data) self.data = data end
 Turbine = {
     -- Distinct fixture values, not claims about current-client enum numbers.
-    ChatType = {PlayerCombat = 9001, Standard = 9002, Say = 9003, Tell = 9004,
+    ChatType = {Error = 9000, PlayerCombat = 9001, Standard = 9002, Say = 9003, Tell = 9004,
         Fellowship = 9005, Kinship = 9006, World = 9007, Advancement = 9008,
         Officer = 9009, Tribe = 9010, Raid = 9011, Regional = 9012, LFF = 9013,
         Trade = 9014, UserChat1 = 9015, UserChat2 = 9016, UserChat3 = 9017,

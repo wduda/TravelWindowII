@@ -491,7 +491,7 @@ function MilestoneWindow:ReviewBinding(candidate, hint)
         self:Text(top - 72, 60, hint or LC.milestoneSearchHint)
     end
     self:Button(rightColumn, top, columnWidth, LC.milestoneSearch, function() self:Search(Back) end)
-    self:Button(left, footer, columnWidth, LC.milestoneForget, current and Forget)
+    self:Button(left, footer, columnWidth, LC.milestoneForget, current and not MilestoneTracking.IsUnbound(id) and Forget)
 end
 
 function MilestoneWindow:Search(back)

@@ -1,12 +1,40 @@
 -- Numeric identities are stable across language changes. Unmatched observed text
 -- belongs only to the current session. History contains numeric transitions.
-local englishChat = {
-    bind = "This location is now bound to your milestone skill.",
-    actor = "%s applied a benefit with ",
-    recipient = " on %s.",
-    destination = "Return to ",
-    home = "Return Home",
-    homeNumber = "Return Home %d"
+-- Match the language of the actual chat line, independently of the UI locale.
+local bindMessages = {
+    ["This location is now bound to your milestone skill."] = true,
+    ["Dieser Ort ist jetzt an Eure Markstein-Fertigkeit gebunden."] = true,
+    ["Cet endroit se trouve désormais dans votre compétence point de repère."] = true,
+}
+local unboundMessages = {
+    ["You are not bound to any location."] = true,
+    ["Ihr seid an keinen Ort gebunden."] = true,
+    ["Vous n'êtes lié à aucun endroit."] = true,
+}
+local chatFormats = {
+    {
+        language = "EN",
+        actor = "%s applied a benefit with ",
+        recipient = " on %s.",
+        destination = "Return to ",
+        home = "Return Home",
+        homeNumber = "Return Home %d",
+    },
+    {
+        language = "DE",
+        actor = 'Der %s wandte "Vorteil" mit "',
+        recipient = '" auf den %s an.',
+        destination = "Zurück nach: ",
+        homeNumber = "Zum %d. Heim zurückkehren",
+    },
+    {
+        language = "FR",
+        actor = "%s a appliqué un bénéfice avec ",
+        recipient = " %s.",
+        destination = "Retourner à ",
+        home = "Retour à la maison",
+        homeNumber = "Retour à la maison %d",
+    },
 }
 
 MilestoneTracking = {}
@@ -15,7 +43,7 @@ local revision, pendingClick = 0, nil
 local historyLimit = 8
 local interactionTimeout = 30
 local priorSessionNames = setmetatable({}, {__mode = "k"})
-local waitingUses = {}
+local waitingUses, unbound = {}, {}
 
 local function SkillId(value)
     if type(value) == "number" or type(value) == "string" then
@@ -70,13 +98,19 @@ end
 
 function MilestoneTracking.Label(id, short)
     local k = Key(id)
+    if unbound[k] then return LC.milestoneUnbound end
     if observed[k] then
-        if short then return (observed[k]:gsub(" %b()$", "")) end
-        return observed[k]
+        local name = observed[k].destination
+        if short then return (name:gsub(" %b()$", "")) end
+        return name
     end
     if rows[k] then
         return MilestoneTracking.DestinationLabel(rows[k], short)
     end
+end
+
+function MilestoneTracking.IsUnbound(id)
+    return unbound[Key(id)] == true
 end
 
 function MilestoneTracking.ClearPendingClick()
@@ -99,6 +133,7 @@ local function Apply(changes, sessionNames, remember)
     for k, pair in pairs(delta) do
         if pair.before ~= pair.after then bindingsChanged = true end
         rows[k] = pair.after ~= "0" and pair.after or nil
+        unbound[k] = nil
         observed[k] = sessionNames[k]
         versions[k] = revision
     end
@@ -112,14 +147,14 @@ local function Apply(changes, sessionNames, remember)
 end
 
 -- A confirmation can add account evidence without consuming a character Undo step.
-local function Record(key, destinationId, name)
+local function Record(key, destinationId, observation)
     local id = destinationId and Key(destinationId)
-    local label = name or (id and MilestoneTracking.DestinationLabel(id))
+    local label = observation and observation.destination or (id and MilestoneTracking.DestinationLabel(id))
     local changed = rows[key] ~= id or MilestoneTracking.Label(key) ~= label
     if changed then
-        Apply({[key] = id or "0"}, {[key] = name}, true)
+        Apply({[key] = id or "0"}, {[key] = observation}, true)
     end
-    if id and name then MilestoneNames.Observe(id, name, "EN") end
+    if id and observation then MilestoneNames.Observe(id, observation.destination, observation.language) end
     return changed
 end
 
@@ -127,8 +162,8 @@ function MilestoneTracking.Assign(skillId, destinationId, expected)
     if not MilestoneStore.Ready() or MilestoneTracking.Version(skillId) ~= expected then return false end
     if destinationId and not GetMilestoneCatalogueDestination(destinationId) then return false end
     local key = Key(skillId)
-    local name = destinationId and not rows[key] and observed[key] or nil
-    Record(key, destinationId, name)
+    local observation = destinationId and not rows[key] and observed[key] or nil
+    Record(key, destinationId, observation)
     return true
 end
 
@@ -138,7 +173,7 @@ end
 
 function MilestoneTracking.BeforeLabel(edit, key)
     local previousNames = priorSessionNames[edit]
-    if previousNames and previousNames[key] then return previousNames[key] end
+    if previousNames and previousNames[key] then return previousNames[key].destination end
     local id = edit[key].before
     if id ~= "0" then return MilestoneTracking.DestinationLabel(id) end
 end
@@ -207,7 +242,7 @@ function MilestoneTracking.Restore(data)
             prior[k] = pair.before
         end
     end
-    rows, history, observed, versions = loaded, edits, {}, {}
+    rows, history, observed, versions, unbound = loaded, edits, {}, {}, {}
     revision = revision + 1
     pendingClick = nil
     return true
@@ -222,41 +257,45 @@ function MilestoneTracking.TrackClick(shortcut, now)
     end
 end
 
-function MilestoneTracking.ParseSuccessfulUse(message, playerName)
-    if type(message) ~= "string" or #message > 2048 or not playerName or playerName == "" then return end
-    -- Combat chat colours individual words as well as entire lines. Remove
-    -- balanced RGB spans from the inside out, preserving their visible text.
+local function SkillText(message, playerName)
+    for _, format in ipairs(chatFormats) do
+        local prefix = string.format(format.actor, playerName)
+        if message:sub(1, #prefix) == prefix then
+            local suffix = string.format(format.recipient, playerName)
+            if message:sub(-#suffix) == suffix then
+                return message:sub(#prefix + 1, -#suffix - 1), format
+            end
+        end
+    end
+end
+
+-- The client can colour individual words or the entire message.
+local function StripColours(message)
+    if not message:find("<rgb=#", 1, true) then return message end
     local previous
     repeat
         previous = message
         message = string.gsub(message, "<rgb=#%x%x%x%x%x%x>([^<>]*)</rgb>", "%1")
     until message == previous
-    local prefix = string.format(englishChat.actor, playerName)
-    local suffix = string.format(englishChat.recipient, playerName)
-    if string.sub(message, 1, #prefix) ~= prefix then
-        return nil
-    end
-    if string.sub(message, -#suffix) ~= suffix then
-        return nil
-    end
-    if string.find(message, "%c") then
-        return nil
-    end
-    local body = string.sub(message, #prefix + 1, -#suffix - 1)
-    if string.find(body, "[<>]") then
-        return nil
-    end
+    return message
+end
+
+function MilestoneTracking.ParseSuccessfulUse(message, playerName)
+    if type(message) ~= "string" or #message > 2048 or not playerName or playerName == "" then return end
+    if message:find("[%c<>]") then return end
+    local body, format = SkillText(message, playerName)
+    if not body then return end
     for _, skill in ipairs(TravelInfo.gen.skills) do
         if skill.milestoneSlot ~= nil then
-            local genericName = skill.milestoneSlot == 1 and englishChat.home or
-                string.format(englishChat.homeNumber, skill.milestoneSlot)
+            local genericName = skill.milestoneSlot == 1 and format.home or
+                string.format(format.homeNumber, skill.milestoneSlot)
             if body == genericName then
                 return {skillId = SkillId(skill.id)}
             end
         end
     end
-    local destinationPrefix = englishChat.destination
-    if string.sub(body, 1, #destinationPrefix) ~= destinationPrefix then
+    local destinationPrefix = format.destination
+    if not destinationPrefix or string.sub(body, 1, #destinationPrefix) ~= destinationPrefix then
         return nil
     end
     body = string.sub(body, #destinationPrefix + 1)
@@ -276,15 +315,15 @@ function MilestoneTracking.ParseSuccessfulUse(message, playerName)
     if string.find(region, "^%s") or string.find(region, "%s$") then
         return nil
     end
-    return {destination = destination .. " (" .. region .. ")"}
+    return {destination = body, language = format.language}
 end
 
-local function Learn(skillId, destination)
+local function Learn(skillId, observation)
     local key = Key(skillId)
-    local id = ResolveMilestoneCatalogueDestination(destination, rows[key]) or rows[key]
-    if Record(key, id, destination) then
+    local id = ResolveMilestoneCatalogueDestination(observation.destination, rows[key], observation.language)
+    if Record(key, id or rows[key], observation) then
         local label = MilestoneTracking.Label(skillId)
-        local message = id and LC.milestoneLearned or LC.milestoneObservedOnly
+        local message = rows[key] and LC.milestoneLearned or LC.milestoneObservedOnly
         Turbine.Shell.WriteLine(string.format(message, MilestoneTracking.GetSlotById(skillId), label))
     end
 end
@@ -292,29 +331,45 @@ end
 function MilestoneTracking.ApplyWaitingUses()
     local pending = waitingUses
     waitingUses = {}
-    for id, destination in pairs(pending) do Learn(id, destination) end
+    for id, observation in pairs(pending) do Learn(id, observation) end
 end
 
 function MilestoneTracking.IsExpired(started, now)
     return now < started or now - started > interactionTimeout
 end
 
-function MilestoneTracking.CompleteUse(message, player, now)
-    local click = pendingClick
-    if click and MilestoneTracking.IsExpired(click.time, now) then
-        click, pendingClick = nil, nil
+local function PendingClick(now)
+    if pendingClick and MilestoneTracking.IsExpired(pendingClick.time, now) then
+        pendingClick = nil
     end
+    return pendingClick
+end
+
+-- A newly purchased skill can fail before its first bind. The error carries
+-- no skill ID, so never overwrite a recorded destination or save it as a place.
+local function MarkUnbound(now)
+    local click = PendingClick(now)
+    pendingClick = nil
+    if not click or not MilestoneStore.Ready() or click.version ~= MilestoneTracking.Version(click.id) then return end
+    local key = Key(click.id)
+    if rows[key] or observed[key] or unbound[key] then return end
+    unbound[key] = true
+    MilestoneStore.Refresh(false)
+end
+
+function MilestoneTracking.CompleteUse(message, player, now)
+    local click = PendingClick(now)
     if not click and (not MilestoneStore.Ready() or not next(rows)) then return end
     local observation = MilestoneTracking.ParseSuccessfulUse(message, player)
     if not observation then return end
     if not click then
         -- Named travel can corroborate an identified destination without identifying the skill used.
-        local id = observation.destination and UniqueMilestoneCatalogueMatch(observation.destination)
+        local id = observation.destination and UniqueMilestoneCatalogueMatch(observation.destination, observation.language)
         if not id then return end
         local destinationId = Key(id)
         for _, assigned in pairs(rows) do
             if assigned == destinationId then
-                MilestoneNames.Observe(id, observation.destination, "EN")
+                MilestoneNames.Observe(id, observation.destination, observation.language)
                 break
             end
         end
@@ -322,11 +377,19 @@ function MilestoneTracking.CompleteUse(message, player, now)
     end
     if observation.skillId and observation.skillId ~= tonumber(click.id) then return end
     pendingClick = nil
-    if not observation.destination or click.version ~= MilestoneTracking.Version(click.id) then return end
+    if click.version ~= MilestoneTracking.Version(click.id) then return end
+    if not observation.destination then
+        local key = Key(click.id)
+        if unbound[key] then
+            unbound[key] = nil
+            MilestoneStore.Refresh(false)
+        end
+        return
+    end
     if MilestoneStore.Ready() then
-        Learn(click.id, observation.destination)
+        Learn(click.id, observation)
     elseif MilestoneStore.Status() == "loading" then
-        waitingUses[click.id] = observation.destination
+        waitingUses[click.id] = observation
     end
 end
 
@@ -344,11 +407,22 @@ local function IsMilestonePlayerChatType(chatType)
 end
 
 function HandleMilestoneChat(message, category)
-    if message == englishChat.bind and category ~= nil and not IsMilestonePlayerChatType(category) then
+    if category == nil or type(message) ~= "string" or #message > 2048 then return end
+    local systemMessage = category == Turbine.ChatType.Standard or category == Turbine.ChatType.Error or
+        category == Turbine.ChatType.PlayerCombat
+    if systemMessage then message = StripColours(message) end
+    if bindMessages[message] and not IsMilestonePlayerChatType(category) then
         MilestoneTracking.ClearPendingClick()
         waitingUses = {}
+        -- The bind notification does not say which skill was chosen.
+        if next(unbound) then
+            unbound = {}
+            MilestoneStore.Refresh(false)
+        end
         if Settings.milestoneSilentMode ~= 1 then OpenMilestoneManager(true) end
-    elseif category ~= nil and category == Turbine.ChatType.PlayerCombat then
+    elseif systemMessage and unboundMessages[message] then
+        MarkUnbound(Turbine.Engine.GetGameTime())
+    elseif category == Turbine.ChatType.PlayerCombat then
         MilestoneTracking.CompleteUse(message, Player:GetName(), Turbine.Engine.GetGameTime())
     end
 end

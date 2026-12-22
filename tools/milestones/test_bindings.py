@@ -109,6 +109,230 @@ class MilestoneBindingsTest(unittest.TestCase):
         seed.execute("assert(assign(a, 194) and assign(b, 154))")
         cls.disk = copy_lua(seed.globals().disk)
 
+    def test_french_bind_prompt(self):
+        lua = session("French")
+        lua.execute("""
+local bind = 'Cet endroit se trouve désormais dans votre compétence point de repère.'
+combat(bind, Turbine.ChatType.Say)
+assert(not milestoneManager)
+Settings.milestoneSilentMode = 1
+combat(bind, Turbine.ChatType.Standard)
+assert(not milestoneManager)
+Settings.milestoneSilentMode = 0
+combat(bind, Turbine.ChatType.Standard)
+assert(milestoneManager.fromBind and milestoneManager.page == 'skills')
+button(LC.milestoneLater)
+three.found = false
+combat(bind, Turbine.ChatType.Standard)
+assert(milestoneManager.fromBind and locationTrigger('/emp'))
+assert(not id(a) and not id(b) and count('save') == 0)
+""")
+
+    def test_french_unbound_and_named_travel(self):
+        lua = session("French")
+        lua.execute("""
+Player.GetName = function() return 'Basthelion' end
+local unbound = "Vous n'êtes lié à aucun endroit."
+local named = "Basthelion a appliqué un bénéfice avec Retourner à Siège de la guilde des maîtres d'équipage (Umbar) Basthelion."
+click(three)
+combat(unbound, Turbine.ChatType.Say)
+assert(not MilestoneTracking.Label(b))
+combat(unbound, Turbine.ChatType.Error)
+combat(named)
+assert(MilestoneTracking.Label(b) == 'Non lié' and not id(b))
+assert(count('save') == 0 and count('save', 'Account') == 0)
+click(three)
+combat(named, Turbine.ChatType.Say)
+combat((named:gsub('Basthelion%.$', 'Other.')))
+assert(not id(b))
+combat(named)
+assert(id(b) == '337' and not id(a))
+local names = disk.__account.TravelWindowII_MilestoneNames.names['337']
+assert(names.FR.latest == "Siège de la guilde des maîtres d'équipage (Umbar)")
+assert(not names.EN and not names.DE)
+click(three)
+combat(unbound, Turbine.ChatType.Error)
+assert(id(b) == '337' and MilestoneTracking.Label(b) == names.FR.latest)
+""")
+
+    def test_french_return_home_consumes_only_the_first_skill_click(self):
+        lua = session("French")
+        lua.execute("""
+Player.GetName = function() return 'Grotli' end
+local generic = 'Grotli a appliqué un bénéfice avec Retour à la maison Grotli.'
+local named = 'Grotli a appliqué un bénéfice avec Retourner à Celondim (Ered Luin) Grotli.'
+assert(assign(a, 194))
+local _, revision = MilestoneTracking.Latest()
+click(one)
+combat(generic)
+combat(named)
+assert(id(a) == '194' and MilestoneTracking.Version(a) == revision)
+assert(count('save') == 1 and count('save', 'Account') == 0)
+click(three)
+combat(generic)
+combat(named)
+assert(id(b) == '141')
+click(one)
+combat(generic, Turbine.ChatType.Say)
+combat((generic:gsub('^Grotli', 'Other')))
+combat((generic:gsub('Grotli%.$', 'Other.')))
+combat((generic:gsub('Retour à la maison', 'Autre compétence')))
+combat(named)
+assert(id(a) == '141')
+""")
+
+    def test_french_numbered_success_preserves_the_binding(self):
+        lua = session("French")
+        lua.execute("""
+Player.GetName = function() return 'Kyariel' end
+local generic = 'Kyariel a appliqué un bénéfice avec Retour à la maison 2 Kyariel.'
+local named = 'Kyariel a appliqué un bénéfice avec Retourner à Celondim (Ered Luin) Kyariel.'
+local two
+for _, skill in ipairs(TravelInfo.gen.skills) do
+    if skill.milestoneSlot == 2 then two = shortcutFor(skill, true) end
+end
+local key = two.skill.id
+assert(assign(key, 194))
+local _, revision = MilestoneTracking.Latest()
+click(two)
+combat(generic)
+combat(named)
+assert(id(key) == '194' and MilestoneTracking.Version(key) == revision)
+assert(count('save') == 1 and count('save', 'Account') == 0)
+click(one)
+combat(generic)
+combat(named)
+assert(id(a) == '141')
+""")
+
+    def test_german_bind_and_named_travel(self):
+        lua = session("German")
+        lua.execute("""
+local bind = 'Dieser Ort ist jetzt an Eure Markstein-Fertigkeit gebunden.'
+local named = 'Der Hios wandte "Vorteil" mit "Zurück nach: Celondim (Ered Luin)" auf den Hios an.'
+Player.GetName = function() return 'Hios' end
+combat(bind, Turbine.ChatType.Say)
+assert(not milestoneManager)
+combat(bind, Turbine.ChatType.Standard)
+assert(milestoneManager.fromBind)
+button(LC.milestoneLater)
+Settings.milestoneSilentMode = 1
+click(one)
+combat(bind, Turbine.ChatType.Standard)
+combat(named)
+assert(not milestoneManager and not id(a))
+click(one)
+combat(named, Turbine.ChatType.Say)
+combat((named:gsub('Der Hios', 'Der Other')))
+combat((named:gsub('den Hios', 'den Other')))
+assert(not id(a))
+combat(named)
+assert(id(a) == '141' and not id(b))
+local names = disk.__account.TravelWindowII_MilestoneNames.names['141']
+assert(names.DE.latest == 'Celondim (Ered Luin)' and not names.EN)
+click(three)
+combat((named:gsub('Vorteil', '<rgb=#FFFF00>Vorteil</rgb>'):gsub('Celondim %(Ered Luin%)',
+    'Hobbingen-Wasserau (Das Auenland)')))
+assert(id(b) == '194')
+""")
+
+    def test_german_name_retains_language_through_loading_and_manual_identification(self):
+        lua = session("German", mode="deferred")
+        lua.execute("""
+Player.GetName = function() return 'Hios' end
+local name = 'Teststein (Ered Luin)'
+local message = 'Der Hios wandte "Vorteil" mit "Zurück nach: ' .. name .. '" auf den Hios an.'
+click(one)
+combat(message)
+finishLoad()
+assert(not id(a) and MilestoneTracking.Label(a) == name)
+assert(assign(a, 141))
+local entry = disk.__account.TravelWindowII_MilestoneNames.names['141']
+assert(entry.DE.latest == name and not entry.EN)
+assert(ResolveMilestoneCatalogueDestination(name, nil, 'DE') == 141)
+assert(not ResolveMilestoneCatalogueDestination(name, nil, 'EN'))
+""")
+        disk = copy_lua(lua.globals().disk)
+        self.assertEqual(session("German", disk).eval("MilestoneTracking.Label(a)"), "Teststein (Ered Luin)")
+        self.assertEqual(session("English", disk).eval("MilestoneTracking.Label(a)"), "Celondim (Ered Luin)")
+
+    def test_german_generic_success_consumes_only_the_matching_click(self):
+        lua = session("German")
+        lua.execute("""
+local first = 'Der Grotli wandte "Vorteil" mit "Zum 1. Heim zurückkehren" auf den Grotli an.'
+local fourth = 'Der Basthelion wandte "Vorteil" mit "Zum 4. Heim zurückkehren" auf den Basthelion an.'
+local four
+for _, skill in ipairs(TravelInfo.gen.skills) do
+    if skill.milestoneSlot == 4 then four = shortcutFor(skill, true) end
+end
+for _, entry in ipairs({{one, 'Grotli', first}, {four, 'Basthelion', fourth}}) do
+    local skill, player, line = unpack(entry)
+    Player.GetName = function() return player end
+    local key = skill.skill.id
+    assert(assign(key, 194))
+    local writes = count('save')
+    click(skill)
+    combat(line)
+    local named = 'Der ' .. player .. ' wandte "Vorteil" mit "Zurück nach: Celondim (Ered Luin)" auf den ' .. player .. ' an.'
+    combat(named)
+    assert(id(key) == '194' and count('save') == writes)
+    click(three)
+    combat(line)
+    combat(named)
+    assert(id(b) == '141')
+    assert(assign(b, nil))
+end
+""")
+
+    def test_german_unbound_is_explicit_and_session_only(self):
+        lua = session("German")
+        lua.execute("""
+local failure = 'Ihr seid an keinen Ort gebunden.'
+local named = 'Der Hios wandte "Vorteil" mit "Zurück nach: Celondim (Ered Luin)" auf den Hios an.'
+Player.GetName = function() return 'Hios' end
+combat(failure, Turbine.ChatType.Standard)
+assert(not MilestoneTracking.Label(a))
+click(one)
+combat(failure, Turbine.ChatType.Say)
+assert(not MilestoneTracking.Label(a))
+now = now + 31
+combat(failure, Turbine.ChatType.Standard)
+assert(not MilestoneTracking.Label(a))
+click(one)
+combat('<rgb=#FF0000>' .. failure .. '</rgb>', Turbine.ChatType.Error)
+combat(named)
+assert(MilestoneTracking.Label(a) == 'Ungebunden' and not id(a))
+assert(TravelShortcut.GetListLabel(one) == 'Ungebunden · Markstein 1')
+TravelCommand:Execute('trav', 'milestones')
+selectSkill(a)
+assert(findButton(LC.milestoneForget).enabled == false)
+button(LC.milestoneLater)
+assert(not milestoneManager and not MilestoneTracking.Latest())
+assert(count('save') == 0 and count('save', 'Account') == 0)
+Settings.milestoneSilentMode = 1
+combat('Dieser Ort ist jetzt an Eure Markstein-Fertigkeit gebunden.', Turbine.ChatType.Standard)
+assert(not MilestoneTracking.Label(a))
+click(one)
+combat(failure, Turbine.ChatType.Standard)
+click(one)
+combat('Der Hios wandte "Vorteil" mit "Zum 1. Heim zurückkehren" auf den Hios an.')
+assert(not MilestoneTracking.Label(a))
+click(one)
+combat(failure, Turbine.ChatType.Standard)
+assert(assign(a, 194))
+assert(not MilestoneNames.Get(194))
+click(one)
+combat(failure, Turbine.ChatType.Standard)
+assert(id(a) == '194')
+click(one)
+now = now + 31
+combat(named)
+assert(id(a) == '194')
+click(one)
+combat(named)
+assert(id(a) == '141')
+""")
+
     def test_silent_mode_skips_bind_prompts_and_learns_from_travel(self):
         for single in (True, False):
             with self.subTest(single=single):

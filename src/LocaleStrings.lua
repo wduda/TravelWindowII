@@ -735,6 +735,12 @@ LC_FR.milestoneUnknown = "Destination nº %s"
 LC_ES.milestoneUnknown = "Destino n.º %s"
 LC_RU.milestoneUnknown = "Место назначения № %s"
 
+LC_EN.milestoneUnbound = "Unbound"
+LC_DE.milestoneUnbound = "Ungebunden"
+LC_FR.milestoneUnbound = "Non lié"
+LC_ES.milestoneUnbound = "Sin vincular"
+LC_RU.milestoneUnbound = "Не привязано"
+
 LC_EN.milestoneNone = "Unidentified"
 LC_DE.milestoneNone = "Unbekannt"
 LC_FR.milestoneNone = "Non identifié"

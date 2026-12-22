@@ -14,7 +14,7 @@ For localized names, use Companion revision `7097ff870cdeace51b7b34debc38b6a9969
 
 The checked-in catalogue already includes the 16 previously reviewed German and French caption rows. Use `--captions` with a local CSV when applying reviewed translation edits or providing missing translations for new destinations. Its `destinationId` and `EN` columns tie each override to the same stone and source label. [Local intake](../../inbox/README.md)
 
-Each destination carries a scalar-name table keyed by `EN`, `DE`, `FR`, `ES` and `RU`. Territory and world names use shared tables. Missing translations are filled with the English label during generation. The runtime uses `SelectLCText` for display while retaining the English fields for successful-use matching. Milestone skill IDs and slot ordinals remain in `SkillData.lua`.
+Each destination carries a scalar-name table keyed by `EN`, `DE`, `FR`, `ES` and `RU`. Territory and world names use shared tables. Missing translations are filled with the English label during generation. The runtime uses `SelectLCText` for display while retaining the English, German and French fields for successful-use matching. Milestone skill IDs and slot ordinals remain in `SkillData.lua`.
 
 Milestone UI text uses the flat `LC.milestone…` keys in `LocaleStrings.lua`. The existing client-language detection and translation-key checks apply to all five UI languages.
 

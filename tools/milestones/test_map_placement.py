@@ -245,6 +245,37 @@ assert(not findSlot(map.quickslots, 1) and findSlot(map.quickslots, 2))
 assert(findSlot(map.panelQuickslots, 1) and findSlot(map.panelQuickslots, 2))
 """)
 
+    def test_unbound_milestone_stays_in_the_tray_until_identified(self):
+        lua = map_environment()
+        lua.execute("""
+Player.GetName = function() return 'Hios' end
+loadMode = 'callback'
+MilestoneStore.Load()
+MilestoneNames.Load()
+openMap(false)
+local tray = assert(findSlot(map.panelQuickslots, 1))
+local id = milestones[1]:GetData()
+local errorText = 'You are not bound to any location.'
+local success = 'Hios applied a benefit with Return to Celondim (Ered Luin) on Hios.'
+HandleMilestoneChat(errorText, Turbine.ChatType.Error)
+assert(not MilestoneTracking.Label(id))
+tray:MouseClick({Button = Turbine.UI.MouseButton.Left})
+HandleMilestoneChat(errorText, Turbine.ChatType.Say)
+assert(not MilestoneTracking.Label(id))
+HandleMilestoneChat('<rgb=#FF0000>' .. errorText .. '</rgb>', Turbine.ChatType.PlayerCombat)
+HandleMilestoneChat(success, Turbine.ChatType.PlayerCombat)
+assert(MilestoneTracking.Label(id) == 'Unbound')
+assert(not findSlot(map.quickslots, 1) and findSlot(map.panelQuickslots, 1) == tray)
+assert(count('save') == 0 and count('save', 'Account') == 0)
+tray:MouseClick({Button = Turbine.UI.MouseButton.Left})
+HandleMilestoneChat(success, Turbine.ChatType.PlayerCombat)
+local placed = assert(findSlot(map.quickslots, 1))
+placed:MouseClick({Button = Turbine.UI.MouseButton.Left})
+HandleMilestoneChat(errorText, Turbine.ChatType.Error)
+assert(MilestoneTracking.DestinationId(id) == '141' and findSlot(map.quickslots, 1) == placed)
+assert(findSlot(map.panelQuickslots, 1) == tray)
+""")
+
     def test_caption_only_changes_keep_the_native_map_slot(self):
         lua = map_environment()
         lua.execute("""

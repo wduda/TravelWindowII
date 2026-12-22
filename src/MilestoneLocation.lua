@@ -1,11 +1,13 @@
 local matchRadius = 0.15
 
 local recordsById = {}
-local destinationNames = {}
+local destinationNames = {EN = {}, DE = {}, FR = {}}
 local displayCounts, searchEntries
 
-local function EnglishName(record)
-    return record.names.EN .. " (" .. MilestoneData.territories[record.territoryId].EN .. ")"
+local function CatalogueName(record, language)
+    local place = record.names[language]
+    local territory = MilestoneData.territories[record.territoryId][language]
+    if place and territory then return place .. " (" .. territory .. ")" end
 end
 
 local function HasDestinationName(record)
@@ -24,8 +26,10 @@ end
 for _, record in ipairs(MilestoneData.records) do
     recordsById[record.id] = record
     if HasDestinationName(record) then
-        local full = EnglishName(record)
-        destinationNames[full] = destinationNames[full] == nil and record.id or false
+        for language, index in pairs(destinationNames) do
+            local full = CatalogueName(record, language)
+            if full then index[full] = index[full] == nil and record.id or false end
+        end
     end
 end
 
@@ -71,20 +75,21 @@ function GetMilestoneCatalogueRecord(id)
     return recordsById[tonumber(id)]
 end
 
-function UniqueMilestoneCatalogueMatch(destination)
-    return destinationNames[destination] or nil
+function UniqueMilestoneCatalogueMatch(destination, language)
+    local index = destinationNames[language or "EN"]
+    return index and index[destination] or nil
 end
 
--- Only the verified English combat grammar currently produces observations.
-function ResolveMilestoneCatalogueDestination(destination, currentId)
-    local observed = MilestoneNames and MilestoneNames.Resolve(destination, currentId)
+function ResolveMilestoneCatalogueDestination(destination, currentId, language)
+    language = language or "EN"
+    local observed = MilestoneNames and MilestoneNames.Resolve(destination, currentId, language)
     if observed then return observed end
     -- A duplicate native label can corroborate an already identified stone.
     local record = recordsById[tonumber(currentId)]
-    if record and HasDestinationName(record) and EnglishName(record) == destination then
+    if record and HasDestinationName(record) and CatalogueName(record, language) == destination then
         return record.id
     end
-    return UniqueMilestoneCatalogueMatch(destination)
+    return UniqueMilestoneCatalogueMatch(destination, language)
 end
 
 -- Rounded client coordinates can place several stones within the same radius.

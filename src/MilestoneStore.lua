@@ -18,11 +18,12 @@ local function RefreshPicker()
     if not stopped and _G.milestoneManager then _G.milestoneManager:StoreChanged() end
 end
 
-local function RefreshTravel(bindingsChanged)
+function MilestoneStore.Refresh(bindingsChanged)
     if not stopped and _G.travel then
         _G.travel:ReloadLabels()
         if bindingsChanged and _G.travel.MapTab then _G.travel.MapTab:UpdateLayout() end
     end
+    RefreshPicker()
 end
 
 function MilestoneStore.Save()
@@ -56,8 +57,7 @@ end
 function MilestoneStore.Changed(bindingsChanged)
     dirty = true
     MilestoneStore.Save()
-    RefreshTravel(bindingsChanged)
-    RefreshPicker()
+    MilestoneStore.Refresh(bindingsChanged)
 end
 
 function MilestoneStore.Load()
@@ -74,8 +74,7 @@ function MilestoneStore.Load()
             state = "invalid"
             Turbine.Shell.WriteLine(LC.milestoneInvalid)
         end
-        if state == "ready" then RefreshTravel(true) end
-        RefreshPicker()
+        if state == "ready" then MilestoneStore.Refresh(true) else RefreshPicker() end
     end
     local ok, data = pcall(Turbine.PluginData.Load, Turbine.DataScope.Character, key, Complete)
     if not ok and state == "loading" then

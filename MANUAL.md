@@ -61,7 +61,7 @@ Identifying a milestone or learning a more accurate destination name updates its
 
 Under **Options → General**, turn on **Milestone Silent Mode** to bind a stone without opening a window. This setting is off by default. You can still open `/trav milestones` at any time.
 
-Use the skill through Travel Window II. When the English success message names the destination, the plugin can learn it automatically. Until then, the previous destination stays visible, or the skill stays **Unidentified**. A generic message such as `Return Home 4` leaves the binding unchanged.
+Use the skill through Travel Window II. When an English, German or French success message names the destination, the plugin can learn it automatically. Until then, the previous destination stays visible, or the skill stays **Unidentified**. A generic message such as `Return Home 4` leaves the binding unchanged.
 
 ### Identify a newly bound milestone
 
@@ -105,7 +105,9 @@ After a manual correction, the window stays open. Use **Undo** to review and rev
 
 ### Language and save messages
 
-Automatic binding and successful-use detection currently recognizes English game messages. Manual identification and UI instructions support English, German, French, Spanish and Russian.
+TWII recognizes binding confirmations and named travel messages in English, German and French. Manual identification and UI instructions support English, German, French, Spanish and Russian.
+
+A newly purchased milestone skill may still need its first binding. If you use an unidentified skill through TWII and the game reports that it has no destination, TWII can show **Unbound** in English, **Ungebunden** in German or **Non lié** in French. It stays in the navigation tray without a map icon. This temporary label clears on the next bind or reload. A missing reply alone leaves the skill unchanged.
 
 If the game cannot confirm completion of the first file load, the window offers an explicit first-use initialization. Use it when creating a new store. Allow an existing store to finish loading before making that choice.
 

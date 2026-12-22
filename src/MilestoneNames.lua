@@ -22,8 +22,7 @@ end
 
 local function Refresh()
     RefreshMilestoneCatalogueNames()
-    if _G.travel then _G.travel:ReloadLabels() end
-    if _G.milestoneManager then _G.milestoneManager:StoreChanged() end
+    MilestoneStore.Refresh(false)
 end
 
 function MilestoneNames.Status()
@@ -45,15 +44,16 @@ function MilestoneNames.Get(id, short)
     return text
 end
 
-function MilestoneNames.Resolve(text, currentId)
-    for _, source in ipairs({records, pending}) do
-        local names = source[currentId]
-        if names and names.EN and names.EN.seen[text] then return tonumber(currentId) end
+function MilestoneNames.Resolve(text, currentId, language)
+    local function Seen(names)
+        local entry = names and names[language]
+        return entry and entry.seen[text]
     end
+    if Seen(records[currentId]) or Seen(pending[currentId]) then return tonumber(currentId) end
     local match
     for _, source in ipairs({records, pending}) do
         for id, names in pairs(source) do
-            if names.EN and names.EN.seen[text] then
+            if Seen(names) then
                 if match and match ~= id then return nil end
                 match = id
             end
