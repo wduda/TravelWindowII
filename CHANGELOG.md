@@ -4,7 +4,7 @@
 
 - major: track all 11 milestone skills per character and see their destinations in the list and pulldown
 - feat: open Milestone Bindings with /trav milestones to identify a stone by location, search the catalogue or undo a change
-- feat: learn destinations from named English travel messages when using a milestone through Travel Window II
+- feat: learn milestone destinations from English, German and French chat messages after successful travel through Travel Window II
 - feat: enable Milestone Silent Mode in General options to skip the prompt when binding a stone
 - feat: use identified milestones on all six regional maps and keep them available in the navigation tray
 - feat: Map View is now the default for characters without a saved view
