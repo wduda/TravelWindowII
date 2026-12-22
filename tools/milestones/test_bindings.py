@@ -109,6 +109,53 @@ class MilestoneBindingsTest(unittest.TestCase):
         seed.execute("assert(assign(a, 194) and assign(b, 154))")
         cls.disk = copy_lua(seed.globals().disk)
 
+    def test_silent_mode_skips_bind_prompts_and_learns_from_travel(self):
+        for single in (True, False):
+            with self.subTest(single=single):
+                lua = session()
+                lua.globals().three.found = not single
+                lua.execute("""
+local bind = 'This location is now bound to your milestone skill.'
+Settings.milestoneSilentMode = 1
+click(one)
+combat(bind, Turbine.ChatType.Standard)
+assert(not milestoneManager)
+-- A click before rebinding can no longer identify the new destination.
+use('Return to Hobbiton-Bywater (The Shire)')
+assert(not id(a) and count('save') == 0)
+click(one)
+use('Return to Michel Delving (The Shire)')
+assert(not milestoneManager and id(a) == '2' and not id(b))
+click(one)
+use('Return Home')
+assert(id(a) == '2' and count('save') == 1)
+TravelCommand:Execute('trav', 'milestones')
+assert(milestoneManager and not milestoneManager.fromBind)
+button(LC.milestoneLater)
+Settings.milestoneSilentMode = 0
+combat(bind, Turbine.ChatType.Standard)
+assert(milestoneManager and milestoneManager.fromBind)
+""")
+
+    def test_silent_mode_setting_round_trip(self):
+        lua = create_environment(root)
+        lua.execute("""
+Plugins = {['Travel Window II'] = {GetVersion = function() return 'v4.13.0' end}}
+CreateSettingsConfig()
+InitDefaultSettings()
+SetSettings({}, Turbine.DataScope.Character)
+assert(Settings.milestoneSilentMode == 0)
+Settings.milestoneSilentMode = 1
+NavPanelShortcuts = {}
+local saved
+function SaveSettingsStrings(scope, data) saved = data end
+SaveSettings()
+assert(saved.milestoneSilentMode == '1')
+InitDefaultSettings()
+SetSettings(saved, Turbine.DataScope.Character)
+assert(Settings.milestoneSilentMode == 1)
+""")
+
     def test_first_bind_with_only_return_home_learned(self):
         for mini in (0, 1):
             with self.subTest(mini=mini):

@@ -567,11 +567,16 @@ function OptionsPanel:SetupGeneralTab()
     self:AddCheckBoxOption("useMinWindow", self.DEFAULT_X, 20, function(sender)
         self:SetMinimalUI(sender:IsChecked())
     end)
-    self:AddCheckBoxOption("hideOnStart", self.DEFAULT_X, self.DEFAULT_NEXTY)
-    self:AddCheckBoxOption("hideOnCombat", self.DEFAULT_X, self.DEFAULT_NEXTY)
-    self:AddCheckBoxOption("hideOnTravel", self.DEFAULT_X, self.DEFAULT_NEXTY)
-    self:AddCheckBoxOption("escapeToClose", self.DEFAULT_X, self.DEFAULT_NEXTY)
-    self:AddCheckBoxOption("pulldownTravel", self.DEFAULT_X, self.DEFAULT_NEXTY)
+    -- Fit the extra row without moving the controls below this group.
+    local spacing = TravelInfo.gen and 25 or self.DEFAULT_NEXTY
+    self:AddCheckBoxOption("hideOnStart", self.DEFAULT_X, spacing)
+    self:AddCheckBoxOption("hideOnCombat", self.DEFAULT_X, spacing)
+    self:AddCheckBoxOption("hideOnTravel", self.DEFAULT_X, spacing)
+    self:AddCheckBoxOption("escapeToClose", self.DEFAULT_X, spacing)
+    self:AddCheckBoxOption("pulldownTravel", self.DEFAULT_X, spacing)
+    if TravelInfo.gen then
+        self:AddCheckBoxOption("milestoneSilentMode", self.DEFAULT_X, spacing)
+    end
     self:AddCheckBoxOption("lockUI", self.DEFAULT_X, self.DEFAULT_NEXTY,
         function(sender, args)
             if sender:IsChecked() then

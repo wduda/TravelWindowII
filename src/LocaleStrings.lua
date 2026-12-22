@@ -205,6 +205,12 @@ LC_FR.pulldownTravel = "Voyager lors de la sélection"
 LC_ES.pulldownTravel = "Viajar al seleccionar habilidad en el menú desplegable"
 LC_RU.pulldownTravel = "Путешествуйте по выбранному навыку"
 
+LC_EN.milestoneSilentMode = "Milestone Silent Mode (skip the binding prompt)"
+LC_DE.milestoneSilentMode = "Stiller Modus für Marksteine (kein Dialog beim Binden)"
+LC_FR.milestoneSilentMode = "Mode silencieux des jalons (sans fenêtre de liaison)"
+LC_ES.milestoneSilentMode = "Modo silencioso de hitos (sin diálogo al vincular)"
+LC_RU.milestoneSilentMode = "Тихий режим путевых камней (без окна привязки)"
+
 LC_EN.hideOnTravel = "Hide main window on travel"
 LC_DE.hideOnTravel = "Beim Reisen ausblenden"
 LC_FR.hideOnTravel = "Masquer la fenêtre pendant le voyage"

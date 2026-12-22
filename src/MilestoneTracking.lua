@@ -347,7 +347,7 @@ function HandleMilestoneChat(message, category)
     if message == englishChat.bind and category ~= nil and not IsMilestonePlayerChatType(category) then
         MilestoneTracking.ClearPendingClick()
         waitingUses = {}
-        OpenMilestoneManager(true)
+        if Settings.milestoneSilentMode ~= 1 then OpenMilestoneManager(true) end
     elseif category ~= nil and category == Turbine.ChatType.PlayerCombat then
         MilestoneTracking.CompleteUse(message, Player:GetName(), Turbine.Engine.GetGameTime())
     end
