@@ -1,5 +1,9 @@
 # Views and settings
 
+## Initial view
+
+[LoadSettings](../../src/SettingsManager.lua) applies account defaults first, then restores the built-in mode before reading the character settings. Older versions saved Grid at account level even without an explicit selection. A missing character mode now starts in Map View. Saved character modes and the map region still load independently. **Load Global Defaults** explicitly applies the saved account view. **Reset to Default** uses the built-in Map View default.
+
 ## Shared appearance settings
 
 The General options and the context menu both use the icon and size tables in SettingsManager. The menu binds items directly to their callbacks and uses a shared refresh method to synchronize menu selections, open options and the main window. The toggle button applies its appearance from the same settings. Keeping these paths together also keeps older saved settings and loaded defaults on the same fallback path. [Settings metadata](../../src/SettingsManager.lua) · [Menu refresh](../../src/SettingsMenu.lua) · [Toggle button](../../src/TravelButton.lua)

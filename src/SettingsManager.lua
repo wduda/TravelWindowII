@@ -260,7 +260,7 @@ function CreateSettingsConfig()
     AddSettingConfig("showButton", 1)
     AddSettingConfig("buttonIconStyle", TravelButtonIconId.DEFAULT)
     AddSettingConfig("buttonSize", TravelButtonSize.SMALL)
-    AddSettingConfig("mode", 2)
+    AddSettingConfig("mode", TabId.MAP)
     AddSettingConfig("mapViewRegion", MapType.ERIADOR)
     AddSettingConfig("mapViewScale", 1)
     AddSettingConfig("showLearnedMapBorders", 0)
@@ -317,6 +317,9 @@ function LoadSettings()
     end
 
     AccountSettingsStrings = SetSettings(AccountSettingsStrings, Turbine.DataScope.Account)
+    -- Older versions wrote Grid to the account even when no view was chosen.
+    -- Start with the built-in mode until this character chooses or loads a view.
+    Settings.mode = SettingsConfig.mode.defValue
     SetSettings(settingsStrings, Turbine.DataScope.Character, importOldSettings)
 end
 

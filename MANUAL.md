@@ -19,6 +19,8 @@ Use the toggle button or type `/trav toggle` to show or hide the window. The com
 
 ## Choose a view
 
+Characters without a saved view start in **Map View**. To use your account’s preferred view instead, choose **Load Global Defaults** in General options. This also applies your other global settings.
+
 Right-click the window to open its context menu. Choose a view, filter the kinds of travel skills shown, or open the options.
 
 | View | How to use it |

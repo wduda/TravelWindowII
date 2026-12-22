@@ -147,6 +147,34 @@ map:UpdateLayout()
 assert(frameFor(rep) and not frameFor(stoutAxe))
 """)
 
+    def test_default_view_and_saved_character_modes(self):
+        lua = map_environment()
+        lua.execute("""
+Plugins = {['Travel Window II'] = {GetVersion = function() return 'v5.0.0' end}}
+Turbine.Engine.GetDate = function() return {DayOfWeek = 1} end
+function PatchDataSave() end
+local account, character
+function PatchDataLoad(scope, key)
+    if key ~= 'TravelWindowIISettings' then return end
+    if scope == Turbine.DataScope.Account then return account end
+    return character
+end
+LoadSettings()
+assert(Settings.mode == TabId.MAP and Settings.mapViewRegion == MapType.ERIADOR)
+account = {mode = tostring(TabId.GRID), hideOnStart = '1'}
+character = {mapViewRegion = tostring(MapType.ROHAN)}
+LoadSettings()
+assert(Settings.mode == TabId.MAP and Settings.mapViewRegion == MapType.ROHAN)
+assert(Settings.hideOnStart == 1)
+SetSettings(AccountSettingsStrings, Turbine.DataScope.Account)
+assert(Settings.mode == TabId.GRID)
+for _, mode in pairs(TabId) do
+    character = {mode = tostring(mode)}
+    LoadSettings()
+    assert(Settings.mode == mode)
+end
+""")
+
     def test_invalid_saved_region_and_rejected_native_shortcut(self):
         lua = map_environment()
         lua.execute("""
