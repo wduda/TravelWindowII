@@ -17,6 +17,12 @@ Use the toggle button or type `/trav toggle` to show or hide the window. The com
 | `/trav update` | Open the update notification. |
 | `/trav milestones` | Open Milestone Bindings to identify or correct a destination. |
 
+### Read the release notes
+
+After an update, the window lists changes since the last version you acknowledged, newest first. Starting with v5.0.0, the notes follow the plugin's language. Older releases and any untranslated entries appear in English.
+
+Choose **Close** to acknowledge the update or **Show Again Later** to see it again the next time the plugin loads. **Hide update notifications** turns off automatic reminders. You can still open the notes with `/trav update`.
+
 ## Choose a view
 
 Characters without a saved view start in **Map View**. To use your account’s preferred view instead, choose **Load Global Defaults** in General options. This also applies your other global settings.

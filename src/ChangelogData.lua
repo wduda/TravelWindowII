@@ -1,18 +1,68 @@
 -- Changelog data structure for update notifications
 -- Versions are ordered newest first
--- Each entry: {version = "v3.x.x", changes = {"line1", "line2", ...}}
+-- From v5.0.0 each change has an English fallback and translations with the same prefix.
+-- Earlier versions retain their original English strings.
 
 ChangelogData = {
     {
         version = "v5.0.0",
         changes = {
-            "major: track all 11 milestone skills per character and see their destinations in the list and pulldown",
-            "feat: open Milestone Bindings with /trav milestones to identify a stone by location, search the catalogue or undo a change",
-            "feat: learn milestone destinations from English, German and French chat messages after successful travel through Travel Window II",
-            "feat: enable Milestone Silent Mode in General options to skip the prompt when binding a stone",
-            "feat: use identified milestones on all six regional maps and keep them available in the navigation tray",
-            "feat: Map View is now the default for characters without a saved view",
-            "fix: separated overlapping travel shortcuts at Thorin's Hall and adjusted map exits in Eriador, Rohan and Gondor",
+            {
+                EN = "major: track all 11 milestone skills per character and see their destinations in the list and pulldown",
+                DE = "major: Für jeden Charakter werden die Ziele aller 11 Markstein-Fertigkeiten in der Textliste und der Pulldown-Liste angezeigt.",
+                FR = "major: Retrouvez les destinations des 11 compétences de jalon de chaque personnage dans la liste et le menu déroulant.",
+                ES = "major: Consulta los destinos de las 11 habilidades de hito de cada personaje en la lista y en el menú desplegable.",
+                RU = "major: В обычном и раскрывающемся списках теперь видны места привязки всех 11 умений путевого камня для каждого персонажа.",
+            },
+            {
+                EN = "feat: open Milestone Bindings with /trav milestones to identify a stone by location, search the catalogue or undo a change",
+                DE = "feat: Mit /trav milestones öffnet Ihr die Marksteinbindungen. Dort könnt Ihr einen Markstein anhand Eures Standorts bestimmen, den Katalog durchsuchen oder eine Änderung rückgängig machen.",
+                FR = "feat: Ouvrez « Jalons de voyage » avec /trav milestones pour identifier un jalon à partir de votre position, parcourir le catalogue ou annuler une modification.",
+                ES = "feat: Abre «Vínculos de hitos» con /trav milestones para identificar un hito por tu ubicación, buscar en el catálogo o deshacer un cambio.",
+                RU = "feat: Введите /trav milestones, чтобы открыть окно «Привязки путевых камней». В нём можно определить камень по своему местоположению, найти его в каталоге или отменить изменение.",
+            },
+            {
+                EN = "feat: learn milestone destinations from English, German and French chat messages after successful travel through Travel Window II",
+                DE = "feat: Nach einer erfolgreichen Reise über Travel Window II erkennt das Plugin Marksteinziele aus englischen, deutschen und französischen Chatmeldungen.",
+                FR = "feat: Après un voyage réussi via Travel Window II, le plugin identifie les destinations des jalons grâce aux messages du canal de discussion en anglais, allemand ou français.",
+                ES = "feat: Tras completar un viaje con Travel Window II, el complemento identifica los destinos de los hitos a partir de los mensajes del chat en inglés, alemán o francés.",
+                RU = "feat: После успешного путешествия через Travel Window II плагин определяет места привязки по сообщениям чата на английском, немецком и французском языках.",
+            },
+            {
+                EN = "feat: enable Milestone Silent Mode in General options to skip the prompt when binding a stone",
+                DE = "feat: Aktiviert unter „Allgemein“ den stillen Modus für Marksteine, um beim Binden eines Marksteins den Dialog zu überspringen.",
+                FR = "feat: Dans « Général », activez le mode silencieux des jalons pour éviter que la fenêtre ne s’ouvre quand vous vous liez à un jalon.",
+                ES = "feat: Activa el modo silencioso de hitos en «General» para omitir el diálogo al vincularte a un hito.",
+                RU = "feat: В разделе «Общие» включите тихий режим путевых камней, чтобы окно не открывалось при привязке к камню.",
+            },
+            {
+                EN = "feat: use identified milestones on all six regional maps and keep them available in the navigation tray",
+                DE = "feat: Erkannte Marksteine könnt Ihr auf allen sechs Regionalkarten und weiterhin in der Navigationsleiste nutzen.",
+                FR = "feat: Utilisez vos jalons identifiés sur les six cartes régionales et dans la barre de navigation.",
+                ES = "feat: Usa los hitos identificados en los seis mapas regionales y en la barra de navegación.",
+                RU = "feat: Опознанные путевые камни доступны на всех шести картах регионов и на панели навигации.",
+            },
+            {
+                EN = "feat: Map View is now the default for characters without a saved view",
+                DE = "feat: Für Charaktere ohne gespeicherte Ansicht ist die Kartenansicht jetzt voreingestellt.",
+                FR = "feat: La carte est désormais la vue par défaut des personnages sans vue enregistrée.",
+                ES = "feat: La vista de mapa es ahora la predeterminada para los personajes sin una vista guardada.",
+                RU = "feat: Для персонажей без сохранённого вида теперь по умолчанию открывается карта.",
+            },
+            {
+                EN = "feat: read in-game release notes in your language starting with v5.0.0",
+                DE = "feat: Ab v5.0.0 könnt Ihr die Versionshinweise im Spiel auf Deutsch lesen.",
+                FR = "feat: À partir de la version v5.0.0, les notes de mise à jour sont disponibles en français dans le jeu.",
+                ES = "feat: A partir de la versión v5.0.0 puedes leer las notas de actualización en español dentro del juego.",
+                RU = "feat: Начиная с версии v5.0.0 описание обновлений можно читать в игре на русском языке.",
+            },
+            {
+                EN = "fix: separated overlapping travel shortcuts at Thorin's Hall and adjusted map exits in Eriador, Rohan and Gondor",
+                DE = "fix: Die Reisesymbole bei Thorins Halle überlappen sich nicht mehr. Die Kartenausgänge in Eriador, Rohan und Gondor wurden angepasst.",
+                FR = "fix: Les raccourcis de voyage du Palais de Thorin ne se chevauchent plus. Les sorties des cartes de l’Eriador, du Rohan et du Gondor ont été ajustées.",
+                ES = "fix: Los accesos directos de viaje en la Mansión de Thorin ya no se superponen. Se han ajustado las salidas de los mapas de Eriador, Rohan y Gondor.",
+                RU = "fix: Значки путешествия к Чертогам Торина больше не перекрывают друг друга. Изменены области перехода на картах Эриадора, Рохана и Гондора.",
+            },
         }
     },
     {

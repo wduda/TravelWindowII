@@ -16,6 +16,15 @@ function ShowUpdateNotification(force)
     end
 end
 
+local function ChangeText(change)
+    if type(change) == "string" then return change end
+
+    local text = SelectLCText(change)
+    -- SelectLCText returns the original table when a translation is missing.
+    if type(text) ~= "string" or not text:find("%S") then return change.EN end
+    return (text:gsub("^(%a+):", LC.updateCategory))
+end
+
 -- Filter and format changelog data for display
 function UpdateNotificationWindow:FormatChangelog(lastVersion, currentVersion)
     if not ChangelogData or #ChangelogData == 0 then
@@ -38,7 +47,7 @@ function UpdateNotificationWindow:FormatChangelog(lastVersion, currentVersion)
             -- Format this version section
             local section = "== " .. entry.version .. " ==\n"
             for _, change in ipairs(entry.changes) do
-                section = section .. "- " .. change .. "\n"
+                section = section .. "- " .. ChangeText(change) .. "\n"
             end
             table.insert(relevantSections, section)
         end
@@ -124,24 +133,24 @@ function UpdateNotificationWindow:Constructor(currentVersion, lastVersion)
     self.textBox = Turbine.UI.Lotro.TextBox()
     self.textBox:SetParent(self)
     self.textBox:SetPosition(10, self.contentTopOffset)
-    self.textBox:SetSize(self.width - 30, self.height - self.contentTopOffset - 85)
+    self.textBox:SetSize(self.width - 30, self.height - self.contentTopOffset - 100)
     self.textBox:SetMultiline(true)
     self.textBox:SetReadOnly(true)
+    self.textBox:SetFont(Turbine.UI.Lotro.Font.Verdana14)
     self.textBox:SetText(changelogText)
-    self.textBox:SetFont(Turbine.UI.Lotro.Font.TrajanPro14)
 
     -- Create vertical scrollbar for the text area
     self.scrollBar = Turbine.UI.Lotro.ScrollBar()
     self.scrollBar:SetOrientation(Turbine.UI.Orientation.Vertical)
     self.scrollBar:SetParent(self)
     self.scrollBar:SetPosition(self.width - 20, self.contentTopOffset)
-    self.scrollBar:SetSize(10, self.height - self.contentTopOffset - 55)
+    self.scrollBar:SetSize(10, self.textBox:GetHeight())
     self.textBox:SetVerticalScrollBar(self.scrollBar)
 
     self.hideCheck = Turbine.UI.Lotro.CheckBox()
     self.hideCheck:SetParent(self)
     self.hideCheck:SetPosition(10, self.height - 90)
-    self.hideCheck:SetWidth(300)
+    self.hideCheck:SetWidth(self.width - 30)
     self.hideCheck:SetText(" " .. LC.hideCheck)
     self.hideCheck:SetChecked(Settings.hideUpdateNotify > 0)
     self.hideCheck:SetTextAlignment(Turbine.UI.ContentAlignment.MiddleLeft)
@@ -150,7 +159,7 @@ function UpdateNotificationWindow:Constructor(currentVersion, lastVersion)
     self.remindButton = Turbine.UI.Lotro.Button()
     self.remindButton:SetParent(self)
     self.remindButton:SetPosition(10, self.height - 45)
-    self.remindButton:SetSize(130, 30)
+    self.remindButton:SetSize(220, 30)
     self.remindButton:SetText(LC.updateRemindLater)
     self.remindButton.Click = function()
         self:SetVisible(false)

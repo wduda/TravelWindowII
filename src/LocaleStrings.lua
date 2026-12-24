@@ -226,8 +226,8 @@ LC_RU.hideOnCombat = "Убрать основное окно во время б�
 LC_EN.showUpdateWindow = "Show update window"
 LC_DE.showUpdateWindow = "Update-Fenster anzeigen"
 LC_FR.showUpdateWindow = "Afficher la fenêtre de mise à jour"
-LC_ES.showUpdateWindow = "Ventana de actualización de mostrar"
-LC_RU.showUpdateWindow = "Окно обновления показа"
+LC_ES.showUpdateWindow = "Mostrar la ventana de actualización"
+LC_RU.showUpdateWindow = "Показать окно обновления"
 
 LC_EN.genericLabel = "Generic Skills"
 LC_DE.genericLabel = "Allgemeine Fertigkeiten"
@@ -671,8 +671,14 @@ LC_RU.minLevel = "Минимальный уровень "
 LC_EN.updateTitle = "Travel Window II Update"
 LC_DE.updateTitle = "Travel Window II-Aktualisierung"
 LC_FR.updateTitle = "Mise à jour de Travel Window II"
-LC_ES.updateTitle = "Travel Window II Update"
-LC_RU.updateTitle = "Travel Window II Обновление"
+LC_ES.updateTitle = "Actualización de Travel Window II"
+LC_RU.updateTitle = "Обновление Travel Window II"
+
+LC_EN.updateCategory = {major = "major:", feat = "feat:", fix = "fix:"}
+LC_DE.updateCategory = {major = "Neu:", feat = "Funktion:", fix = "Korrektur:"}
+LC_FR.updateCategory = {major = "Nouveauté :", feat = "Fonctionnalité :", fix = "Correction :"}
+LC_ES.updateCategory = {major = "Novedad:", feat = "Función:", fix = "Corrección:"}
+LC_RU.updateCategory = {major = "Новое:", feat = "Возможность:", fix = "Исправление:"}
 
 LC_EN.updateClose = "Close"
 LC_DE.updateClose = "Schließen"
