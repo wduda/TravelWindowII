@@ -10,6 +10,19 @@ import "TravelWindowII.src.EuroNormalize"
 
 TravelWindow = class(Turbine.UI.Window)
 
+function ChatLogHandler(sender, args)
+    local message = tostring(args.Message)
+    if args.ChatType == Turbine.ChatType.Advancement then
+        FilterTravelSkills(message)
+    end
+    if TravelInfo.gen then
+        if args.ChatType == Turbine.ChatType.Standard and _G.milestoneManager then
+            _G.milestoneManager:RawLocation(message)
+        end
+        HandleMilestoneChat(message, args.ChatType)
+    end
+end
+
 function TravelWindow:Constructor()
     if Settings.useMinWindow == 1 then
         Turbine.UI.Window.Constructor(self)
@@ -40,14 +53,6 @@ function TravelWindow:Constructor()
         self.hPadding = 60
         self.resizeLabelSize = 20
     end
-
-    ChatLog = Turbine.Chat
-    ChatLogHandler = function(sender, args)
-        if args.ChatType == Turbine.ChatType.Advancement then
-            FilterTravelSkills(tostring(args.Message))
-        end
-    end
-    AddCallback(ChatLog, "Received", ChatLogHandler)
 
     -- configure the main window
     self:SetText(LC.mainTitle)
@@ -115,23 +120,8 @@ function TravelWindow:Constructor()
     self.resizeLabel:SetOpacity(0)
     self.resizeLabel:SetZOrder(100) -- put above the shortcuts; which are set to 90
 
-    -- close button for minimal window mode
-    self.closeButton = Turbine.UI.Label()
-    self.closeButton:SetParent(self.titleLabel)
-    self.closeButton:SetVisible(self.isMinWindow)
-    self.closeButton:SetBackColor(Turbine.UI.Color(0.34,0,0))
-    self.closeButton:SetSize(13, 13)
-
-    self.closeButton.MouseClick = function(_, _)
-        self:SetVisible(false)
-    end
-
-    self.closeButton.MouseEnter = function(_, _)
-        self.closeButton:SetBackColor(Turbine.UI.Color(0.68,0,0))
-    end
-
-    self.closeButton.MouseLeave = function(_, _)
-        self.closeButton:SetBackColor(Turbine.UI.Color(0.34,0,0))
+    if self.isMinWindow then
+        self.closeButton = TravelWindowII.src.utils.CreateMiniCloseButton(self, self.titleLabel)
     end
 
     --[[ Event Handlers ]] --
@@ -387,10 +377,11 @@ function TravelWindow:Constructor()
     self.SizeChanged = function(_, _)
         self.MainPanel:SetSize(self:GetWidth() - self.wPadding, self:GetHeight() - self.hPadding)
         self.titleLabel:SetSize(self:GetWidth(), 20)
-        self.closeButton:SetPosition(self:GetWidth() - 15, 2)
         self.resizeLabel:SetPosition(self:GetWidth() - self.resizeLabel:GetWidth(),
                                      self:GetHeight() - self.resizeLabel:GetHeight())
         if self.isMinWindow then
+            -- The title label may not deliver a separate resize event.
+            self.closeButton:SetPosition(self:GetWidth() - self.closeButton:GetWidth() - 2, 2)
             if self:GetWidth() <= 120 then
                 self.titleLabel:SetText(LC.mainShortTitle)
             else
@@ -567,10 +558,6 @@ function TravelWindow:ReloadLabels()
     self.ListTab:ReloadLabels()
     self.PullTab.pulldown:ReloadLabels()
     _G.options.Panel:ReloadLabels()
-    for i = 1, #TravelShortcuts do
-        local shortcut = TravelShortcuts[i]
-        shortcut.normalizedLabel = shortcut:GetLabel():lower()
-    end
 end
 
 function TravelWindow:UpdateOpacity()
@@ -639,17 +626,17 @@ function FilterTravelSkills(message)
     end
 end
 
--- for debug purposes
+-- Browse native skill IDs with /trav scan.
 function TravelWindow:ManualSkillScan()
     local last = 0
-    skillWindow=Turbine.UI.Lotro.Window()
+    local skillWindow = Turbine.UI.Lotro.Window()
     skillWindow.cols=math.floor((Turbine.UI.Display:GetWidth()-10)/100)
     skillWindow.rows=math.floor((Turbine.UI.Display:GetHeight()-105)/62)
     skillWindow:SetSize(Turbine.UI.Display:GetWidth(),Turbine.UI.Display:GetHeight())
-    skillWindow:SetText("Skill Explorer")
+    skillWindow:SetText(LC.skillExplorer)
     skillWindow.StartCaption=Turbine.UI.Label()
     skillWindow.StartCaption:SetParent(skillWindow)
-    skillWindow.StartCaption:SetText("Start:")
+    skillWindow.StartCaption:SetText(LC.skillStart)
     skillWindow.StartCaption:SetPosition(10,45)
     skillWindow.StartCaption:SetSize(50,20)
     skillWindow.Start=Turbine.UI.Lotro.TextBox()
@@ -661,7 +648,7 @@ function TravelWindow:ManualSkillScan()
     skillWindow.Prev:SetParent(skillWindow)
     skillWindow.Prev:SetSize(100,20)
     skillWindow.Prev:SetPosition(170,45)
-    skillWindow.Prev:SetText("Previous")
+    skillWindow.Prev:SetText(LC.previousPage)
     skillWindow.Prev.Click=function()
         local start=tonumber(skillWindow.Start:GetText())
         if start==nil then start=0 end
@@ -674,7 +661,7 @@ function TravelWindow:ManualSkillScan()
     skillWindow.Show:SetParent(skillWindow)
     skillWindow.Show:SetSize(100,20)
     skillWindow.Show:SetPosition(275,45)
-    skillWindow.Show:SetText("Refresh")
+    skillWindow.Show:SetText(LC.refresh)
     skillWindow.Show.Click=function()
         skillWindow.refresh()
     end
@@ -682,7 +669,7 @@ function TravelWindow:ManualSkillScan()
     skillWindow.Next:SetParent(skillWindow)
     skillWindow.Next:SetSize(100,20)
     skillWindow.Next:SetPosition(380,45)
-    skillWindow.Next:SetText("Next")
+    skillWindow.Next:SetText(LC.nextPage)
     skillWindow.Next.Click=function()
         local start=tonumber(skillWindow.Start:GetText())
         if start==nil then start=0 end

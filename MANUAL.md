@@ -15,9 +15,17 @@ Use the toggle button or type `/trav toggle` to show or hide the window. The com
 | `/trav toggle` | Show or hide the travel window. |
 | `/trav scan` | Open the Skill Explorer to browse native skill IDs. |
 | `/trav update` | Open the update notification. |
-| `/trav milestones` | Open milestone identification and review in builds with the milestone feature. |
+| `/trav milestones` | Open Milestone Bindings to identify or correct a destination. |
+
+### Read the release notes
+
+After an update, the window lists changes since the last version you acknowledged, newest first. Starting with v5.0.0, the notes follow the plugin's language. Older releases and any untranslated entries appear in English.
+
+Choose **Close** to acknowledge the update or **Show Again Later** to see it again the next time the plugin loads. **Hide update notifications** turns off automatic reminders. You can still open the notes with `/trav update`.
 
 ## Choose a view
+
+Characters without a saved view start in **Map View**. To use your account’s preferred view instead, choose **Load Global Defaults** in General options. This also applies your other global settings.
 
 Right-click the window to open its context menu. Choose a view, filter the kinds of travel skills shown, or open the options.
 
@@ -51,14 +59,20 @@ Each sort button reorders the skills once. TWII remembers the resulting order an
 
 ## Milestone Bindings
 
-These instructions require a build that includes the milestone implementation. [Milestone implementation PR](https://github.com/wduda/TravelWindowII/pull/332)
+Open **Milestone Bindings** from the right-click menu or type `/trav milestones`.
 
 Identifying a milestone or learning a more accurate destination name updates its text in place. Both A–Z buttons use an identified milestone's destination name.
+
+### Skip the binding prompt
+
+Under **Options → General**, turn on **Milestone Silent Mode** to bind a stone without opening a window. This setting is off by default. You can still open `/trav milestones` at any time.
+
+Use the skill through Travel Window II. When an English, German or French success message names the destination, the plugin can learn it automatically. Until then, the previous destination stays visible, or the skill stays **Unidentified**. A generic message such as `Return Home 4` leaves the binding unchanged.
 
 ### Identify a newly bound milestone
 
 1. Bind a milestone in the game and stay beside the stone.
-2. With one learned milestone, the comparison opens directly. Click **Use my location**. With several, hover over the icons to check their tooltips, then click the text beside the skill you just bound.
+2. If the prompt does not appear, type `/trav milestones`. With one learned milestone, the comparison opens directly. Click **Use my location**. With several, hover over the icons to check their tooltips, then click the text beside the skill you just bound.
 3. Compare **Current** with **Record**. Check the skill icon's tooltip and choose **Confirm** to save. If the suggestion is wrong or missing, choose **Search catalogue**. Confirming closes the popup opened by a new bind.
 4. Travel using that skill from TWII. When the game reports its destination by name, TWII uses that exact destination text in the list and pulldown.
 
@@ -74,7 +88,7 @@ Choose **Search catalogue** on the comparison page and type a destination or ter
 
 Catalogue labels use the available place name. An indoor entry is marked **Indoors** and can be selected manually. A destination name learned from successful travel takes priority over the catalogue caption.
 
-If a successful-use name exactly identifies another known destination, TWII corrects the used skill's association. A generic message such as `Return Home 4` preserves the known destination and name.
+If a successful-use name exactly identifies another known destination, TWII corrects the used skill's association.
 
 If travel reports only the generic skill name, open the skill's native tooltip to check its destination or use **Search catalogue** to identify it manually. Travel via TWII to let the plugin correct the assignment for that skill. Travel from the game hotbar can also confirm the name of an already assigned destination when the success message uniquely matches the catalogue.
 
@@ -97,7 +111,9 @@ After a manual correction, the window stays open. Use **Undo** to review and rev
 
 ### Language and save messages
 
-Automatic binding and successful-use detection currently recognizes English game messages. Manual identification and UI instructions support English, German, French, Spanish and Russian.
+TWII recognizes binding confirmations and named travel messages in English, German and French. Manual identification and UI instructions support English, German, French, Spanish and Russian.
+
+A newly purchased milestone skill may still need its first binding. If you use an unidentified skill through TWII and the game reports that it has no destination, TWII can show **Unbound** in English, **Ungebunden** in German or **Non lié** in French. It stays in the navigation tray without a map icon. This temporary label clears on the next bind or reload. A missing reply alone leaves the skill unchanged.
 
 If the game cannot confirm completion of the first file load, the window offers an explicit first-use initialization. Use it when creating a new store. Allow an existing store to finish loading before making that choice.
 

@@ -241,12 +241,15 @@ function CreateSettingsConfig()
     AddSettingConfig("gridRows", 0)
     AddSettingConfig("listWidth", 0)
     AddSettingConfig("listRows", 0)
+    AddSettingConfig("milestoneWindowX", -1)
+    AddSettingConfig("milestoneWindowY", -1)
     AddSettingConfig("pullWidth", 0)
     AddSettingConfig("useMinWindow", 0)
     AddSettingConfig("hideOnStart", 0)
     AddSettingConfig("hideOnCombat", 0)
     AddSettingConfig("hideOnTravel", 0)
     AddSettingConfig("pulldownTravel", 0)
+    AddSettingConfig("milestoneSilentMode", 0)
     AddSettingConfig("useZoneNames", 1)
     AddSettingConfig("useSkillNames", 0)
     AddSettingConfig("useTagInListTab", 1)
@@ -257,8 +260,8 @@ function CreateSettingsConfig()
     AddSettingConfig("showButton", 1)
     AddSettingConfig("buttonIconStyle", TravelButtonIconId.DEFAULT)
     AddSettingConfig("buttonSize", TravelButtonSize.SMALL)
-    AddSettingConfig("mode", 2)
-    AddSettingConfig("mapViewRegion", 3)
+    AddSettingConfig("mode", TabId.MAP)
+    AddSettingConfig("mapViewRegion", MapType.ERIADOR)
     AddSettingConfig("mapViewScale", 1)
     AddSettingConfig("showLearnedMapBorders", 0)
     AddSettingConfig("showUnlearnedMapBorders", 1)
@@ -314,6 +317,9 @@ function LoadSettings()
     end
 
     AccountSettingsStrings = SetSettings(AccountSettingsStrings, Turbine.DataScope.Account)
+    -- Older versions wrote Grid to the account even when no view was chosen.
+    -- Start with the built-in mode until this character chooses or loads a view.
+    Settings.mode = SettingsConfig.mode.defValue
     SetSettings(settingsStrings, Turbine.DataScope.Character, importOldSettings)
 end
 

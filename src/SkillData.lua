@@ -23,7 +23,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Guide vers Grand'Cave", label="Grand'Cave", zone="Comté"},
         ES={name="Guiar a Cavada Grande", label="Michel Delving", zone="Shire"},
         RU={name="Путь в Занорье", label="Занорье", zone="Шир"},
-        map={{MapType.ERIADOR, 360, 390}},
+        map={{MapType.ERIADOR, 390, 390}},
         overlap={"0x700062C8", "0x70023262"},
         acquire={{autoLevel=true}},
         minLevel=11,
@@ -49,7 +49,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Guide vers Bree", label="Bree", zlabel="Porte Ouest", zone="Bree"},
         ES={name="Guiar a Bree", label="Bree", zlabel="West Gate", zone="Bree"},
         RU={name="Путь в Бри", label="Бри", zlabel="Западные ворота", zone="Бри"},
-        map={{MapType.ERIADOR, 585, 335}},
+        map={{MapType.ERIADOR, 590, 335}},
         overlap={"0x700062F6", "0x7001BF90"},
         acquire={{autoLevel=true}},
         minLevel=15,
@@ -88,7 +88,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Guide vers les Noues des cygnes", label="Noues des cygnes", detail="Lhan Garan", zone="Noues des cygnes"},
         ES={name="Guiar a la Ciénaga de los Cisnes", label="Swanfleet", detail="Lhan Garan", zone="Swanfleet"},
         RU={name="Путь в Лебедянь", label="Лебедянь", detail="Лхан-Гаран", zone="Лебедянь"},
-        map={{MapType.ERIADOR, 825, 490}},
+        map={{MapType.ERIADOR, 830, 490}},
         overlap={"0x700634A4"},
         acquire={
             {cost={{amount=10, token=LC.token.IRON_COIN_OF_CARDOLAN}},
@@ -108,7 +108,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Guide vers le Cardolan", label="Cardolan", detail="Herne", zone="Cardolan"},
         ES={name="Guiar a Cardolan", label="Cardolan", detail="Herne", zone="Cardolan"},
         RU={name="Путь в Кардолан", label="Кардолан", detail="Хэрне", zone="Кардолан"},
-        map={{MapType.ERIADOR, 560, 495}},
+        map={{MapType.ERIADOR, 590, 500}},
         overlap={"0x700634AE"},
         acquire={
             {cost={{amount=100, token=LC.token.DELVING_WRIT}},
@@ -134,7 +134,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Guide vers Andrath", label="Andrath", zone="Cardolan"},
         ES={name="Guiar a Andrath", label="Andrath", zone="Cardolan"},
         RU={name="Путь в Андрат", label="Андрат", zone="Кардолан"},
-        map={{MapType.ERIADOR, 580, 465}},
+        map={{MapType.ERIADOR, 615, 465}},
         overlap={"0x7006323D"},
         acquire={
             {cost={{amount=100, token=LC.token.DELVING_WRIT}},
@@ -241,7 +241,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Guide vers Tornhad", label="Tornhad", zone="L'Angle de Mitheithel"},
         ES={name="Guiar a Tornhad", label="Tornhad", zone="Angle of Mitheithel"},
         RU={name="Путь в Торнхад", label="Торнхад", zone="Митейтельская стрелка"},
-        map={{MapType.ERIADOR, 775, 435}},
+        map={{MapType.ERIADOR, 775, 450}},
         overlap={"0x70060EA8"},
         acquire={
             {cost={{amount=15, token=LC.token.MARK_OF_ANGLE}},
@@ -261,7 +261,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Guide vers Fondcombe", label="Fondcombe", zone="Trouée des Trolls"},
         ES={name="Guiar a Rivendel", label="Rivendell", zone="Trollshaws"},
         RU={name="Путь в Ривенделл", label="Ривенделл", zone="Троллистая пуща"},
-        map={{MapType.ERIADOR, 865, 410}},
+        map={{MapType.ERIADOR, 870, 410}},
         overlap={"0x7000631F", "0x70023263"},
         acquire={{autoLevel=true}},
         minLevel=44,
@@ -456,7 +456,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Guide vers Caras Galadhon", label="Caras Galadhon", zone="Lothlórien"},
         ES={name="Guía a Caras Galadhon", label="Caras Galadhon", zone="Lothlórien"},
         RU={name="Путь в Карас Галадон", label="Карас Галадон", zone="Лотлориэн"},
-        map={{MapType.RHOVANION, 120, 660}},
+        map={{MapType.RHOVANION, 115, 660}},
         overlap={"0x70048C8C"},
         acquire={
             {cost={{amount=20, token=LC.token.LOTHLORIEN_SILVER_BRANCH}},
@@ -526,7 +526,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Guide pour Galtrev", label="Galtrev", zone="Pays de Dun"},
         ES={name="Guiar a Galtrev", label="Galtrev", zone="Dunland"},
         RU={name="Путь в Галтрев", label="Галтрев", zone="Дунланд"},
-        map={{MapType.ERIADOR, 810, 715}},
+        map={{MapType.ERIADOR, 815, 715}},
         overlap={"0x7002C647"},
         acquire={
             {cost={{amount=176, token=LC.token.SILVER}},
@@ -626,7 +626,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Guide vers le Gouffre de Helm", label="Gouffre de Helm", zone="Rohan de l'Ouest"},
         ES={name="Guía al Abismo de Helm", label="Helm's Deep", zone="West Rohan"},
         RU={name="Путь в Хельмову Падь", label="Хельмова Падь", zone="Западный Рохан"},
-        map={{MapType.ROHAN, 275, 565}},
+        map={{MapType.ROHAN, 280, 565}},
         overlap={"0x7003DC82"},
         acquire={
             {cost={{amount=125, token=LC.token.WESTEMNET_IRON_COIN}},
@@ -686,7 +686,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Guide vers Minas Tirith", label="Minas Tirith", zone="Ancien Anórien"},
         ES={name="Guía a Minas Tirith", label="Minas Tirith", zone="Old Anórien"},
         RU={name="Путь в Минас Тирит", label="Минас Тирит", zone="Старый Анориен"},
-        map={{MapType.GONDOR, 670, 345}},
+        map={{MapType.GONDOR, 665, 345}},
         overlap={"0x7004497E"},
         acquire={
             {cost={{amount=30, token=LC.token.MINAS_TIRITH_SILVER_PIECE}},
@@ -732,7 +732,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Guide de Minas Tirith après la bataille", label="Minas Tirith après la bataille", zone="Anórien"},
         ES={name="Guía a Minas Tirith después de la batalla", label="Minas Tirith after battle", zone="Anórien"},
         RU={name="Путь в Минас Тирит (после битвы)", label="Минас Тирит (после битвы)", zone="Анориен"},
-        map={{MapType.GONDOR, 670, 375}},
+        map={{MapType.GONDOR, 665, 380}},
         overlap={"0x70046CC0"},
         acquire={
             {cost={{amount=10, token=LC.token.MINAS_TIRITH_SILVER_PIECE}},
@@ -752,7 +752,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Guide vers Osgiliath après la bataille", label="Osgiliath après la bataille", zone="Anórien"},
         ES={name="Guía a Osgiliath después de la batalla", label="Osgiliath after-battle", zone="Anórien"},
         RU={name="Путь в Осгилиат (после битвы)", label="Осгилиат (после битвы)", zone="Анориен"},
-        map={{MapType.GONDOR, 875, 385}, {MapType.MORDOR, 70, 365}},
+        map={{MapType.GONDOR, 880, 380}, {MapType.MORDOR, 70, 365}},
         overlap={"0x7004707D"},
         acquire={
             {cost={{amount=20, token=LC.token.HOST_OF_WEST_SILVER_PIECE}},
@@ -924,7 +924,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Guide pour Beorninghus", label="Beorninghus", zone="Val d'Anduin"},
         ES={name="Guiar a Beorninghús", label="Beorninghús", zone="Vales of Anduin"},
         RU={name="Путь в Беорнингус", label="Беорнингус", zone="Долина Андуина"},
-        map={{MapType.RHOVANION, 390, 300}},
+        map={{MapType.RHOVANION, 395, 300}},
         overlap={"0x70041A22", "0x70052F12"},
         acquire={
             {cost={{amount=20, token=LC.token.VALES_BEORNING_TOKEN}},
@@ -1016,7 +1016,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Guide vers Annâk-khurfu", label="Annâk-khurfu", zone="Elderslade"},
         ES={name="Guiar a Annâk-khurfu", label="Annâk-khurfu", zone="Elderslade"},
         RU={name="Путь в Аннак-Курфу", label="Аннак-Курфу", zone="Долина предков"},
-        map={{MapType.RHOVANION, 330, 90}},
+        map={{MapType.RHOVANION, 335, 90}},
         overlap={"0x7005856F"},
         acquire={
             {cost={{amount=25, token=LC.token.COPPER_COIN_OF_GUNDABAD}},
@@ -1062,7 +1062,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Guide vers Azanulbizar", label="Azanulbizar", detail="Amdân", zone="Azanulbizar"},
         ES={name="Guiar a Azanulbizar", label="Azanulbizar", detail="Amdân", zone="Azanulbizar"},
         RU={name="Путь в Азанулбизар", label="Азанулбизар", detail="Амдан", zone="Азанулбизар"},
-        map={{MapType.RHOVANION, 210, 555}},
+        map={{MapType.RHOVANION, 215, 555}},
         overlap={"0x7005AA92"},
         acquire={
             {cost={{amount=7, token=LC.token.ZAKAF_BESHEK}},
@@ -1102,7 +1102,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Guide vers Leitstath", label="Leitstath", zone="Gundabad"},
         ES={name="Guiar a Leitstáth", label="Leitstáth", zone="Gundabad"},
         RU={name="Путь в Лейтстат", label="Лейтстат", zone="Гундабад"},
-        map={{MapType.RHOVANION, 270, 65}},
+        map={{MapType.RHOVANION, 275, 60}},
         overlap={"0x7005D484"},
         acquire={
             {cost={{amount=20, token=LC.token.SILVER_COIN_OF_GUNDABAD}},
@@ -1122,7 +1122,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Guide vers Carn Dûm", label="Carn Dûm", zone="Angmar"},
         ES={name="Guiar a Carn Dûm", label="Carn Dûm", zone="Angmar"},
         RU={name="Путь в Карн-Дум", label="Карн-Дум", zone="Ангмар"},
-        map={{MapType.ERIADOR, 735, 100}},
+        map={{MapType.ERIADOR, 735, 130}},
         overlap={"0x70064ACA"},
         acquire={
             {cost={{amount=30, token=LC.token.SARSKILLIN}},
@@ -1227,7 +1227,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Guide vers Jax Phanâl", label="Jax Phanâl", zone="Umbar"},
         ES={name="Guiar a Jax Phanâl", label="Jax Phanâl", zone="Umbar"},
         RU={name="Путь в Джакс-Фанал", label="Джакс-Фанал", zone="Умбар"},
-        map={{MapType.HARADWAITH, 305, 315}},
+        map={{MapType.HARADWAITH, 300, 315}},
         overlap={"0x70068701"},
         acquire={
             {cost={{amount=10, token=LC.token.UMBARI_TAM}},
@@ -1292,7 +1292,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Guide vers la taverne de l'Aigle sanglant", label="Taverne de l'Aigle sanglant", zone="Umbar"},
         ES={name="Guiar a la Taberna del Águila Sangrienta", label="Bloody Eagle Tavern", zone="Umbar"},
         RU={name="Путь в таверну 'Кровавый орёл'", label="Таверна Кровавый Орёл", zone="Умбар"},
-        map={{MapType.HARADWAITH, 475, 400}},
+        map={{MapType.HARADWAITH, 475, 405}},
         overlap={"0x700697F2"},
         acquire={
             {cost={{amount=10, token=LC.token.EAGLE_BIT}},
@@ -1381,7 +1381,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Guide vers Urmâkh", label="Urmâkh", zone="Ikorbân"},
         ES={name="Guiar a Urmâkh", label="Urmâkh", zone="Ikorbân"},
         RU={name="Путь в Урмах", label="Urmâkh", zone="Ikorbân"},
-        map={{MapType.HARADWAITH, 640, 410}},
+        map={{MapType.HARADWAITH, 635, 410}},
         overlap={"0x7006C3B0"},
         acquire={
             {cost={{amount=10, token=LC.token.SHAGANI_GHIN}},
@@ -1401,7 +1401,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Guide vers Maurûsh", label="Maurûsh", zone="Ikorbân"},
         ES={name="Guiar a Maurûsh", label="Maurûsh", zone="Ikorbân"},
         RU={name="Путь в Мауруш", label="Maurûsh", zone="Ikorbân"},
-        map={{MapType.HARADWAITH, 640, 350}},
+        map={{MapType.HARADWAITH, 635, 350}},
         overlap={"0x7006C3BC"},
         acquire={
             {cost={{amount=10, token=LC.token.SHAGANI_GHIN}},
@@ -1441,7 +1441,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Guide vers Dun Shûma", label="Dun Shûma", zone="Ikorbân"},
         ES={name="Guiar a Dun Shûma", label="Dun Shûma", zone="Ikorbân"},
         RU={name="Путь в Дун-Шуму", label="Dun Shûma", zone="Ikorbân"},
-        map={{MapType.HARADWAITH, 620, 445}},
+        map={{MapType.HARADWAITH, 620, 450}},
         overlap={"0x7006FD4B"},
         acquire={
             {cost={{amount=10, token=LC.token.HAMATI_URGUL}},
@@ -1461,7 +1461,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Guide vers Sul Madash", label="Sul Madásh", zone="Harad"},
         ES={name="Guiar a Sul Madásh", label="Sul Madásh", zone="Harad"},
         RU={name="Путь в Сул-Мадаш", label="Sul Madásh", zone="Harad"},
-        map={{MapType.HARADWAITH, 810, 470}},
+        map={{MapType.HARADWAITH, 815, 470}},
         overlap={"0x70070715"},
         acquire={
             {cost={{amount=10, token=LC.token.MUR_GHALA_SARZ}},
@@ -1719,7 +1719,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Rassemblement aux Noues des cygnes", label="Noues des cygnes", detail="Lhan Garan", zone="Noues des cygnes"},
         ES={name="Reunión en la Ciénaga de los Cisnes", label="Swanfleet", detail="Lhan Garan", zone="Swanfleet"},
         RU={name="Сбор в Лебедяни", label="Лебедянь", detail="Лхан-Гаран", zone="Лебедянь"},
-        map={{MapType.ERIADOR, 825, 490}},
+        map={{MapType.ERIADOR, 830, 490}},
         overlap={"0x700634A4"},
         acquire={
             {cost={{amount=10, token=LC.token.IRON_COIN_OF_CARDOLAN}},
@@ -1739,7 +1739,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Rassemblement au Cardolan", label="Cardolan", detail="Herne", zone="Cardolan"},
         ES={name="Reunión en Cardolan", label="Cardolan", detail="Herne", zone="Cardolan"},
         RU={name="Сбор в Кардолане", label="Кардолан", detail="Хэрне", zone="Кардолан"},
-        map={{MapType.ERIADOR, 560, 495}},
+        map={{MapType.ERIADOR, 590, 500}},
         overlap={"0x700634AE"},
         acquire={
             {cost={{amount=100, token=LC.token.DELVING_WRIT}},
@@ -1765,7 +1765,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Rassemblement à Andrath", label="Andrath", zone="Cardolan"},
         ES={name="Reunión en Andrath", label="Andrath", zone="Cardolan"},
         RU={name="Сбор в Андрате", label="Андрат", zone="Кардолан"},
-        map={{MapType.ERIADOR, 580, 465}},
+        map={{MapType.ERIADOR, 615, 465}},
         overlap={"0x7006323D"},
         acquire={
             {cost={{amount=100, token=LC.token.DELVING_WRIT}},
@@ -1848,7 +1848,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Retour à Tornhad", label="Tornhad", zone="L'Angle de Mitheithel"},
         ES={name="Reunión en Tornhad", label="Tornhad", zone="Angle of Mitheithel"},
         RU={name="Сбор в Торнхаде", label="Торнхад", zone="Митейтельская стрелка"},
-        map={{MapType.ERIADOR, 775, 435}},
+        map={{MapType.ERIADOR, 775, 450}},
         overlap={"0x70060EA8"},
         acquire={
             {cost={{amount=15, token=LC.token.MARK_OF_ANGLE}},
@@ -1868,7 +1868,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Rassemblement : Fondcombe", label="Fondcombe", zone="Trouée des Trolls"},
         ES={name="Acantonarse en Rivendel", label="Rivendell", zone="Trollshaws"},
         RU={name="Сбор в Ривенделле", label="Ривенделл", zone="Троллистая пуща"},
-        map={{MapType.ERIADOR, 865, 410}},
+        map={{MapType.ERIADOR, 870, 410}},
         overlap={"0x7000631F", "0x70023263"},
         acquire={{autoLevel=true}},
         minLevel=44,
@@ -1985,7 +1985,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Rassemblement : Caras Galadhon", label="Caras Galadhon", zone="Lothlórien"},
         ES={name="Acantonarse en Caras Galadhon", label="Caras Galadhon", zone="Lothlórien"},
         RU={name="Сбор в Карас Галадоне", label="Карас Галадон", zone="Лотлориэн"},
-        map={{MapType.RHOVANION, 120, 660}},
+        map={{MapType.RHOVANION, 115, 660}},
         overlap={"0x70048C8C"},
         acquire={
             {cost={{amount=20, token=LC.token.LOTHLORIEN_SILVER_BRANCH}},
@@ -2055,7 +2055,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Rassemblement : Galtrev", label="Galtrev", zone="Pays de Dun"},
         ES={name="Acantonarse en Galtrev", label="Galtrev", zone="Dunland"},
         RU={name="Сбор в Галтреве", label="Галтрев", zone="Дунланд"},
-        map={{MapType.ERIADOR, 810, 715}},
+        map={{MapType.ERIADOR, 815, 715}},
         overlap={"0x7002C647"},
         acquire={
             {cost={{amount=176, token=LC.token.SILVER}},
@@ -2155,7 +2155,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Rassemblement : Gouffre de Helm", label="Gouffre de Helm", zone="Rohan de l'Ouest"},
         ES={name="Acantonarse en el Abismo de Helm", label="Helm's Deep", zone="West Rohan"},
         RU={name="Сбор в Хельмовой Пади", label="Хельмова Падь", zone="Западный Рохан"},
-        map={{MapType.ROHAN, 275, 565}},
+        map={{MapType.ROHAN, 280, 565}},
         overlap={"0x7003DC82"},
         acquire={
             {cost={{amount=125, token=LC.token.WESTEMNET_IRON_COIN}},
@@ -2215,7 +2215,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Rassemblement : Minas Tirith", label="Minas Tirith", zone="Ancien Anórien"},
         ES={name="Acantonarse en Minas Tirith", label="Minas Tirith", zone="Old Anórien"},
         RU={name="Сбор в Минас Тирите", label="Минас Тирит", zone="Старый Анориен"},
-        map={{MapType.GONDOR, 670, 345}},
+        map={{MapType.GONDOR, 665, 345}},
         overlap={"0x7004497E"},
         acquire={
             {cost={{amount=30, token=LC.token.MINAS_TIRITH_SILVER_PIECE}},
@@ -2261,7 +2261,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Rassemblement : Minas Tirith après la bataille", label="Minas Tirith après la bataille", zone="Anórien"},
         ES={name="Acantonarse en Minas Tirith después de la batalla", label="Minas Tirith after battle", zone="Anórien"},
         RU={name="Сбор в Минас Тирите (после битвы)", label="Минас Тирит (после битвы)", zone="Анориен"},
-        map={{MapType.GONDOR, 670, 375}},
+        map={{MapType.GONDOR, 665, 380}},
         overlap={"0x70046CC0"},
         acquire={
             {cost={{amount=10, token=LC.token.MINAS_TIRITH_SILVER_PIECE}},
@@ -2281,7 +2281,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Rassemblement : Osgiliath après la bataille", label="Osgiliath après la bataille", zone="Anórien"},
         ES={name="Acantonarse en Osgiliath después de la batalla", label="Osgiliath after-battle", zone="Anórien"},
         RU={name="Сбор в Осгилиате (после битвы)", label="Осгилиат (после битвы)", zone="Анориен"},
-        map={{MapType.GONDOR, 875, 385}, {MapType.MORDOR, 70, 365}},
+        map={{MapType.GONDOR, 880, 380}, {MapType.MORDOR, 70, 365}},
         overlap={"0x7004707D"},
         acquire={
             {cost={{amount=20, token=LC.token.HOST_OF_WEST_SILVER_PIECE}},
@@ -2453,7 +2453,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Rassemblement : Beorninghus", label="Beorninghus", zone="Val d'Anduin"},
         ES={name="Acantonarse en Beorninghús", label="Beorninghús", zone="Vales of Anduin"},
         RU={name="Сбор в Беорнингусе", label="Беорнингус", zone="Долина Андуина"},
-        map={{MapType.RHOVANION, 390, 300}},
+        map={{MapType.RHOVANION, 395, 300}},
         overlap={"0x70041A22", "0x70052F12"},
         acquire={
             {cost={{amount=20, token=LC.token.VALES_BEORNING_TOKEN}},
@@ -2545,7 +2545,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Rassemblement : Annâk-khurfu", label="Annâk-khurfu", zone="Elderslade"},
         ES={name="Acantonarse en Annâk-khurfu", label="Annâk-khurfu", zone="Elderslade"},
         RU={name="Сбор в Аннак-Курфу", label="Аннак-Курфу", zone="Долина предков"},
-        map={{MapType.RHOVANION, 330, 90}},
+        map={{MapType.RHOVANION, 335, 90}},
         overlap={"0x7005856F"},
         acquire={
             {cost={{amount=25, token=LC.token.COPPER_COIN_OF_GUNDABAD}},
@@ -2591,7 +2591,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Rassemblement : Azanulbizar", label="Azanulbizar", detail="Amdân", zone="Azanulbizar"},
         ES={name="Acantonarse en Azanulbizar", label="Azanulbizar", detail="Amdân", zone="Azanulbizar"},
         RU={name="Сбор в Азанулбизаре", label="Азанулбизар", detail="Амдан", zone="Азанулбизар"},
-        map={{MapType.RHOVANION, 210, 555}},
+        map={{MapType.RHOVANION, 215, 555}},
         overlap={"0x7005AA92"},
         acquire={
             {cost={{amount=7, token=LC.token.ZAKAF_BESHEK}},
@@ -2631,7 +2631,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Rassemblement : Leitstath", label="Leitstath", zone="Gundabad"},
         ES={name="Reunión en Leitstáth", label="Leitstáth", zone="Gundabad"},
         RU={name="Сбор в Лейтстате", label="Лейтстат", zone="Гундабад"},
-        map={{MapType.RHOVANION, 270, 65}},
+        map={{MapType.RHOVANION, 275, 60}},
         overlap={"0x7005D484"},
         acquire={
             {cost={{amount=20, token=LC.token.SILVER_COIN_OF_GUNDABAD}},
@@ -2651,7 +2651,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Rassemblement : Carn Dûm", label="Carn Dûm", zone="Angmar"},
         ES={name="Reunión en Carn Dûm", label="Carn Dûm", zone="Angmar"},
         RU={name="Сбор в Карн-Думе", label="Карн-Дум", zone="Ангмар"},
-        map={{MapType.ERIADOR, 735, 100}},
+        map={{MapType.ERIADOR, 735, 130}},
         overlap={"0x70064ACA"},
         acquire={
             {cost={{amount=30, token=LC.token.SARSKILLIN}},
@@ -2756,7 +2756,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Rassemblement à Jax Phanâl", label="Jax Phanâl", zone="Umbar"},
         ES={name="Reunión en Jax Phanâl", label="Jax Phanâl", zone="Umbar"},
         RU={name="Сбор в Джакс-Фанале", label="Джакс-Фанал", zone="Умбар"},
-        map={{MapType.HARADWAITH, 305, 315}},
+        map={{MapType.HARADWAITH, 300, 315}},
         overlap={"0x70068701"},
         acquire={
             {cost={{amount=10, token=LC.token.UMBARI_TAM}},
@@ -2821,7 +2821,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Rassemblement à la taverne de l'Aigle sanglant", label="Taverne de l'Aigle sanglant", zone="Umbar"},
         ES={name="Reunión en la Taberna del Águila Sangrienta", label="Bloody Eagle Tavern", zone="Umbar"},
         RU={name="Сбор в таверне 'Кровавый орёл'", label="Таверна Кровавый Орёл", zone="Умбар"},
-        map={{MapType.HARADWAITH, 475, 400}},
+        map={{MapType.HARADWAITH, 475, 405}},
         overlap={"0x700697F2"},
         acquire={
             {cost={{amount=10, token=LC.token.EAGLE_BIT}},
@@ -2910,7 +2910,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Rassemblement à Urmâkh", label="Urmâkh", zone="Ikorbân"},
         ES={name="Reunión en Urmâkh", label="Urmâkh", zone="Ikorbân"},
         RU={name="Сбор в Урмахе", label="Urmâkh", zone="Ikorbân"},
-        map={{MapType.HARADWAITH, 640, 410}},
+        map={{MapType.HARADWAITH, 635, 410}},
         overlap={"0x7006C3B0"},
         acquire={
             {cost={{amount=10, token=LC.token.SHAGANI_GHIN}},
@@ -2930,7 +2930,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Rassemblement à Maurûsh", label="Maurûsh", zone="Ikorbân"},
         ES={name="Reunión en Maurûsh", label="Maurûsh", zone="Ikorbân"},
         RU={name="Сбор в Мауруше", label="Maurûsh", zone="Ikorbân"},
-        map={{MapType.HARADWAITH, 640, 350}},
+        map={{MapType.HARADWAITH, 635, 350}},
         overlap={"0x7006C3BC"},
         acquire={
             {cost={{amount=10, token=LC.token.SHAGANI_GHIN}},
@@ -2970,7 +2970,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Rassemblement à Dun Shûma", label="Dun Shûma", zone="Ikorbân"},
         ES={name="Reunión en Dun Shûma", label="Dun Shûma", zone="Ikorbân"},
         RU={name="Сбор в Дун-Шуме", label="Dun Shûma", zone="Ikorbân"},
-        map={{MapType.HARADWAITH, 620, 445}},
+        map={{MapType.HARADWAITH, 620, 450}},
         overlap={"0x7006FD4B"},
         acquire={
             {cost={{amount=10, token=LC.token.HAMATI_URGUL}},
@@ -3042,7 +3042,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Rassemblement à Sul Madash", label="Sul Madásh", zone="Harad"},
         ES={name="Reunión en Sul Madásh", label="Sul Madásh", zone="Harad"},
         RU={name="Сбор в Сул-Мадаше", label="Sul Madásh", zone="Harad"},
-        map={{MapType.HARADWAITH, 810, 470}},
+        map={{MapType.HARADWAITH, 815, 470}},
         overlap={"0x70070715"},
         acquire={
             {cost={{amount=10, token=LC.token.MUR_GHALA_SARZ}},
@@ -3246,7 +3246,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Naviguer vers Tharbad", label="Tharbad", zone="Noues des cygnes"},
         ES={name="Navegar a Tharbad", label="Tharbad", zone="Swanfleet"},
         RU={name="Отплытие в Тарбад", label="Тарбад", zone="Лебедянь"},
-        map={{MapType.ERIADOR, 650, 525}},
+        map={{MapType.ERIADOR, 640, 535}},
         acquire={{autoLevel=true}},
         minLevel=7,
         level=5
@@ -3258,7 +3258,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Naviguer vers Tinnudir", label="Tinnudir", zone="Evendim"},
         ES={name="Navegar a Tinnudir", label="Tinnudir", zone="Evendim"},
         RU={name="Отплытие на Тиннудир", label="Тиннудир", zone="Эвендим"},
-        map={{MapType.ERIADOR, 420, 250}},
+        map={{MapType.ERIADOR, 490, 235}},
         acquire={{autoLevel=true}},
         minLevel=35,
         level=30
@@ -3309,7 +3309,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Naviguer vers la Lothlorien", label="Lothlórien", detail="Egladil", zone="Lothlórien"},
         ES={name="Navegar a Lothlórien", label="Lothlórien", detail="Egladil", zone="Lothlórien"},
         RU={name="Отплытие в Лотлориэн", label="Лотлориэн", detail="Эгладил", zone="Лотлориэн"},
-        map={{MapType.RHOVANION, 245, 670}},
+        map={{MapType.RHOVANION, 240, 670}},
         overlap={"0x70048C8C"},
         acquire={{autoLevel=true}},
         minLevel=60,
@@ -3401,7 +3401,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Naviguer vers Osgiliath après la bataille", label="Osgiliath après la bataille", zone="Anórien"},
         ES={name="Navegar a Osgiliath después de la batalla", label="Osgiliath after-battle", zone="Anórien"},
         RU={name="Отплытие в Осгилиат (после битвы)", label="Осгилиат (после битвы)", zone="Анориен"},
-        map={{MapType.GONDOR, 875, 385}, {MapType.MORDOR, 70, 365}},
+        map={{MapType.GONDOR, 880, 380}, {MapType.MORDOR, 70, 365}},
         overlap={"0x7004707D"},
         acquire={
             {cost={{amount=20, token=LC.token.HOST_OF_WEST_SILVER_PIECE}},
@@ -3473,7 +3473,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Naviguer vers Dol Amroth (Gondor royal)", label="Dol Amroth royal", zlabel="Dol Amroth", zone="Gondor royal"},
         ES={name="Navegar a Dol Amroth, Gondor del Rey", label="King's Dol Amroth", zlabel="Dol Amroth", zone="King's Gondor"},
         RU={name="Отплытие в Дол Амрот, Королевский Гондор", label="Королевский Дол Амрот", zlabel="Дол Амрот", zone="Королевский Гондор"},
-        map={{MapType.GONDOR, 210, 485},{MapType.HARADWAITH, 385, 70}},
+        map={{MapType.GONDOR, 210, 485},{MapType.HARADWAITH, 325, 70}},
         overlap={"0x70068700"},
         acquire={
             {cost={{amount=10, token=LC.token.MARK_OF_RENEWAL}},
@@ -3533,7 +3533,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Naviguer vers Jax Phanâl", label="Jax Phanâl", zone="Umbar"},
         ES={name="Navegar a Jax Phanâl", label="Jax Phanâl", zone="Umbar"},
         RU={name="Отплытие в Джакс-Фанал", label="Джакс-Фанал", zone="Умбар"},
-        map={{MapType.HARADWAITH, 305, 315}},
+        map={{MapType.HARADWAITH, 300, 315}},
         overlap={"0x70068701"},
         acquire={
             {cost={{amount=10, token=LC.token.UMBARI_TAM}},
@@ -3619,7 +3619,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Naviguer vers Urmâkh", label="Urmâkh", zone="Ikorbân"},
         ES={name="Navegar a Urmâkh", label="Urmâkh", zone="Ikorbân"},
         RU={name="Отплытие в Урмах", label="Urmâkh", zone="Ikorbân"},
-        map={{MapType.HARADWAITH, 640, 410}},
+        map={{MapType.HARADWAITH, 635, 410}},
         overlap={"0x7006C3B0"},
         acquire={
             {cost={{amount=10, token=LC.token.SHAGANI_GHIN}},
@@ -3639,7 +3639,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Naviguer vers Maurûsh", label="Maurûsh", zone="Ikorbân"},
         ES={name="Navegar a Maurûsh", label="Maurûsh", zone="Ikorbân"},
         RU={name="Отплытие в Мауруш", label="Maurûsh", zone="Ikorbân"},
-        map={{MapType.HARADWAITH, 640, 350}},
+        map={{MapType.HARADWAITH, 635, 350}},
         overlap={"0x7006C3BC"},
         acquire={
             {cost={{amount=10, token=LC.token.SHAGANI_GHIN}},
@@ -3731,7 +3731,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Naviguez vers Sul Madash", label="Sul Madásh", zone="Harad"},
         ES={name="Navegar a Sul Madásh", label="Sul Madásh", zone="Harad"},
         RU={name="Отплытие в Сул-Мадаш", label="Sul Madásh", zone="Harad"},
-        map={{MapType.HARADWAITH, 810, 470}},
+        map={{MapType.HARADWAITH, 815, 470}},
         overlap={"0x70070715"},
         acquire={
             {cost={{amount=10, token=LC.token.MUR_GHALA_SARZ}},
@@ -3860,7 +3860,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Retour à Bree", desc=[[Permet de retourner rapidement à Bree. Cette compétence peut être facilement interrompue.]], label="Bree", zlabel="Porte Ouest", zone="Bree"},
         ES={name="Volver a Bree", desc=[[Esto te permite volver rápidamente a Bree. Esta habilidad puede interrumpirse con facilidad.]], label="Bree", zlabel="West Gate", zone="Bree"},
         RU={name="Возвращение в Бри", desc=[[Быстрое возвращение в Бри. Применение легко прервать.]], label="Бри", zlabel="Западные ворота", zone="Бри"},
-        map={{MapType.ERIADOR, 525, 335}},
+        map={{MapType.ERIADOR, 520, 340}},
         acquire={
             {
                 EN={deed="Enmity of the Wargs II"},
@@ -3879,7 +3879,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Retournez dans la Comté", label="Grand'Cave", zone="Comté"},
         ES={name="Volver a la Comarca", label="Michel Delving", zone="Shire"},
         RU={name="Возвращение в Шир", label="Занорье", zone="Шир"},
-        map={{MapType.ERIADOR, 405, 440}},
+        map={{MapType.ERIADOR, 435, 440}},
         acquire={
             {
                 EN={deed="Enmity of the Spiders II"},
@@ -3898,7 +3898,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Retour : Porte de Thorin", desc=[[Ceci vous permet de retourner rapidement à la Porte de Thorin. Cette compétence peut être facilement interrompue.]], label="Porte de Thorin", zone="Ered Luin"},
         ES={name="Volver a la Puerta de Thorin", desc=[[Esto te permite volver rápidamente a la Puerta de Thorin. Esta habilidad se puede interrumpir fácilmente.]], label="Thorin's Gate", zone="Ered Luin"},
         RU={name="Возвращение к Вратам Торина", desc=[[Это умение позволяет вам быстро перенестись к Вратам Торина. Применение умения легко прервать.]], label="Врата Торина", zone="Эред Луин"},
-        map={{MapType.ERIADOR, 310, 270}},
+        map={{MapType.ERIADOR, 345, 270}},
         acquire={
             {
                 EN={deed="Enmity of the Goblins II"},
@@ -3917,7 +3917,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Retour à Fondcombe", desc=[[Ceci vous permet de retourner rapidement à Fondcombe. Cette compétence peut être facilement interrompue.]], label="Fondcombe", zone="Trouée des Trolls"},
         ES={name="Volver a Rivendel", desc=[[Esto te permite volver rápidamente a Rivendel. Esta habilidad se puede interrumpir fácilmente.]], label="Rivendell", zone="Trollshaws"},
         RU={name="Возвращение в Ривенделл", desc=[[Это умение позволяет вам быстро перенестись в Ривенделл. Применение умения легко прервать.]], label="Ривенделл", zone="Троллистая пуща"},
-        map={{MapType.ERIADOR, 900, 375}},
+        map={{MapType.ERIADOR, 905, 380}},
         acquire={
             {
                 EN={deed="Enmity of the Orcs II"},
@@ -3955,7 +3955,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Voyage vers Caras Galadhon, en Lothlórien", label="Caras Galadhon", zone="Lothlórien"},
         ES={name="Viaje a Caras Galadhon en Lothlórien", label="Caras Galadhon", zone="Lothlórien"},
         RU={name="Путешествие в Карас Галадон, что в Лотлориэне", label="Карас Галадон", zone="Лотлориэн"},
-        map={{MapType.RHOVANION, 120, 690}},
+        map={{MapType.RHOVANION, 150, 665}},
         acquire={
             {
                 EN={deed="Enmity of the Orcs II"},
@@ -3974,7 +3974,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Aller au Palais de Thorin", label="Palais de Thorin", zone="Ered Luin"},
         ES={name="Ir a la Mansión de Thorin", label="Thorin's Hall", zone="Ered Luin"},
         RU={name="Путешествие в Чертоги Торина", label="Чертоги Торина", zone="Эред Луин"},
-        map={{MapType.ERIADOR, 345, 310}},
+        map={{MapType.ERIADOR, 345, 270}},
         acquire={
             {
                 EN={deed="Enmity of the Cultists III"},
@@ -4007,6 +4007,7 @@ function TravelDictionary:CreateDictionaries()
     -- add the gen skills
     self.gen:AddSkill({
         id="0x700256BA",
+        milestoneSlot=1,
         EN={name="Return Home", desc=[[Return to bound milestone:]]},
         DE={name="Zum 1. Heim zurückkehren", desc=[[Zu einem gebundenen Markstein zurückkehren:]], label="1. Markstein"},
         FR={name="Retour à la maison", desc=[[Retour à un point de repère lié :]], label="Point de repère 1"},
@@ -4024,6 +4025,7 @@ function TravelDictionary:CreateDictionaries()
     })
     self.gen:AddSkill({
         id="0x70025792",
+        milestoneSlot=2,
         EN={name="Return Home 2"},
         DE={name="Zum 2. Heim zurückkehren", label="2. Markstein"},
         FR={name="Retour à la maison 2", label="Point de repère 2"},
@@ -4042,6 +4044,7 @@ function TravelDictionary:CreateDictionaries()
     })
     self.gen:AddSkill({
         id="0x70025793",
+        milestoneSlot=3,
         EN={name="Return Home 3"},
         DE={name="Zum 3. Heim zurückkehren", label="3. Markstein"},
         FR={name="Retour à la maison 3", label="Point de repère 3"},
@@ -4053,6 +4056,7 @@ function TravelDictionary:CreateDictionaries()
     })
     self.gen:AddSkill({
         id="0x70025794",
+        milestoneSlot=4,
         EN={name="Return Home 4"},
         DE={name="Zum 4. Heim zurückkehren", label="4. Markstein"},
         FR={name="Retour à la maison 4", label="Point de repère 4"},
@@ -4064,6 +4068,7 @@ function TravelDictionary:CreateDictionaries()
     })
     self.gen:AddSkill({
         id="0x70025795",
+        milestoneSlot=5,
         EN={name="Return Home 5"},
         DE={name="Zum 5. Heim zurückkehren", label="5. Markstein"},
         FR={name="Retour à la maison 5", label="Point de repère 5"},
@@ -4075,6 +4080,7 @@ function TravelDictionary:CreateDictionaries()
     })
     self.gen:AddSkill({
         id="0x70025796",
+        milestoneSlot=6,
         EN={name="Return Home 6"},
         DE={name="Zum 6. Heim zurückkehren", label="6. Markstein"},
         FR={name="Retour à la maison 6", label="Point de repère 6"},
@@ -4086,6 +4092,7 @@ function TravelDictionary:CreateDictionaries()
     })
     self.gen:AddSkill({
         id="0x7002FF62",
+        milestoneSlot=7,
         EN={name="Return Home 7"},
         DE={name="Zum 7. Heim zurückkehren", label="7. Markstein"},
         FR={name="Retour à la maison 7", label="Point de repère 7"},
@@ -4097,6 +4104,7 @@ function TravelDictionary:CreateDictionaries()
     })
     self.gen:AddSkill({
         id="0x7002FF61",
+        milestoneSlot=8,
         EN={name="Return Home 8"},
         DE={name="Zum 8. Heim zurückkehren", label="8. Markstein"},
         FR={name="Retour à la maison 8", label="Point de repère 8"},
@@ -4108,6 +4116,7 @@ function TravelDictionary:CreateDictionaries()
     })
     self.gen:AddSkill({
         id="0x7002FF60",
+        milestoneSlot=9,
         EN={name="Return Home 9"},
         DE={name="Zum 9. Heim zurückkehren", label="9. Markstein"},
         FR={name="Retour à la maison 9", label="Point de repère 9"},
@@ -4119,6 +4128,7 @@ function TravelDictionary:CreateDictionaries()
     })
     self.gen:AddSkill({
         id="0x7002FF5F",
+        milestoneSlot=10,
         EN={name="Return Home 10"},
         DE={name="Zum 10. Heim zurückkehren", label="10. Markstein"},
         FR={name="Retour à la maison 10", label="Point de repère 10"},
@@ -4130,6 +4140,7 @@ function TravelDictionary:CreateDictionaries()
     })
     self.gen:AddSkill({
         id="0x7002FF63",
+        milestoneSlot=11,
         EN={name="Return Home 11"},
         DE={name="Zum 11. Heim zurückkehren", label="11. Markstein"},
         FR={name="Retour à la maison 11", label="Point de repère 11"},
@@ -4216,7 +4227,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Retour à Grand'Cave", label="Grand'Cave", tag="Shop", zone="Comté"},
         ES={name="Volver a Cavada Grande", label="Michel Delving", tag="Store", zone="Shire"},
         RU={name="Возвращение в Занорье", label="Занорье", tag="Лавка", zone="Шир"},
-        map={{MapType.ERIADOR, 375, 440}},
+        map={{MapType.ERIADOR, 400, 440}},
         acquire={{store=true}},
         minLevel=10,
         level=1
@@ -4286,7 +4297,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Retournez voir Clegur", label="Clegur", zone="Noues des cygnes"},
         ES={name="Volver a Clegur", label="Clegur", zone="Swanfleet"},
         RU={name="Возвращение в Клегур", label="Клегур", zone="Swanfleet"},
-        map={{MapType.ERIADOR, 725, 555}},
+        map={{MapType.ERIADOR, 720, 555}},
         acquire={
             {cost={{amount=100, token=LC.token.DELVING_WRIT}},
                 EN={vendor="Delving Quartermaster"},
@@ -4330,7 +4341,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Retour au Cardolan", label="Cardolan", detail="Herne", zone="Cardolan"},
         ES={name="Volver a Cardolan", label="Cardolan", detail="Herne", zone="Cardolan"},
         RU={name="Возвращение в Кардолан", label="Кардолан", detail="Хэрне", zone="Кардолан"},
-        map={{MapType.ERIADOR, 590, 495}},
+        map={{MapType.ERIADOR, 625, 500}},
         acquire={
             {cost={{amount=100, token=LC.token.DELVING_WRIT}},
                 EN={vendor="Delving Quartermaster"},
@@ -4355,7 +4366,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Retour à Andrath", label="Andrath", zone="Cardolan"},
         ES={name="Volver a Andrath", label="Andrath", zone="Cardolan"},
         RU={name="Возвращение в Андрат", label="Андрат", zone="Кардолан"},
-        map={{MapType.ERIADOR, 550, 465}},
+        map={{MapType.ERIADOR, 580, 465}},
         acquire={
             {cost={{amount=100, token=LC.token.DELVING_WRIT}},
                 EN={vendor="Delving Quartermaster"},
@@ -4380,7 +4391,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Retour à Bourdeneuve", label="Bourdeneuve", zone="Comté lointain"},
         ES={name="Volver a Nobotella", label="Nobottle", zone="Yondershire"},
         RU={name="Возвращение в Новодворье", label="Новодворье", zone="Дальний Шир"},
-        map={{MapType.ERIADOR, 410, 350}},
+        map={{MapType.ERIADOR, 405, 350}},
         acquire={
             {cost={{amount=10, token=LC.token.COPPER_BOUNDERS_COIN}},
                 EN={vendor="Quartermaster (Yonder-watch)"},
@@ -4399,7 +4410,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Retournez à Ost Guruth", label="Ost Guruth", zone="Terres Solitaires"},
         ES={name="Volver a Ost Guruth", label="Ost Guruth", zone="Lone-lands"},
         RU={name="Возвращение в Ост Гурут", label="Ост Гурут", zone="Пустоши"},
-        map={{MapType.ERIADOR, 725, 400}},
+        map={{MapType.ERIADOR, 720, 400}},
         acquire={
             {
                 EN={deed="Kindred to the Eglain"},
@@ -4418,7 +4429,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Retournez voir Tornhad", label="Tornhad", zone="L'Angle de Mitheithel"},
         ES={name="Volver a Tornhad", label="Tornhad", zone="Angle of Mitheithel"},
         RU={name="Возвращение в Торнхад", label="Торнхад", zone="Митейтельская стрелка"},
-        map={{MapType.ERIADOR, 745, 435}},
+        map={{MapType.ERIADOR, 740, 450}},
         acquire={
             {cost={{amount=15, token=LC.token.MARK_OF_ANGLE}},
                 EN={vendor="Quartermaster (Defenders of the Angle)"},
@@ -4497,7 +4508,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Retournez à Pont-à-Tréteaux", label="Pont-à-Tréteaux", zone="Hauts du Nord"},
         ES={name="Volver a Puente de Caballetes", label="Trestlebridge", zone="North Downs"},
         RU={name="Возвращение в Примостье", label="Примостье", zone="Северное нагорье"},
-        map={{MapType.ERIADOR, 560, 285}},
+        map={{MapType.ERIADOR, 555, 285}},
         acquire={
             {cost={{amount=25, token=LC.token.MARK_OF_WILDS}},
                 EN={vendor="Quartermaster (Woodcutter's Brotherhood)"},
@@ -4516,7 +4527,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Retournez au Quai des marchands", label="Quai des marchands", zone="Evendim"},
         ES={name="Volver a Embarcadero de los Comerciantes", label="Trader's Wharf", zone="Evendim"},
         RU={name="Возвращение к Торговой пристани", label="Торговая пристань", zone="Эвендим"},
-        map={{MapType.ERIADOR, 515, 275}},
+        map={{MapType.ERIADOR, 515, 270}},
         acquire={
             {cost={{amount=25, token=LC.token.MARK_OF_WILDS}},
                 EN={vendor="Quartermaster (The League of the Axe)"},
@@ -4535,7 +4546,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Retour dans la Forêt Noire", label="Forêt Noire", detail="Ost Galadh", zone="Forêt Noire"},
         ES={name="Volver al Bosque Negro", label="Mirkwood", detail="Ost Galadh", zone="Mirkwood"},
         RU={name="Возвращение в Лихолесье", label="Лихолесье", detail="Ост Галад", zone="Лихолесье"},
-        map={{MapType.RHOVANION, 335, 630}},
+        map={{MapType.RHOVANION, 330, 630}},
         acquire={
             {cost={{amount=10, token=LC.token.MALLEDHRIM_GOLD_STAR_EMBLEM}},
                 EN={vendor="Millaesil (Kindred of the Malledhrim Rewards Vendor)"},
@@ -4601,7 +4612,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Retour à Stangarde", label="Stangarde", zone="Grand Fleuve"},
         ES={name="Volver a Stangard", label="Stangard", zone="Great River"},
         RU={name="Возвращение в Стангард", label="Стангард", zone="Великая река"},
-        map={{MapType.RHOVANION, 170, 720},{MapType.ROHAN, 515, 90}},
+        map={{MapType.RHOVANION, 165, 720},{MapType.ROHAN, 510, 90}},
         acquire={
             {cost={{amount=20, token=LC.token.SILVER_TOKEN_OF_ANDUIN}},
                 EN={vendor="Ordlaf (Stangard Rewards Vendor)"},
@@ -4627,7 +4638,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Retourner à Neigebronne", label="Neigebronne", zone="Rohan est"},
         ES={name="Volver a Río Nevado", label="Snowbourn", zone="East Rohan"},
         RU={name="Возвращение в Сноуборн", label="Сноуборн", zone="Восточный Рохан"},
-        map={{MapType.ROHAN, 485, 500}},
+        map={{MapType.ROHAN, 480, 500}},
         acquire={
             {cost={{amount=250, token=LC.token.SILVER_TOKEN_OF_RIDDERMARK}},
                 EN={vendor="Eastemnet Miscellany Quartermaster"},
@@ -4646,7 +4657,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Retour à Forloi", label="Forloi", zone="Landes farouches"},
         ES={name="Volver a Forlaw", label="Forlaw", zone="Wildermore"},
         RU={name="Возвращение в Форлоу", label="Форлоу", zone="Вилдермор"},
-        map={{MapType.ROHAN, 480, 175}},
+        map={{MapType.ROHAN, 485, 175}},
         acquire={
             {cost={{amount=100, token=LC.token.WILDERMORE_COIN}},
                 EN={vendor="Ethelmund (People of Wildermore)"},
@@ -4665,7 +4676,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Retour à Aldburg", label="Aldburg", zone="Rohan de l'Ouest"},
         ES={name="Volver a Aldburg", label="Aldburg", zone="West Rohan"},
         RU={name="Возвращение в Альдбург", label="Альдбург", zone="Западный Рохан"},
-        map={{MapType.ROHAN, 540, 640}},
+        map={{MapType.ROHAN, 535, 640}},
         acquire={
             {cost={{amount=150, token=LC.token.WESTEMNET_IRON_COIN}},
                 EN={vendor="Quartermaster (Eorlingas)"},
@@ -4722,7 +4733,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Retour à Dol Amroth", label="Dol Amroth", zone="Gondor de l'Ouest"},
         ES={name="Volver a Dol Amroth", label="Dol Amroth", zone="Western Gondor"},
         RU={name="Возвращение в Дол Амрот", label="Дол Амрот", zone="Западный Гондор"},
-        map={{MapType.GONDOR, 195, 550}},
+        map={{MapType.GONDOR, 190, 550}},
         acquire={
             {cost={{amount=50, token=LC.token.AMROTH_SILVER_PIECE}},
                 EN={vendor="Quartermaster (Dol Amroth)"},
@@ -4741,7 +4752,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Retournez à Arnach", label="Arnach", zone="Gondor de l'Ouest"},
         ES={name="Volver a Arnach", label="Arnach", zone="Eastern Gondor"},
         RU={name="Возвращение в Арнах", label="Арнах", zone="Восточный Гондор"},
-        map={{MapType.GONDOR, 685, 425}},
+        map={{MapType.GONDOR, 680, 425}},
         acquire={
             {cost={{amount=10, token=LC.token.EAST_GONDOR_SILVER_PIECE}},
                 EN={vendor="Quartermaster (Rangers of Ithilien)"},
@@ -4804,7 +4815,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Retour à Minas Tirith après la bataille", label="Minas Tirith après la bataille", zone="Anórien"},
         ES={name="Volver a Minas Tirith después de la batalla", label="Minas Tirith after-battle", zone="Anórien"},
         RU={name="Возвращение в Минас Тирит (после битвы)", label="Минас Тирит (после битвы)", zone="Анориен"},
-        map={{MapType.GONDOR, 700, 375}},
+        map={{MapType.GONDOR, 700, 380}},
         acquire={
             {cost={{amount=10, token=LC.token.MINAS_TIRITH_SILVER_PIECE}},
                 EN={vendor="Quartermaster (Defenders of Minas Tirith)"},
@@ -4990,7 +5001,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Revenir à Dale", label="Dale", zone="Eryn Lasgalen"},
         ES={name="Volver a Valle", label="Dale", zone="Eryn Lasgalen"},
         RU={name="Возвращение в Дейл", label="Дейл", zone="Эрин Ласгален"},
-        map={{MapType.RHOVANION, 690, 215}},
+        map={{MapType.RHOVANION, 685, 215}},
         acquire={
             {cost={{amount=30, token=LC.token.TOKEN_OF_LAKE_AND_RIVERS}},
                 EN={vendor="Quartermaster (Men of Dale Rewards)"},
@@ -5021,7 +5032,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Revenir à Jarnfast", label="Jarnfast", zone="La Crevasse de Fer"},
         ES={name="Volver a Járnfast", label="Járnfast", zone="The Ironfold"},
         RU={name="Возвращение в Ярнфаст", label="Ярнфаст", zone="Железное взгорье"},
-        map={{MapType.RHOVANION, 860, 110}},
+        map={{MapType.RHOVANION, 855, 110}},
         acquire={
             {cost={{amount=5, token=LC.token.MARK_OF_LONGBEARDS}},
                 EN={vendor="Quartermaster (Dwarf-holds Rewards)"},
@@ -5040,7 +5051,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Revenir à Skarhald", label="Skarhald", zone="Ered Mithrin"},
         ES={name="Volver a Skarháld", label="Skarháld", zone="Ered Mithrin"},
         RU={name="Возвращение в Скархальд", label="Скархальд", zone="Эред Митрин"},
-        map={{MapType.RHOVANION, 400, 90}},
+        map={{MapType.RHOVANION, 395, 90}},
         acquire={
             {cost={{amount=5, token=LC.token.MARK_OF_LONGBEARDS}},
                 EN={vendor="Quartermaster (Dwarf-holds Rewards)"},
@@ -5084,7 +5095,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Retournez auprès de Hultvis", label="Hultvis", zone="Val d'Anduin"},
         ES={name="Volver a Hultvís", label="Hultvís", zone="Vales of Anduin"},
         RU={name="Возвращение в Хультвис", label="Хультвис", zone="Долина Андуина"},
-        map={{MapType.RHOVANION, 345, 400}},
+        map={{MapType.RHOVANION, 340, 400}},
         acquire={
             {cost={{amount=20, token=LC.token.GULMARK}},
                 EN={vendor="Protector of the Vales"},
@@ -5109,7 +5120,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Retour à Estolad Lân", label="Estolad Lân", zone="Imlad Morgul"},
         ES={name="Volver a Estolad Lân", label="Estolad Lân", zone="Imlad Morgul"},
         RU={name="Возвращение в Эстолад Лан", label="Эстолад Лан", zone="Имлад Моргул"},
-        map={{MapType.GONDOR, 930, 460}, {MapType.MORDOR, 240, 375}},
+        map={{MapType.GONDOR, 925, 460}, {MapType.MORDOR, 240, 375}},
         acquire={
             {cost={{amount=20, token=LC.token.SIGIL_OF_IMLAD_ITHIL}},
                 EN={vendor="Quartermaster (The White Company)"},
@@ -5128,7 +5139,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Retour à Limlok", label="Limlok", zone="Puits du Long Fleuve"},
         ES={name="Volver a Limlók", label="Limlók", zone="Wells of Langflood"},
         RU={name="Возвращение в Лимлок", label="Лимлок", zone="Истоки Долгой реки"},
-        map={{MapType.RHOVANION, 315, 230}},
+        map={{MapType.RHOVANION, 310, 230}},
         acquire={
             {cost={{amount=20, token=LC.token.NORTHERN_GULMARK}},
                 EN={vendor="Quartermaster (Protectors of Wilderland)"},
@@ -5147,7 +5158,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Retournez à Annâk-khurfu", label="Annâk-khurfu", zone="Elderslade"},
         ES={name="Volver a Annâk-khurfu", label="Annâk-khurfu", zone="Elderslade"},
         RU={name="Возвращение в Аннак-Курфу", label="Аннак-Курфу", zone="Долина предков"},
-        map={{MapType.RHOVANION, 300, 90}},
+        map={{MapType.RHOVANION, 300, 95}},
         acquire={
             {cost={{amount=25, token=LC.token.COPPER_COIN_OF_GUNDABAD}},
                 EN={vendor="Quartermaster (March on Gundabad)"},
@@ -5172,7 +5183,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Retour à Akrâz-zahar", label="Akrâz-zahar", zone="Eryn Lasgalen"},
         ES={name="Volver a Akrâz-zahar", label="Akrâz-zahar", zone="Eryn Lasgalen"},
         RU={name="Возвращение в Акраз-Захар", label="Акраз-Захар", zone="Эрин Ласгален"},
-        map={{MapType.RHOVANION, 720, 115}},
+        map={{MapType.RHOVANION, 715, 115}},
         acquire={
             {cost={{amount=10, token=LC.token.TOKEN_OF_KHARUM_UBNAR}},
                 EN={vendor="Vorthur Smokebreath (Kharum-ubnâr)"},
@@ -5210,7 +5221,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Retourner à la Porte Noble", label="Porte Noble", zone="Gundabad"},
         ES={name="Volver a la Puerta Noble", label="Noble Gate", zone="Gundabad"},
         RU={name="Возвращение к Благородным вратам", label="Благородные врата", zone="Гундабад"},
-        map={{MapType.RHOVANION, 160, 130}},
+        map={{MapType.RHOVANION, 155, 130}},
         acquire={
             {cost={{amount=20, token=LC.token.SILVER_COIN_OF_GUNDABAD}},
                 EN={vendor="Quartermaster (Reclaimers of the Mountain-hold)"},
@@ -5266,7 +5277,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Retour à Carn Dûm", label="Carn Dûm", zone="Angmar"},
         ES={name="Volver a Carn Dûm", label="Carn Dûm", zone="Angmar"},
         RU={name="Возвращение в Карн-Дум", label="Карн-Дум", zone="Angmar"},
-        map={{MapType.ERIADOR, 705, 100}},
+        map={{MapType.ERIADOR, 700, 130}},
         acquire={
             {cost={{amount=30, token=LC.token.SARSKILLIN}},
                 EN={vendor="Chiver Me Timbers (Lady of Delvings and Carn Dûm)"},
@@ -5290,7 +5301,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Retournez à Pelargir", label="Pelargir", zone="Gondor royal"},
         ES={name="Volver a Pelargir", label="Pelargir", zone="King's Gondor"},
         RU={name="Возвращение в Пеларгир", label="Пеларгир", zone="Королевский Гондор"},
-        map={{MapType.GONDOR, 640, 625}},
+        map={{MapType.GONDOR, 635, 625}},
         acquire={
             {cost={{amount=10, token=LC.token.MARK_OF_RENEWAL}},
                 EN={vendor="King's Gondor Quartermaster"},
@@ -5309,7 +5320,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Retour à Dol Amroth (Gondor royal)", label="Dol Amroth royal", zlabel="Dol Amroth", zone="Gondor royal"},
         ES={name="Volver a Dol Amroth, Gondor del Rey", label="King's Dol Amroth", zlabel="Dol Amroth", zone="King's Gondor"},
         RU={name="Возвращение в Дол Амрот, Королевский Гондор", label="Королевский Дол Амрот", zlabel="Дол Амрот", zone="Королевский Гондор"},
-        map={{MapType.GONDOR, 180, 485},{MapType.HARADWAITH, 355, 70}},
+        map={{MapType.GONDOR, 170, 485},{MapType.HARADWAITH, 365, 70}},
         acquire={
             {cost={{amount=10, token=LC.token.MARK_OF_RENEWAL}},
                 EN={vendor="King's Gondor Quartermaster"},
@@ -5328,7 +5339,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Retour à Lond Cirion", label="Lond Cirion", zone="Anfalas"},
         ES={name="Volver a Lond Cirion", label="Lond Cirion", zone="Anfalas"},
         RU={name="Возвращение в Лонд-Кирион", label="Лонд-Кирион", zone="Анфалас"},
-        map={{MapType.GONDOR, 225, 420},{MapType.HARADWAITH, 200, 20}},
+        map={{MapType.GONDOR, 220, 420},{MapType.HARADWAITH, 195, 20}},
         acquire={
             {cost={{amount=10, token=LC.token.MARK_OF_RENEWAL}},
                 EN={vendor="King's Gondor Quartermaster"},
@@ -5347,7 +5358,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Retournez voir Halrax", label="Halrax", zone="Les îles du Bouclier"},
         ES={name="Volver a Halrax", label="Halrax", zone="Shield Isles"},
         RU={name="Возвращение в Халракс", label="Халракс", zone="Острова Щита"},
-        map={{MapType.HARADWAITH, 245, 260}},
+        map={{MapType.HARADWAITH, 250, 260}},
         acquire={
             {cost={{amount=10, token=LC.token.UMBARI_TAM}},
                 EN={vendor="Umbar Quartermaster"},
@@ -5385,7 +5396,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Retour à Bej Mâghda", label="Bej Mâgha", zone="Umbar"},
         ES={name="Volver a Bej Mâgha", label="Bej Mâgha", zone="Umbar"},
         RU={name="Возвращение в Бедж-Магду", label="Бедж-Магда", zone="Умбар"},
-        map={{MapType.HARADWAITH, 380, 380}},
+        map={{MapType.HARADWAITH, 385, 380}},
         acquire={
             {cost={{amount=50, token=LC.token.UMBARI_TAM}},
                 EN={vendor="Mâkhda Khorbo Quartermaster"},
@@ -5409,7 +5420,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Retour à Umbar", label="Umbar", detail="Baharbêl", zone="Umbar"},
         ES={name="Volver a Umbar", label="Umbar", detail="Baharbêl", zone="Umbar"},
         RU={name="Возвращение в Умбар", label="Умбар", detail="Бахарбель", zone="Умбар"},
-        map={{MapType.HARADWAITH, 475, 370}},
+        map={{MapType.HARADWAITH, 470, 370}},
         acquire={
             {cost={{amount=10, token=LC.token.UMBARI_TAM}},
                 EN={vendor="Umbar Quartermaster"},
@@ -5428,7 +5439,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Retour à la taverne de l'Aigle Sanglant", label="Taverne de l'Aigle Sanglant", zone="Umbar"},
         ES={name="Volver a la Taberna del Águila Sangrienta", label="Bloody Eagle Tavern", zone="Umbar"},
         RU={name="Возвращение в таверну 'Кровавый орёл'", label="Таверна Кровавый Орёл", zone="Умбар"},
-        map={{MapType.HARADWAITH, 445, 400}},
+        map={{MapType.HARADWAITH, 440, 405}},
         acquire={
             {cost={{amount=10, token=LC.token.EAGLE_BIT}},
                 EN={vendor="Harthabor (Allegiance Barterer)"},
@@ -5476,7 +5487,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Voyager vers les Gardiens des écrits", label="Gardiens des écrits", tag="Quête", zone="Umbar"},
         ES={name="Viajar a los Guardianes del Libro Mayor", label="Ledger-Keepers", tag="Quest", zone="Umbar"},
         RU={name="Возвращение к Хранителям книг", label="Хранители книг", tag="Задание", zone="Умбар"},
-        map={{MapType.HARADWAITH, 415, 340}},
+        map={{MapType.HARADWAITH, 415, 335}},
         acquire={
             {rank=10,
                 EN={allegiance="Ledger-keepers", deed="Ledger-keepers: Umbar Barharbêl: Allegiance Level 10"},
@@ -5494,7 +5505,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Voyager vers l'Ordre de l'Aigle", label="L'Ordre de l'Aigle", tag="Quête", zone="Umbar"},
         ES={name="Viajar a la Orden del Águila", label="Order of the Eagle", tag="Quest", zone="Umbar"},
         RU={name="Возвращение в Орден орла", label="Орден орла", tag="Задание", zone="Умбар"},
-        map={{MapType.HARADWAITH, 415, 370}},
+        map={{MapType.HARADWAITH, 420, 370}},
         acquire={
             {rank=10,
                 EN={allegiance="Order of the Eagle", deed="Order of the Eagle: Allegiance Level 10"},
@@ -5512,7 +5523,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Retour à Iridir", label="Iridír", zone="Ikorbân"},
         ES={name="Volver a Iridír", label="Iridír", zone="Ikorbân"},
         RU={name="Возвращение в Иридир", label="Iridír", zone="Ikorbân"},
-        map={{MapType.HARADWAITH, 585, 325}},
+        map={{MapType.HARADWAITH, 590, 325}},
         acquire={
             {cost={{amount=10, token=LC.token.SHAGANI_GHIN}},
                 EN={vendor="Ikorbâni Quartermaster"},
@@ -5531,7 +5542,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Retournez voir Jirush", label="Jirush", zone="Ikorbân"},
         ES={name="Volver a Jirush", label="Jirush", zone="Ikorbân"},
         RU={name="Возвращение в Джируш", label="Jirush", zone="Ikorbân"},
-        map={{MapType.HARADWAITH, 590, 415}},
+        map={{MapType.HARADWAITH, 595, 415}},
         acquire={
             {cost={{amount=10, token=LC.token.SHAGANI_GHIN}},
                 EN={vendor="Ikorbâni Quartermaster"},
@@ -5588,7 +5599,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Retourner à Utug-bûr", label="Utug-bûr", zone="Ikorbân"},
         ES={name="Volver a Utug-bûr", label="Utug-bûr", zone="Ikorbân"},
         RU={name="Возвращение в Утуг-Бур", label="Utug-bûr", zone="Ikorbân"},
-        map={{MapType.HARADWAITH, 700, 310}},
+        map={{MapType.HARADWAITH, 705, 310}},
         acquire={
             {cost={{amount=3, token=LC.token.COLD_IRON_TOKEN}},
                 EN={vendor="Temple of Utug-bûr Quartermaster"},
@@ -5607,7 +5618,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Retour à Dun Shûma", label="Dun Shûma", zone="Ikorbân"},
         ES={name="Volver a Dun Shûma", label="Dun Shûma", zone="Ikorbân"},
         RU={name="Возвращение в Дун-Шуму", label="Dun Shûma", zone="Ikorbân"},
-        map={{MapType.HARADWAITH, 590, 445}},
+        map={{MapType.HARADWAITH, 585, 450}},
         acquire={
             {cost={{amount=10, token=LC.token.HAMATI_URGUL}},
                 EN={vendor="Hamâti Quartermaster", deed="Tales of the Crown of Hamât"},
@@ -5626,7 +5637,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Retour à Ahâba", label="Ahâba", zone="Harad"},
         ES={name="Volver a Ahâba", label="Ahâba", zone="Harad"},
         RU={name="Возвращение в Ахабу", label="Ahâba", zone="Harad"},
-        map={{MapType.HARADWAITH, 560, 540}},
+        map={{MapType.HARADWAITH, 560, 535}},
         acquire={
             {cost={{amount=10, token=LC.token.MUR_GHALA_SARZ}},
                 EN={vendor="Lumgâna (Quartermaster)"},
@@ -5651,7 +5662,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Retournez voir Zajâna", label="Zajâna", zone="Harad"},
         ES={name="Volver a Zajâna", label="Zajâna", zone="Harad"},
         RU={name="Возвращение в Заджану", label="Zajâna", zone="Harad"},
-        map={{MapType.HARADWAITH, 650, 580}},
+        map={{MapType.HARADWAITH, 645, 580}},
         acquire={
             {cost={{amount=10, token=LC.token.MUR_GHALA_SARZ}},
                 EN={vendor="Alahamâr (Quartermaster)"},
@@ -5676,7 +5687,7 @@ function TravelDictionary:CreateDictionaries()
         FR={name="Retour à Jiret-menêsh", label="Jiret-menêsh", zone="Harad"},
         ES={name="Volver a Jiret-menêsh", label="Jiret-menêsh", zone="Harad"},
         RU={name="Возвращение в Джирет-Менеш", label="Jiret-menêsh", zone="Harad"},
-        map={{MapType.HARADWAITH, 600, 530}},
+        map={{MapType.HARADWAITH, 595, 530}},
         acquire={
             {cost={{amount=10, token=LC.token.MUR_GHALA_SARZ}},
                 EN={vendor="Semanísi (Quartermaster)"},
