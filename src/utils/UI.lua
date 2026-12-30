@@ -1,6 +1,6 @@
 -- Mini windows use a red square in place of the Classic window's native close button.
-function CreateMiniCloseButton(window, title, size)
-    size = size or 13
+function CreateMiniCloseButton(window, title)
+    local size = 13
     local button = Turbine.UI.Label()
     button:SetParent(title)
     button:SetSize(size, size)

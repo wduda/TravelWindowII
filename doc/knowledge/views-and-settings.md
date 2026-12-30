@@ -10,6 +10,8 @@ The General options and the context menu both use the icon and size tables in Se
 
 The list and pulldown use a common skill-label font setting. The list also recalculates its row height and scrollbar sizing when it rebuilds. The pulldown uses the selected font for its labels. Check both views at each size when changing the shared font table. [Text list](../../src/TravelListTab.lua) · [Pulldown control](../../src/OrendarUIMods/ComboBox.lua)
 
+The Mini main, Options and milestone windows share a 13 px red close square with 2 px top and right margins. Options previously used an 18 px square that reached the bottom of its 20 px title bar. The player confirmed in LOTRO that the Options and Map View headers now look consistent.
+
 The player reported a Mini main window regression before the fix. The red square stayed near the left edge when placement depended on the title label's resize event. The main window positions it directly during initial layout and on every window resize. The fixed-width Options and milestone titles already have their final widths when the square is created. Check the right margin after loading into Map View, switching views and resizing in the client.
 
 After the [UI helpers](../../src/utils/UI.lua) moved into the `utils` package, the player reported a missing global `CreateMiniCloseButton` at Mini startup in `OptionsWindow.lua`. Call both helpers through `TravelWindowII.src.utils`, as with `FontMetric`. The Lua harness now loads the helpers in a separate package and exercises the Options constructor. This reproduced the reported error and a missing `GetStandardEdges` in Map View. Check a fresh Mini load, the red squares on all three windows, and switching between Map View and Carousel in the client.

@@ -673,8 +673,11 @@ for _, mini in ipairs({0, 1}) do
     assert(not window:IsVisible() and window.Panel.parent == window)
     assert((window.closeButton ~= nil) == (mini == 1))
     if mini == 1 then
+        local square = window.closeButton
+        assert(square.width == 13 and square.height == 13)
+        assert(square.left + square.width == window:GetWidth() - 2 and square.top == 2)
         window:SetVisible(true)
-        window.closeButton:MouseClick({Button = Turbine.UI.MouseButton.Left})
+        square:MouseClick({Button = Turbine.UI.MouseButton.Left})
         assert(not window:IsVisible())
     end
 end
@@ -700,7 +703,8 @@ end
 function TravelWindow:UpdateSettings() self:SetSize(1024, 840) end
 local main = TravelWindow()
 local square = main.closeButton
-assert(square.left == 1024 - 15 and square.top == 2)
+assert(square.width == 13 and square.height == 13)
+assert(square.left + square.width == 1024 - 2 and square.top == 2)
 for _, width in ipairs({120, 420, 1280}) do
     main:SetSize(width, 420)
     assert(square.left + square.width == width - 2)
