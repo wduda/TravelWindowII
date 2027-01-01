@@ -94,6 +94,7 @@ function TravelPulldownTab:Constructor(toplevel)
         if (args.Button == Turbine.UI.MouseButton.Right) then
             Menu:ShowMenu();
         else
+            if args.Button == Turbine.UI.MouseButton.Left then TrackMilestoneQuickslotClick(sender:GetShortcut()) end
             if (Settings.hideOnTravel == 1) then
                 self.parent:SetVisible(false);
             end
@@ -117,19 +118,23 @@ function TravelPulldownTab:UpdateLayout()
     end
 
     self.travelOnSelect = Settings.pulldownTravel;
-    self.pulldown:ClearItems();
+    local selected = self.pulldown.labels[self.pulldown.selection]
+    local selectedShortcut = selected and selected.shortcut
+    local selection = 1
+    self.pulldown:ClearItems()
 
     -- add the shortcuts to the combo box
     for i = 1, #TravelShortcuts, 1 do
         if TravelShortcuts[i].found and TravelShortcuts[i]:IsEnabled() then
             if TravelShortcuts[i]:TravelTypeEnabled() then
-                self.pulldown:AddItem(TravelShortcuts[i], i);
+                self.pulldown:AddItem(TravelShortcuts[i], i)
+                if TravelShortcuts[i] == selectedShortcut then selection = #self.pulldown.labels end
             end
         end
     end
 
     if #self.pulldown.labels > 0 then
-        self.pulldown:ItemSelected(1);
+        self.pulldown:ItemSelected(selection)
         self.pulldown:FireEvent();
     else
         self.quickslot:SetShortcut(nil);

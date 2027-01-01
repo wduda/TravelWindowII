@@ -1,0 +1,232 @@
+<!doctype html><html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TWII • Regional milestone review</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#111b20;color:#f8ecd5;font:15px/1.5 system-ui,sans-serif}
+
+main{width:min(1360px,97vw);margin:1rem auto}
+h1{font:normal 30px Georgia,serif;margin:0}
+h2{font:normal 23px Georgia,serif;margin:6px 0}
+
+header,nav,footer{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+header{justify-content:space-between}
+
+small,footer,header span{color:#bccacb}
+button,input{font:inherit;padding:6px 12px;border:1px solid #53656a;background:#1a2a32;color:inherit;border-radius:4px}
+
+button{cursor:pointer}
+button:hover{background:#374a50}
+button.on{color:#19282c;background:#f6d69d}
+
+article{display:grid;grid-template-columns: minmax(0,1024px) minmax(260px,1fr);gap:16px}
+
+#plate{position:relative;align-self:start;aspect-ratio:4/3;width:100%;background-size:cover}
+
+#plate>*{position:absolute;border-radius:0;padding:0}
+
+.dot,.reg{width:3.02734375%;height:4.03645833%;border:1.75px solid #fff4bb;background:#b8430aab;box-shadow:0 0 0 1px #321707}
+
+.reg{background:#0b4572aa;border-color:#94eaff;cursor:help}
+.reg:hover,.reg:focus-visible{background:#196391;outline:2px solid white}
+#skill-tip{position:fixed;z-index:10;pointer-events:none;background:#102631;color:#fff4df;
+  border:1px solid #94eaff;border-radius:6px;box-shadow:0 4px 16px #0008;
+  padding:8px 12px;width:max-content;max-width:min(360px,calc(100vw - 16px));font-size:14px;overflow-wrap:anywhere}
+#skill-tip strong{display:block;color:#94eaff;margin-bottom:4px}
+#skill-tip div{display:grid;grid-template-columns:6em 1fr;gap:8px}
+#skill-tip small{color:#b4d7e8;font-size:inherit}
+
+.exit{border:2px dashed #a3fdd9;background:#123d381c;pointer-events:none}
+
+.dot.active,.dot:hover{z-index:5;outline:3px solid white;background:#fcba39;box-shadow:0 0 0 6px #502300}
+
+aside{display:flex;flex-direction:column;min-height:0}
+#detail{overflow-wrap:anywhere;min-height:118px}
+
+#list{height:0;flex:auto;overflow:auto;min-height:160px}
+#list button{display:flex;text-align:left;width:100%;justify-content:space-between;gap:6px;border:0;border-bottom:1px solid #344850}
+#list b{font-weight:400;opacity:.72}
+
+#filter{width:100%;margin:6px 0}
+footer{margin-top:12px}
+label{cursor:pointer}
+input[type=checkbox]{accent-color:#ffc060}
+
+@media(max-width:850px){article{display:block}
+#list{height:300px}
+#detail{min-height:75px}
+}
+
+</style>
+<main>
+  <header>
+    <h1>Milestones on the regional maps</h1>
+    <span>Travel Window II &nbsp; / &nbsp; Offline review · <span id="count"></span> destinations</span>
+  </header>
+  <nav></nav>
+  <article>
+    <div id="plate"></div>
+    <aside>
+      <section id="detail"></section>
+      <input type="search" id="filter" placeholder="Find a destination or ID on this map" aria-label="Filter this region">
+      <div id="list"></div>
+    </aside>
+  </article>
+  <footer>
+    <label style="color:#ffbf78"><input type="checkbox" id="all" checked> Other milestones</label>
+    <label style="color:#94eaff"><input type="checkbox" id="reg" checked> Class, reputation and racial skills</label>
+    <label style="color:#a3fdd9"><input type="checkbox" id="exits" checked> Exits</label>
+  </footer>
+  <small>Hover over a blue square to see its skills. Click an orange frame or name to inspect its 31 × 31 px border. Positions use the 1,024 × 768 artwork.
+    This preview shows all candidates. In game, identified milestones appear where they fit. All enabled, learned milestones stay in the tray.
+    Shared positions are individually selectable in the list.</small>
+</main>
+<div id="skill-tip" role="tooltip" hidden></div>
+<script type="application/json" id="maps">/* MAP_DATA */</script>
+<script>
+const data = JSON.parse(document.querySelector('#maps').textContent)
+const $ = selector => document.querySelector(selector)
+const panel = $('#plate')
+const filter = $('#filter')
+const list = $('#list')
+const detail = $('#detail')
+const tip = $('#skill-tip')
+const destinations = Object.values(data).flatMap(map => map.points.map(point => point.id))
+$('#count').textContent = new Set(destinations).size
+
+let active
+let selected
+
+function element(tag, parent, text, className = '') {
+    const node = document.createElement(tag)
+    node.className = className
+    node.textContent = text
+    parent.append(node)
+    return node
+}
+
+function rectangle(className, x, y, width, height) {
+    const interactive = className !== 'exit'
+    const node = element(interactive ? 'button' : 'span', panel, '', className)
+    node.style.left = x / 1024 * 100 + '%'
+    node.style.top = y / 768 * 100 + '%'
+    if (width) {
+        node.style.width = width / 1024 * 100 + '%'
+        node.style.height = height / 768 * 100 + '%'
+    }
+    return node
+}
+
+function hideSkills() {
+    tip.hidden = true
+}
+
+function destinationsAt(skills) {
+    const labels = new Map()
+    for (const {destination} of skills) labels.set(destination.toLowerCase(), destination)
+    return [...labels.values()].join(' / ')
+}
+
+function skillFrame({x, y, skills}) {
+    const frame = rectangle('reg', x, y)
+    frame.skills = skills
+    const names = skills.map(skill => skill.source + ' · ' + skill.name)
+    frame.setAttribute('aria-label', [destinationsAt(skills), ...names].join(', '))
+    let previous = []
+    function showSkills(event) {
+        // Different origins can still put two blue frames under the pointer.
+        const frames = event.type === 'focus' ? [frame] :
+            document.elementsFromPoint(event.clientX, event.clientY).filter(node => node.classList.contains('reg'))
+        if (!tip.hidden && previous.length === frames.length && frames.every((node, i) => previous[i] === node)) return
+        previous = frames
+        const visible = frames.flatMap(node => node.skills)
+        tip.replaceChildren()
+        element('strong', tip, destinationsAt(visible))
+        for (const skill of visible) {
+            const row = element('div', tip, '')
+            element('small', row, skill.source)
+            element('span', row, skill.name)
+        }
+        tip.hidden = false
+        const box = frame.getBoundingClientRect()
+        const left = box.left + (box.width - tip.offsetWidth) / 2
+        const above = box.top - tip.offsetHeight - 8
+        tip.style.left = Math.max(8, Math.min(left, innerWidth - tip.offsetWidth - 8)) + 'px'
+        tip.style.top = (above >= 8 ? above : box.bottom + 8) + 'px'
+    }
+    frame.onmousemove = frame.onfocus = showSkills
+    frame.onmouseleave = frame.onblur = hideSkills
+}
+
+window.addEventListener('resize', hideSkills)
+window.addEventListener('scroll', hideSkills)
+document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') hideSkills()
+})
+
+function selectMap(name) {
+    active = name
+    const map = data[name]
+    selected = map.points.find(point => point.id === selected?.id) || map.points[0]
+    panel.style.backgroundImage = 'url(' + map.img + ')'
+    for (const button of document.querySelectorAll('nav button')) {
+        button.classList.toggle('on', button.dataset.name === name)
+    }
+    filter.value = ''
+    render()
+    list.scrollTop = 0
+}
+
+function render() {
+    const map = data[active]
+    hideSkills()
+    panel.replaceChildren()
+    detail.replaceChildren()
+    if (selected) {
+        element('h2', detail, selected.label + ' · ' + selected.id)
+        element('div', detail, 'Frame origin (' + selected.x + ', ' + selected.y + ') · World ' + selected.world)
+        element('small', detail, selected.area + ' · ' + selected.maps.join(' / '))
+    }
+    if ($('#exits').checked) map.hot.forEach(row => rectangle('exit', ...row))
+    if ($('#reg').checked) map.reg.forEach(skillFrame)
+    for (const point of map.points) {
+        const current = point === selected
+        if (!current && !$('#all').checked) continue
+        const frame = rectangle(current ? 'dot active' : 'dot', point.x, point.y)
+        frame.title = point.label + ' · ' + point.id
+        frame.onclick = () => {
+            selected = point
+            filter.value = ''
+            render()
+            list.querySelector('.on').scrollIntoView({block: 'nearest'})
+        }
+    }
+    renderList()
+}
+
+function renderList() {
+    const query = filter.value.trim().toLowerCase()
+    const scroll = list.scrollTop
+    list.replaceChildren()
+    for (const point of data[active].points) {
+        if (!(point.label + ' ' + point.id).toLowerCase().includes(query)) continue
+        const button = element('button', list, point.label, point === selected ? 'on' : '')
+        element('b', button, point.id)
+        button.onclick = () => {
+            selected = point
+            render()
+        }
+    }
+    list.scrollTop = scroll
+}
+
+for (const [name, map] of Object.entries(data)) {
+    const button = element('button', $('nav'), name + ' · ' + map.points.length)
+    button.dataset.name = name
+    button.onclick = () => selectMap(name)
+}
+filter.oninput = renderList
+document.querySelectorAll('input[type=checkbox]').forEach(input => input.onchange = render)
+selectMap('Rohan')
+</script>
+</html>

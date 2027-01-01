@@ -173,6 +173,7 @@ function ComboBox:ItemSelected(index)
 end
 
 function ComboBox:ClearItems()
+    self.selection = -1
     self.labels = {};
     self.quickslots = {};
     self.listBox:GetControls():Clear();
@@ -243,7 +244,10 @@ function ComboBox:AddItem(shortcut, value)
         quickslot.MouseWheel = label.MouseWheel;
         quickslot.MouseEnter = label.MouseEnter;
         quickslot.MouseLeave = label.MouseLeave;
-        quickslot.MouseClick = label.MouseClick;
+        quickslot.MouseClick = function(sender, args)
+            if args.Button == Turbine.UI.MouseButton.Left then TrackMilestoneQuickslotClick(shortcut) end
+            label.MouseClick(sender, args)
+        end
         self.quickslots[index] = quickslot;
     end
 

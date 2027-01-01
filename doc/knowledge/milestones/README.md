@@ -6,9 +6,33 @@ The [game behavior](../game-behavior.md), [plugin environment](../plugin-environ
 
 ## What a successful trip tells us
 
-A successful English combat message can name the destination or say only `Return Home N`. The plugin checks the category, actor and recipient. A named success tied to a recent TWII click can correct that skill's assignment. A matching generic success consumes the click and preserves the existing destination. Without a tracked click, an exact, unique catalogue match can confirm the name of an already assigned destination. That confirmation updates the account name collection and refreshes the label while leaving the assignment intact. An unidentified name from a tracked click remains session-local until a destination is chosen. [Game and skill observations](game-and-skill-behavior.md)
+An English, German or French travel message can name a destination or give only the skill name, such as `Return Home 4` or `Zum 4. Heim zurückkehren`. The plugin checks the category, actor and recipient. A named success tied to a recent TWII click can correct that skill's assignment. A matching generic success consumes the click and preserves the existing destination. Without a tracked click, an exact, unique catalogue match can confirm the name of an already assigned destination. That confirmation updates the account name collection and refreshes the label while leaving the assignment intact. An unidentified name from a tracked click remains session-local until a destination is chosen. [Game and skill observations](game-and-skill-behavior.md)
 
-Observed names are stored separately under the Account-scope key TravelWindowII_MilestoneNames. Its version-1 document contains names[destinationId][language] entries with a latest name and a seen set of distinct names. IDs and schema versions are decimal strings. The character document TravelWindowII_Milestones keeps numeric bindings and history. The current successful-use parser supplies English observations, marked EN independently of the UI language.
+The General option `milestoneSilentMode` defaults to 0 and uses the existing character settings and global defaults. In [HandleMilestoneChat](../../../src/MilestoneTracking.lua), a recognized bind still clears the pending click and queued uses. Setting the option to 1 skips only the automatic call to `OpenMilestoneManager(true)`. Named travel, generic success handling and manual review continue to work. A bind alone cannot identify the skill or replace its previous destination.
+
+Observed names are stored separately under the Account-scope key TravelWindowII_MilestoneNames. Its version-1 document contains names[destinationId][language] entries with a latest name and a seen set of distinct names. IDs and schema versions are decimal strings. The character document TravelWindowII_Milestones keeps numeric bindings and history. The successful-use parser tags each observation with the language of the actual message. Catalogue lookups and collected names use that language even after a delayed load or later manual identification.
+
+### Unbound skills
+
+The player supplied the English error `You are not bound to any location.` for a skill before its first binding. The [map test](../../../tools/milestones/test_map_placement.py) replays this message and checks that the skill stays in the tray, that the error consumes the click, and that a later error cannot erase a known destination.
+
+In all three languages the error has no actor or skill number. The parser accepts it on Error, Standard or PlayerCombat only after a recent TWII click with an unchanged skill version. An unidentified skill receives a session-only label. This creates no destination, account observation or Undo step. A bind message clears these temporary labels because it does not identify a slot. Missing replies expire without recording anything. The live error channels still need confirmation.
+
+### French chat evidence
+
+The player supplied the bind confirmation `Cet endroit se trouve désormais dans votre compétence point de repère.` The offline replay uses Standard and checks Silent Mode, player chat rejection, the multi-skill picker and the single-skill `/emp` action. Confirm the channel in the client.
+
+The player supplied `Grotli a appliqué un bénéfice avec Retour à la maison Grotli.` for milestone 1 and `Kyariel a appliqué un bénéfice avec Retour à la maison 2 Kyariel.` for milestone 2. The recipient follows the skill name directly. The [offline replay](../../../tools/milestones/test_bindings.py) treats both as generic successes in PlayerCombat. It consumes only a matching click and leaves the saved destination and account names unchanged. The live category still needs confirmation.
+
+The native French tooltip shows `Retourner à Celondim (Ered Luin)` and repeats `Celondim (Ered Luin)` as the current residence. This matches the confirmed [catalogue entry](../../../src/MilestoneData.lua) for TWII ID 141. The supplied success line `Basthelion a appliqué un bénéfice avec Retourner à Siège de la guilde des maîtres d'équipage (Umbar) Basthelion.` confirms the prefix and recipient placement. Offline replay resolves the French name to Swain's Guild-hall (TWII ID 337) and saves the observed name under FR.
+
+The French client also reported `Vous n'êtes lié à aucun endroit.` before first binding. Offline replay checks the temporary **Non lié** label and preservation of an existing assignment.
+
+### German chat evidence
+
+The player supplied the German bind confirmation `Dieser Ort ist jetzt an Eure Markstein-Fertigkeit gebunden.` and the named success `Der Hios wandte "Vorteil" mit "Zurück nach: Celondim (Ered Luin)" auf den Hios an.`. Generic successes had the same surrounding text with `Zum 1. Heim zurückkehren` and `Zum 4. Heim zurückkehren`. The [Lua tests](../../../tools/milestones/test_bindings.py) replay these lines and check Celondim (TWII ID 141), actor and recipient, generic click consumption and separate German name storage. Confirm the live chat categories and any other article forms in the client. Only the supplied `Der … auf den …` form has evidence so far.
+
+The player also reported `Ihr seid an keinen Ort gebunden.` before a purchased skill's first binding. Offline replay checks the temporary **Ungebunden** label and its removal after binding.
 
 The name collection preserves alternatives for later catalogue review. A collected name changes displayed text and explicit A–Z comparisons. Saved skill order stays intact. A collection entry can improve later exact-name matching across characters. Undo restores the character assignment while leaving the source observations available for review.
 
@@ -20,7 +44,7 @@ With several learned milestones, the picker lists them in milestone-slot order. 
 
 `OpenMilestoneManager` sets `fromBind` once per opening. Redrawing the picker preserves that flag through first-use storage initialization, retries and stale selections. The [single-skill test](../../../tools/milestones/test_bindings.py) reproduced a bind popup that stayed open after first-use setup in Classic and Mini. It now checks that confirmation closes the popup and that manual corrections after reload return to the single-skill comparison for Undo.
 
-All milestone pages share a single window. When General options change the style, `OptionsPanel:SetMinimalUI` calls `MilestoneWindow:RefreshStyle` only for an open manager. It moves the active panel to a new native window before closing the old one. The panel owns the pending location update, so switching styles preserves the request, search text and confirmation callbacks. Closing the active window cancels the request. Mini uses the [same red square](../../../src/__init__.lua) as the main window. Classic uses its native close button. [Window implementation](../../../src/MilestoneWindow.lua)
+All milestone pages share a single window. When General options change the style, `OptionsPanel:SetMinimalUI` calls `MilestoneWindow:RefreshStyle` only for an open manager. It moves the active panel to a new native window before closing the old one. The panel owns the pending location update, so switching styles preserves the request, search text and confirmation callbacks. Closing the active window cancels the request. Mini uses the [same red square](../../../src/utils/UI.lua) as the main window. Classic uses its native close button. [Window implementation](../../../src/MilestoneWindow.lua)
 
 A player reported seeing both forms for the same binding depending on whether its native tooltip had been displayed. The paired screenshots preserve the visible induction labels. They do not show combat chat. The fresh-session keyboard comparison is still open. [Tooltip report and reproduction](tooltip-loading.md)
 
@@ -28,9 +52,9 @@ A player reported seeing both forms for the same binding depending on whether it
 
 `src/MilestoneData.lua` is the authoritative catalogue for destination IDs, names, and name evidence status. [Catalogue evidence](catalogue-format.md)
 
-The generated `MilestoneData.lua` holds destination records and multilingual place names. Its English names remain available for matching after the display language is selected. Milestone skill definitions stay in `SkillData.lua`. UI strings use `LocaleStrings.lua` and the existing language detector, with translations in English, German, French, Spanish and Russian.
+The generated `MilestoneData.lua` holds destination records and multilingual place names. Its English, German and French names remain available for matching after the display language is selected. Milestone skill definitions stay in `SkillData.lua`. UI strings use `LocaleStrings.lua` and the existing language detector, with translations in English, German, French, Spanish and Russian.
 
-The catalogue has 351 French and 351 German destination captions. Spanish and Russian each cover 333 and use English for the remaining entries. The 16 supplemental French/German captions provide display text. English has recorded game messages for automatic detection. Players can identify a milestone manually in the other supported languages. [Captions and regeneration instructions](../../../tools/milestones/README.md)
+The catalogue has 351 French and 351 German destination captions. Spanish and Russian each cover 333 and use English for the remaining entries. The 16 supplemental French/German captions provide display text. English, German and French have recorded game messages for automatic detection. Players can identify a milestone manually in the other supported languages. [Captions and regeneration instructions](../../../tools/milestones/README.md)
 
 ## Red Book enrichment, December 8
 
@@ -46,7 +70,7 @@ The English, German and French combined exports each contain 351 milestones and 
 
 The unmodified combined Milestones and Maps exports in all three languages are retained locally under ignored `inbox/redbook-2026-12-21/`. Keep the 129 camp sites for a separate Hunter feature. The milestone importer excludes them before matching and allocates no TWII milestone IDs to them.
 
-Red Book describes Place as the nearest named landmark. Of 282 exact English Place matches, 279 also agree with both localized captions. For Gondamon (8), Walstow (105) and Faldham (302), German and French return the generic map-note strings `Kartennotiz-Fenster` and `Note de carte CP` at different distances from the English results. Preserve the reviewed names and evidence statuses. The generator strips the trailing `[fp]` grammar tag from translated territories, correcting the French and Spanish captions for The Wastes (78, 147, 210). Automatic German and French chat tracking still needs localized binding and successful-use messages, including generic numbered travel and their chat categories.
+Red Book describes Place as the nearest named landmark. Of 282 exact English Place matches, 279 also agree with both localized captions. For Gondamon (8), Walstow (105) and Faldham (302), German and French return the generic map-note strings `Kartennotiz-Fenster` and `Note de carte CP` at different distances from the English results. Preserve the reviewed names and evidence statuses. The generator strips the trailing `[fp]` grammar tag from translated territories, correcting the French and Spanish captions for The Wastes (78, 147, 210).
 
 The full exports include block, cell and local X/Y/Z. The five indoor records have nonzero cells and all 346 outdoor records have zero cells. All 351 instance values are zero. The exported blocks match the reported indoor samples for Gath Forthnír (92) and Thorin's Hall (177). Their horizontal differences are about 0.012 and 0.013 coordinate units and their absolute Z differences are 0.07 and 0.05 respectively. These are offline comparisons with two player samples. Further client checks need to establish how to distinguish floors and instances. The catalogue keeps indoor destinations available for manual search.
 
@@ -105,6 +129,8 @@ The December 8 enrichment passes 16 offline tests. All 351 identities match one-
 
 The Lua 5.1 suite compiles the plugin and simulates the UI and character stores. Regenerating with the existing ledger and catalogue produced byte-identical Lua and ledger files using either December 21 English export or no Red Book export. The checks include picker row hit areas, comparison actions, missing or late location replies, catalogue selection, confirmed removal, Undo and catalogue identity preservation. Native rendering and mouse dispatch still need the client checks below.
 
+The offline tests cover Silent Mode with one or several learned skills, a stale click before binding, named and generic travel, manual review, restoring prompts and a settings round trip.
+
 The expanded Map View tests exercise catalogue placements, fresh-load exits, binding changes, tray fallback and resizing across all six Free Peoples maps. [Artwork measurements and pending client checks](../views-and-settings.md#milestone-quickslots-on-region-maps)
 
 Use these in-game checks for regression testing and remaining client coverage.
@@ -116,3 +142,4 @@ Use these in-game checks for regression testing and remaining client coverage.
 5. Check missing and existing character files, including whether the client returns data immediately or calls back later. Verify that an unresolved read does not overwrite existing data and that changes made during a save appear after reload once acknowledged.
 6. Check a timeout or an indoor location. Confirm should be disabled until a catalogue selection is made. Try Forget on an identified skill, go Back, then repeat and confirm. Verify the game binding is intact, Forget is disabled on the unidentified skill, and Undo restores the TWII record.
 7. Switch Classic to Mini and back during catalogue search and confirmation. Check the position, typed filter, page, tooltip and buttons after each switch. Hover over the Mini red square and click it during a location request. Reopen the picker and check that no late reply changes the selection. Check the native Classic close button and the Mini square after resizing the main window.
+8. Enable Milestone Silent Mode in General, reload the plugin and bind a stone. Check that the dialog stays closed and that using the skill through TWII updates its label on a named success. Open `/trav milestones` manually, turn Silent Mode off and verify the next binding opens the prompt.

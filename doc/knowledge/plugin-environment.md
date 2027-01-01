@@ -36,7 +36,15 @@ Writes are serialized. Changes arriving during a save produce a later snapshot a
 
 LocaleStrings.lua owns the shared language detection, GLocale and flat LC UI resources. It detects language from the native mushroom item name and supports the project's English, German, French, Spanish and Russian resource tables. Feature UI strings use this mechanism. [Shared locale resources](../../src/LocaleStrings.lua)
 
-SelectLCText selects localized scalar values without discarding the other language entries. The milestone data uses scalar-name tables so its English labels remain available for combat-text matching after the display language is selected. SkillData uses its existing localized skill-record handling. Verified native chat grammar remains with the parser and currently recognizes English forms. [Locale selector](../../src/IndexedDictionary.lua) · [Milestone implementation PR](https://github.com/wduda/TravelWindowII/pull/332/files)
+SelectLCText selects localized scalar values without discarding the other language entries. The milestone data uses scalar-name tables so its English labels remain available for combat-text matching after the display language is selected. SkillData uses its existing localized skill-record handling. Milestone chat recognition has separate English, German and French patterns. [Locale selector](../../src/IndexedDictionary.lua) · [Milestone implementation PR](https://github.com/wduda/TravelWindowII/pull/332/files)
+
+### In-game release notes
+
+Starting with v5.0.0, add one table per change in [ChangelogData.lua](../../src/ChangelogData.lua). Keep `EN` identical to the bullet in [CHANGELOG.md](../../CHANGELOG.md) and supply `DE`, `FR`, `ES` and `RU` alongside it. Keep the same `major:`, `feat:` or `fix:` prefix in every language. [LocaleStrings.lua](../../src/LocaleStrings.lua) supplies the display labels.
+
+[UpdateNotificationWindow.lua](../../src/UpdateNotificationWindow.lua) selects each line with `SelectLCText` when the window opens. Missing or blank translations fall back to the full English line. Earlier releases use plain English strings, so upgrades across v5.0.0 can show both formats together. The release workflow still reads English Markdown.
+
+[Offline tests](../../tools/milestones/test_update_notification.py) cover all five UI languages, skipped releases, fallback, reminders and manual reopening. In LOTRO, check line wrapping, accented characters and Cyrillic where available. In both Classic and Mini, scroll to the last line, check the checkbox and reminder button for clipping, then close and reopen with `/trav update`.
 
 ## Verification
 

@@ -4,17 +4,17 @@ import "Turbine.UI.Lotro"
 import "TravelWindowII.src.extensions"
 import "TravelWindowII.src.utils.BitOps"
 
---[[ This is the window for the map tab of the Travel UI.  ]] --
---[[ It displays a regional map with travel skill shortcuts ]] --
---[[ positioned on the map. Users can cycle through regions ]] --
---[[ using left/right arrow buttons.                        ]] --
-
+-- Regional artwork, travel quickslots and the navigation tray.
 TravelMapTab = class(Turbine.UI.Control)
 
 local MAP_CONNECTOR_HOVER_ASSET = 0x410081a2 -- MoorMap map-connector hover art
 local MAP_CONNECTOR_BLANK_ASSET = "TravelWindowII/src/resources/MapConnector_blank.tga"
 local MAP_CONNECTOR_SIZE = 63
 local MAP_SHORTCUT_BORDER_WIDTH = 1
+local MAP_SHORTCUT_NATIVE_INSET = 3
+local MAP_SHORTCUT_SIZE = 32
+local MAP_FRAME_SIZE = MAP_SHORTCUT_SIZE + 2 * MAP_SHORTCUT_BORDER_WIDTH
+local MAP_VISIBLE_SIZE = MAP_FRAME_SIZE - MAP_SHORTCUT_NATIVE_INSET
 local MAP_SHORTCUT_LEARNED_BORDER_COLOR = Turbine.UI.Color(1, 0x60 / 255, 0xC4 / 255, 0x76 / 255)
 local MAP_SHORTCUT_UNLEARNED_BORDER_COLOR = Turbine.UI.Color(1, 0xD9 / 255, 0, 0)
 
@@ -35,8 +35,8 @@ local REGION_HOTSPOTS = {
             toRegion = MapType.ROHAN,
             x = 860,
             y = 650,
-            w = 164,
-            h = 118,
+            w = 130,
+            h = 95,
             cx = 960,
             cy = 710,
         },
@@ -93,7 +93,7 @@ local REGION_HOTSPOTS = {
             toRegion = MapType.MORDOR,
             x = 830,
             y = 510,
-            w = 194,
+            w = 160,
             h = 120,
             cx = 952,
             cy = 598,
@@ -112,9 +112,9 @@ local REGION_HOTSPOTS = {
         {
             toRegion = MapType.MORDOR,
             x = 899,
-            y = 330,
+            y = 305,
             w = 95,
-            h = 40,
+            h = 70,
             cx = 946,
             cy = 362,
         },
@@ -188,13 +188,14 @@ local REGION_HOTSPOTS = {
     },
 }
 
-local REGION_LABEL_KEY_BY_TYPE = {
-    [MapType.ERIADOR] = "eriadorMapName",
-    [MapType.RHOVANION] = "rhovanionMapName",
-    [MapType.ROHAN] = "rohanMapName",
-    [MapType.GONDOR] = "gondorMapName",
-    [MapType.HARADWAITH] = "haradwaithMapName",
-    [MapType.MORDOR] = "mordorMapName",
+local REGION_ARTWORK = {
+    [MapType.ERIADOR] = {image = 0x41008138, label = "eriadorMapName"},
+    [MapType.RHOVANION] = {image = 0x411C2DE4, label = "rhovanionMapName"},
+    [MapType.ROHAN] = {image = 0x411C2DE5, label = "rohanMapName"},
+    [MapType.GONDOR] = {image = 0x41154336, label = "gondorMapName"},
+    [MapType.MORDOR] = {image = 0x411A4333, label = "mordorMapName"},
+    [MapType.HARADWAITH] = {image = 0x4124BCD0, label = "haradwaithMapName"},
+    [MapType.CREEPS] = {image = 0x41008133},
 }
 
 function TravelMapTab:Constructor(toplevel)
@@ -208,13 +209,14 @@ function TravelMapTab:Constructor(toplevel)
     local buttonHeight = 25
     self.mapWidth = 1024
     self.mapHeight = 768
-    self.colWidth = 32
+    -- Set to false to omit milestones from the tray while shown on this map.
+    self.keepMappedMilestonesInTray = true
+    self.colWidth = MAP_SHORTCUT_SIZE
     self.navPanelHeight = buttonHeight + self.colWidth + 10
     self.navOffsetX = (not isMinWindow) and 10 or 0
     self.navOffsetW = (not isMinWindow) and 20 or 0
     self.totalWidth = 0
     self.quickslots = {}
-    self.quickslotBorders = {}
     self.panelQuickslots = {}  -- For milestone/housing skills in nav panel
     self.regionHotspots = {}
     self.regionHotspotOverlays = {}
@@ -226,7 +228,10 @@ function TravelMapTab:Constructor(toplevel)
         self.regions = {MapType.CREEPS}
         self.navPanelHeight = 0
     else
-        self.currentRegion = Settings.mapViewRegion or MapType.ERIADOR
+        self.currentRegion = Settings.mapViewRegion
+        if not REGION_ARTWORK[self.currentRegion] or self.currentRegion == MapType.CREEPS then
+            self.currentRegion = MapType.ERIADOR
+        end
         self.regions = {
             MapType.ERIADOR,
             MapType.RHOVANION,
@@ -247,6 +252,7 @@ function TravelMapTab:Constructor(toplevel)
     -- Create the map display label (full size, no scrolling)
     self.mapLabel = Turbine.UI.Label()
     self.mapLabel:SetParent(self)
+    self.mapLabel:SetPosition(self.navOffsetX, 0)
     self.mapLabel:SetVisible(true)
     self.mapLabel:SetMouseVisible(true)
     self.mapLabel.MouseClick = self.MouseClick
@@ -275,10 +281,9 @@ function TravelMapTab:Constructor(toplevel)
             local srcSkill = GetTravelSkill(shortcut:GetData())
             if srcSkill == nil then return end
             local x, y = self.navPanel:GetMousePosition()
-            if x < 0 or x > self.navPanel:GetWidth() then return end
-            if y < self.startQsY or y > self.navPanel:GetHeight() then return end
-            local gridIndex = self:GetGridIndex(x, y)
-            local quickslot = self.panelQuickslots[gridIndex]
+            if y < self.startQsY or y >= self.startQsY + self.colWidth then return end
+            local column = math.floor((x - self.startQsX) / self.colWidth) + 1
+            local quickslot = self.panelQuickslots[column]
             if quickslot == nil then return end
             shortcut = quickslot:GetShortcut()
             if shortcut == nil then return end
@@ -316,7 +321,7 @@ function TravelMapTab:Constructor(toplevel)
                     srcIndex = srcIndex + 1
                 end
             end
-            self.parent:UpdateSettings();
+            self.parent:UpdateSettings()
         end
 
         -- Create region buttons for direct access
@@ -362,24 +367,9 @@ end
 
 -- Load the map background for current region
 function TravelMapTab:LoadMap()
-    if self.currentRegion == MapType.ERIADOR then
-        self.mapLabel:SetBackground(0x41008138)
-    elseif self.currentRegion == MapType.RHOVANION then
-        self.mapLabel:SetBackground(0x411C2DE4)
-    elseif self.currentRegion == MapType.ROHAN then
-        self.mapLabel:SetBackground(0x411c2DE5)
-    elseif self.currentRegion == MapType.GONDOR then
-        self.mapLabel:SetBackground(0x41154336)
-    elseif self.currentRegion == MapType.HARADWAITH then
-        self.mapLabel:SetBackground(0x4124BCD0)
-    elseif self.currentRegion == MapType.MORDOR then
-        self.mapLabel:SetBackground(0x411A4333)
-    elseif self.currentRegion == MapType.CREEPS then
-        self.mapLabel:SetBackground(0x41008133)
-    end
-
+    self.mapLabel:SetBackground(REGION_ARTWORK[self.currentRegion].image)
     self.mapLabel:SetStretchMode(1)
-    self.mapLabel:AttachEdges(GetStandardEdges())
+    self.mapLabel:AttachEdges(TravelWindowII.src.utils.GetStandardEdges())
     if self.tabId ~= nil then
         self:RebuildRegionHotspots()
     end
@@ -394,7 +384,7 @@ function TravelMapTab:LoadMap()
 end
 
 function TravelMapTab:GetRegionDisplayName(region)
-    local key = REGION_LABEL_KEY_BY_TYPE[region]
+    local key = REGION_ARTWORK[region] and REGION_ARTWORK[region].label
     if key ~= nil and LC[key] ~= nil then
         return LC[key]
     end
@@ -423,6 +413,7 @@ function TravelMapTab:EnsureDebugCoordLabel()
 end
 
 function TravelMapTab:UpdateDebugLabelVisibility()
+    if not TravelDebugEnabled and not self.debugCoordLabel then return end
     self:EnsureDebugCoordLabel()
     self.debugCoordLabel:SetVisible(TravelDebugEnabled == true)
     if TravelDebugEnabled ~= true then
@@ -449,7 +440,7 @@ function TravelMapTab:UpdateDebugMouseCoordinates(args)
     if mapX > self.mapWidth then mapX = self.mapWidth end
     if mapY > self.mapHeight then mapY = self.mapHeight end
     local regionName = self:GetRegionDisplayName(self.currentRegion)
-    self.debugCoordLabel:SetText(string.format("[%s] x=%d y=%d", regionName, mapX, mapY))
+    self.debugCoordLabel:SetText(string.format(LC.mapCoordinates, regionName, mapX, mapY))
     self.debugCoordLabel:SetVisible(true)
 end
 
@@ -561,18 +552,6 @@ function TravelMapTab:RebuildRegionHotspots()
     self:CreateRegionHotspotsForCurrentMap()
 end
 
-function TravelMapTab:GetGridIndex(x, y)
-    local col = math.floor((x - self.startQsX) / self.colWidth) + 1
-    local row = math.floor((y - self.startQsY) / self.colWidth)
-    local numOfCols = math.floor(self.totalWidth / self.colWidth)
-    if row < 0 then row = 0 end
-    local index = row * numOfCols + col
-    if index > #self.panelQuickslots then
-        index = #self.panelQuickslots
-    end
-    return index
-end
-
 function TravelMapTab:GetMapShortcutBorderColor(isLearned)
     if isLearned then
         return MAP_SHORTCUT_LEARNED_BORDER_COLOR
@@ -588,15 +567,15 @@ function TravelMapTab:ShouldShowMapShortcutBorder(isLearned)
 end
 
 function TravelMapTab:UpdateMapQuickslot(qs)
-    local scale = Settings.mapViewScale or 1
-    local frameSize = self.colWidth + 2
-    local scaledFrameSize = math.floor((frameSize - 3) * scale)
-    local x = math.floor(qs.posX * scale)
+    local scale = self:GetMapScale()
+    local scaledFrameSize = math.floor(MAP_VISIBLE_SIZE * scale)
+    -- Only artwork coordinates scale. The Classic margin stays fixed.
+    local x = self.navOffsetX + math.floor(qs.posX * scale)
     local y = math.floor(qs.posY * scale)
 
     qs.border:SetPosition(x, y)
     qs.border:SetStretchMode(nil)
-    qs.border:SetSize(frameSize, frameSize)
+    qs.border:SetSize(MAP_FRAME_SIZE, MAP_FRAME_SIZE)
     qs.border:SetStretchMode(1)
     qs.border:SetSize(scaledFrameSize, scaledFrameSize)
     qs.border:SetOpacity(self.parent:GetOpacity())
@@ -614,7 +593,7 @@ function TravelMapTab:UpdateMapSize(width, height)
     self.mapLabel:SetStretchMode(nil)
     self.mapLabel:SetSize(self.mapWidth, self.mapHeight)
     self.mapLabel:SetStretchMode(1)
-    self.mapLabel:AttachEdges(GetStandardEdges())
+    self.mapLabel:AttachEdges(TravelWindowII.src.utils.GetStandardEdges())
     self.mapLabel:SetSize(mapW, mapH)
 
     -- The constructor runs before the tab is mounted. Refresh the hotspot hitboxes
@@ -630,7 +609,7 @@ function TravelMapTab:UpdateNavPanelLayout(width, height)
     end
 
     local navPanelH = height - self.navPanelHeight
-    local panelWidth = width - self.navOffsetW
+    local panelWidth = width - self.navOffsetX - self.navOffsetW
     self.navPanel:SetPosition(self.navOffsetX, navPanelH)
     self.navPanel:SetSize(panelWidth, self.navPanelHeight)
 
@@ -647,13 +626,13 @@ function TravelMapTab:UpdateNavPanelLayout(width, height)
         btn:SetPosition(posX, 7)
     end
 
-    self.startQsX = (self.parent:GetWidth() - self.totalWidth) / 2
+    self.startQsX = (panelWidth - self.totalWidth) / 2
     for i = 1, #self.panelQuickslots do
         local qs = self.panelQuickslots[i]
         local posX = self.startQsX + ((i - 1) * self.colWidth)
         qs:SetPosition(posX, self.startQsY)
         qs:SetStretchMode(1)
-        qs:AttachEdges(GetStandardEdges())
+        qs:AttachEdges(TravelWindowII.src.utils.GetStandardEdges())
         qs:SetSize(self.colWidth, self.colWidth)
     end
 end
@@ -671,15 +650,28 @@ function TravelMapTab:UpdateLayout()
     if self.currentRegion == MapType.CREEPS then
         self:AddCreepShortcuts()
     else
-        self:AddClassLocations()
-        self:AddReputationLocations()
-        self:AddRacialLocation()
+        local classSkills = TravelInfo:GetClassSkills()
+        if classSkills then self:AddLocations(classSkills.skills) end
+        self:AddLocations(TravelInfo.rep.skills)
+        local racial = TravelInfo.racial
+        if racial and racial.shortcut and racial.shortcut.found then
+            self:AddSkillLocations(racial)
+        end
     end
 
-    -- Add milestone/housing skills to navigation panel
-    -- Only recreate when skills/settings change, not on region switch
-    if self.parent.dirty then
-        self:AddPanelQuickslots()
+    if self.navPanel then
+        -- A newly mounted tab may already have the requested size.
+        if #self.regionHotspots == 0 then self:RebuildRegionHotspots() end
+        local traySkills = {}
+        for _, shortcut in ipairs(NavPanelShortcuts) do
+            if shortcut.found and shortcut:IsEnabled() then
+                local onMap = self:TryAddMilestoneLocation(shortcut)
+                if self.keepMappedMilestonesInTray or not onMap then
+                    table.insert(traySkills, shortcut.skill)
+                end
+            end
+        end
+        self:UpdatePanelQuickslots(traySkills)
     end
 
     self.parent.dirty = false
@@ -687,50 +679,13 @@ end
 
 -- Clear all quickslots
 function TravelMapTab:ClearItems()
-    for i = 1, #self.quickslots do
-        self.quickslots[i]:SetVisible(false)
-        self.quickslots[i]:SetParent(nil)
+    for _, slot in ipairs(self.quickslots) do
+        slot:SetVisible(false)
+        slot:SetParent(nil)
+        slot.border:SetVisible(false)
+        slot.border:SetParent(nil)
     end
     self.quickslots = {}
-    for i = 1, #self.quickslotBorders do
-        self.quickslotBorders[i]:SetVisible(false)
-        self.quickslotBorders[i]:SetParent(nil)
-    end
-    self.quickslotBorders = {}
-    -- Note: panelQuickslots are NOT cleared here, only in AddPanelQuickslots when dirty
-end
-
--- Add class-specific locations
-function TravelMapTab:AddClassLocations()
-    if PlayerClass == Turbine.Gameplay.Class.Hunter then
-        self:AddLocations(TravelInfo.hunter.skills)
-    elseif PlayerClass == Turbine.Gameplay.Class.Warden then
-        self:AddLocations(TravelInfo.warden.skills)
-    elseif PlayerClass == Turbine.Gameplay.Class.Mariner then
-        self:AddLocations(TravelInfo.mariner.skills)
-    end
-end
-
--- Add reputation-based locations
-function TravelMapTab:AddReputationLocations()
-    self:AddLocations(TravelInfo.rep.skills)
-end
-
--- Add racial location
-function TravelMapTab:AddRacialLocation()
-    local racial = TravelInfo.racial
-    if racial.map == nil or #racial.map == 0 or #racial.map[1] == 0 then
-        Turbine.Shell.WriteLine("Warning: ill-defined map location")
-        return
-    end
-    if racial.map[1][1] == self.currentRegion then
-        local id = racial.id
-        if racial.shortcut ~= nil and racial.shortcut:IsEnabled() and IsShortcutTrained(id) then
-            local sType = Turbine.UI.Lotro.ShortcutType.Skill
-            local shortcut = Turbine.UI.Lotro.Shortcut(sType, id)
-            self:AddSingleShortcut(racial.map[1], shortcut, racial.shortcut)
-        end
-    end
 end
 
 -- Add creep shortcuts
@@ -746,55 +701,63 @@ function TravelMapTab:AddCreepShortcuts()
     end
 end
 
--- Add locations from a skill list
 function TravelMapTab:AddLocations(skills)
-    local sType = Turbine.UI.Lotro.ShortcutType.Skill
-    for i = 1, #skills do
-        local skill = skills[i]
-        if skill.map ~= nil then
-            for r = 1, #skill.map do
-                local item = skill.map[r]
-                if item ~= nil and #item == 3 and self.currentRegion == item[1] then
-                    local id = skill.id
-                    if skill.shortcut:IsEnabled() then
-                        self:AddSingleShortcut(item, Turbine.UI.Lotro.Shortcut(sType, id), skill.shortcut)
-                    end
-                end
-            end
+    for _, skill in ipairs(skills) do
+        self:AddSkillLocations(skill)
+    end
+end
+
+function TravelMapTab:AddSkillLocations(skill)
+    if not skill.map or not skill.shortcut or not skill.shortcut:IsEnabled() then return end
+    for _, location in ipairs(skill.map) do
+        if location[1] == self.currentRegion and #location == 3 then
+            local native = Turbine.UI.Lotro.Shortcut(Turbine.UI.Lotro.ShortcutType.Skill, skill.id)
+            self:AddSingleShortcut(location, native, skill.shortcut)
         end
     end
 end
 
--- Add a single shortcut to the map
-function TravelMapTab:AddSingleShortcut(location, shortcut, travelShortcut)
+-- The body, border and tray must attribute clicks to the same learned skill.
+function TravelMapTab:CreateQuickslot(shortcut, travelShortcut)
     local qs = Turbine.UI.Lotro.Quickslot()
-    local success = pcall(Turbine.UI.Lotro.Quickslot.SetShortcut, qs, shortcut)
-    if not success then return end
-
-    local isLearned = travelShortcut.found == true
-    local index = #self.quickslots + 1
-    local frameSize = self.colWidth + 2
-    local border = Turbine.UI.Control()
-    border:SetParent(self)
-    border:SetZOrder(98)
-    border:SetBackColor(Turbine.UI.Color(0, 0, 0 , 0))
-    qs.posX = location[2] + self.navOffsetX
-    qs.posY = location[3]
-    qs.border = border
-    qs:SetParent(border)
-    qs:SetOpacity(1)
+    -- A client can lack skills from a newer catalogue.
+    if not pcall(Turbine.UI.Lotro.Quickslot.SetShortcut, qs, shortcut) then return nil end
+    qs:SetOpacity(self.parent:GetOpacity())
     qs:SetMouseVisible(true)
     qs:SetUseOnRightClick(false)
     qs:SetAllowDrop(false)
     qs:SetZOrder(98)
-    -- Keep the entire native control inside its parent to avoid clipping.
-    -- The parent position compensates for the native visual inset.
-    qs:SetPosition(-3, -3)
+    qs.MouseClick = function(_, args)
+        if args.Button == Turbine.UI.MouseButton.Right then
+            self:ShowQuickslotMenu(travelShortcut)
+        elseif args.Button == Turbine.UI.MouseButton.Left then
+            TrackMilestoneQuickslotClick(travelShortcut)
+            if Settings.hideOnTravel == 1 then self.parent:SetVisible(false) end
+        end
+    end
+    return qs
+end
+
+function TravelMapTab:AddSingleShortcut(location, shortcut, travelShortcut)
+    local qs = self:CreateQuickslot(shortcut, travelShortcut)
+    if not qs then return false end
+
+    local isLearned = travelShortcut.found == true
+    local border = Turbine.UI.Control()
+    border:SetParent(self)
+    border:SetZOrder(98)
+    border:SetBackColor(Turbine.UI.Color(0, 0, 0 , 0))
+    qs.posX = location[2]
+    qs.posY = location[3]
+    qs.border = border
+    qs:SetParent(border)
+    -- Align the native icon with the frame origin.
+    qs:SetPosition(-MAP_SHORTCUT_NATIVE_INSET, -MAP_SHORTCUT_NATIVE_INSET)
 
     if self:ShouldShowMapShortcutBorder(isLearned) then
         local borderColor = self:GetMapShortcutBorderColor(isLearned)
         -- Align the outline with the native icon inside the full quickslot.
-        local outlineSize = frameSize - 2 * MAP_SHORTCUT_BORDER_WIDTH
+        local outlineSize = MAP_FRAME_SIZE - 2 * MAP_SHORTCUT_BORDER_WIDTH
         local edges = {
             {x = 0, y = 0, width = outlineSize, height = MAP_SHORTCUT_BORDER_WIDTH},
             {x = 0, y = outlineSize - MAP_SHORTCUT_BORDER_WIDTH, width = outlineSize, height = MAP_SHORTCUT_BORDER_WIDTH},
@@ -813,43 +776,70 @@ function TravelMapTab:AddSingleShortcut(location, shortcut, travelShortcut)
     end
 
     -- Stretch the complete frame after its native-size quickslot and border edges are in place.
-    border:AttachEdges(GetStandardEdges())
+    border:AttachEdges(TravelWindowII.src.utils.GetStandardEdges())
     self:UpdateMapQuickslot(qs)
     border:SetVisible(true)
     qs:SetVisible(true)
 
-    local onClick = function(_, args)
-        if args.Button == Turbine.UI.MouseButton.Right then
-            self:ShowQuickslotMenu(travelShortcut)
-        else
-            if Settings.hideOnTravel == 1 then
-                self.parent:SetVisible(false)
+    border.MouseClick = qs.MouseClick
+    table.insert(self.quickslots, qs)
+    return true
+end
+
+local function IntersectsSquare(x, y, size, left, top, width, height)
+    return x < left + width and x + size > left and y < top + height and y + size > top
+end
+
+function TravelMapTab:IsMilestonePlacementFree(x, y)
+    -- Reserve the whole frame and the native quickslot's leading inset.
+    local inset = MAP_SHORTCUT_NATIVE_INSET
+    local size = MAP_FRAME_SIZE + inset
+    x, y = x - inset, y - inset
+    if x < 0 or y < 0 or x + size > self.mapWidth or y + size > self.mapHeight then
+        return false
+    end
+    for _, qs in ipairs(self.quickslots) do
+        if IntersectsSquare(x, y, size, qs.posX - inset, qs.posY - inset, size, size) then
+            return false
+        end
+    end
+    for _, hotspot in ipairs(REGION_HOTSPOTS[self.currentRegion] or {}) do
+        if IntersectsSquare(x, y, size, hotspot.x, hotspot.y, hotspot.w, hotspot.h) then
+            return false
+        end
+    end
+    return true
+end
+
+function TravelMapTab:TryAddMilestoneLocation(shortcut)
+    if MilestoneTracking.GetSlot(shortcut) == nil then return false end
+    local skillId = shortcut:GetData()
+    local record = GetMilestoneCatalogueRecord(MilestoneTracking.DestinationId(skillId))
+    if not record or record.indoors or not record.map then return false end
+
+    -- The destination owns the artwork positions. Keep the learned skill on the quickslot.
+    for _, location in ipairs(record.map) do
+        if location[1] == self.currentRegion and self:IsMilestonePlacementFree(location[2], location[3]) then
+            local native = Turbine.UI.Lotro.Shortcut(Turbine.UI.Lotro.ShortcutType.Skill, skillId)
+            return self:AddSingleShortcut(location, native, shortcut)
+        end
+    end
+    return false
+end
+
+-- Rebuild the tray only when the ordered list changes or settings are dirty.
+function TravelMapTab:UpdatePanelQuickslots(skills)
+    local previous = self.panelSkills
+    local unchanged = not self.parent.dirty and previous ~= nil and #previous == #skills
+    if unchanged then
+        for i, skill in ipairs(skills) do
+            if previous[i] ~= skill then
+                unchanged = false
+                break
             end
         end
     end
-    qs.MouseClick = onClick
-    border.MouseClick = onClick
-
-    self.quickslotBorders[index] = border
-    self.quickslots[index] = qs
-end
-
-function GetNavPanelSkills()
-    local skills = {}
-    for i = 1, #NavPanelShortcuts do
-        local shortcut = NavPanelShortcuts[i]
-        if shortcut.found and shortcut:IsEnabled() then
-            table.insert(skills, shortcut.skill)
-        end
-    end
-    return skills
-end
-
--- Add milestone/housing skills with no map location to the map tray
-function TravelMapTab:AddPanelQuickslots()
-    if self.navPanelHeight == 0 then
-        return  -- No panel for monster players
-    end
+    if unchanged then return end
 
     -- Clear existing panel quickslots
     for i = 1, #self.panelQuickslots do
@@ -858,38 +848,19 @@ function TravelMapTab:AddPanelQuickslots()
     end
     self.panelQuickslots = {}
 
-    local skills = GetNavPanelSkills()
-
-    -- Calculate centered layout
-    self.totalWidth = #skills * (self.colWidth + 1) - 1
-    self.startQsY = self.regionButtons[1]:GetHeight() + 11
-
-    -- Create quickslots
-    for i = 1, #skills do
-        local qs = Turbine.UI.Lotro.Quickslot()
-        qs:SetParent(self.navPanel)
-        qs:SetShortcut(skills[i].shortcut)
-        qs:SetOpacity(1)
-        qs:SetMouseVisible(true)
-        qs:SetUseOnRightClick(false)
-        qs:SetAllowDrop(false)
-        qs:SetZOrder(98)
-        qs:SetVisible(true)
-
-        qs.MouseClick = function(_, args)
-            if args.Button == Turbine.UI.MouseButton.Right then
-                self:ShowQuickslotMenu(skills[i].shortcut)
-            else
-                if Settings.hideOnTravel == 1 then
-                    self.parent:SetVisible(false)
-                end
-            end
+    for _, skill in ipairs(skills) do
+        local qs = self:CreateQuickslot(skill.shortcut, skill.shortcut)
+        if qs then
+            qs:SetParent(self.navPanel)
+            qs:SetVisible(true)
+            table.insert(self.panelQuickslots, qs)
         end
-        self.panelQuickslots[i] = qs
     end
-    local width, height = self:GetSize()
-    self:UpdateMapSize(width, height)
-    self:UpdateNavPanelLayout(width, height)
+    -- Retry a rejected native shortcut on the next layout.
+    self.panelSkills = #self.panelQuickslots == #skills and skills or nil
+    self.totalWidth = #self.panelQuickslots * self.colWidth
+    self.startQsY = self.navPanelHeight - self.colWidth
+    self:UpdateNavPanelLayout(self:GetSize())
 end
 
 function TravelMapTab:SetSize(width, height)
@@ -941,11 +912,9 @@ function TravelMapTab:SetOpacityItems(value)
     self.mapLabel:SetOpacity(value)
     -- quickslots in stretch mode do not get updated opacity from
     -- the parent; update them here
-    for i = 1, #self.quickslots do
-        self.quickslots[i]:SetOpacity(value)
-    end
-    for i = 1, #self.quickslotBorders do
-        self.quickslotBorders[i]:SetOpacity(value)
+    for _, slot in ipairs(self.quickslots) do
+        slot:SetOpacity(value)
+        slot.border:SetOpacity(value)
     end
     -- Also update panel quickslots
     for i = 1, #self.panelQuickslots do
