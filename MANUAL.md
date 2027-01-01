@@ -86,19 +86,11 @@ TWII remembers which destination belongs to each character's milestone skills. I
 
 Choose **Search catalogue** on the comparison page and type a destination or territory. Choose a result to review it, then **Confirm** to save. **Back** from Search restores the previous suggestion without requesting your location again.
 
-Catalogue labels use the available place name. An indoor entry is marked **Indoors** and can be selected manually. A destination name learned from successful travel takes priority over the catalogue caption.
+TWII saves each character’s bindings and Undo history. Identified skills display the catalogue name in your client language. Indoor entries are marked **Indoors**.
 
-If a successful-use name exactly identifies another known destination, TWII corrects the used skill's association.
+Travel through TWII to let it identify or correct the skill when a successful travel message uniquely matches a catalogue entry. If the game reports only a generic skill name, check the native tooltip and use **Search catalogue**.
 
-If travel reports only the generic skill name, open the skill's native tooltip to check its destination or use **Search catalogue** to identify it manually. Travel via TWII to let the plugin correct the assignment for that skill. Travel from the game hotbar can also confirm the name of an already assigned destination when the success message uniquely matches the catalogue.
-
-### Remember real destination names
-
-Your character has its own skill bindings. The names learned from successful travel are collected across your account and restored after a reload.
-
-When a named success has no known destination entry, the name stays visible for the session. Identify that destination in the catalogue to add the name to the account collection.
-
-The latest accepted name is used for display. Earlier distinct names stay in the collection for later catalogue review. A collected name in your client's language is preferred. A collected English name provides the fallback until a name in that language is available.
+If TWII cannot match the destination, it shows the reported name in chat and keeps any existing binding. An unidentified skill can also show that name until you identify it or reload. Choose **Search catalogue** and confirm the correct entry to save the binding. TWII does not save names from chat.
 
 ### Correct an assignment
 
@@ -107,7 +99,7 @@ Open **Milestone Bindings**. With one learned milestone you can search or forget
 - Choose **Search catalogue** to find a replacement. **Confirm** becomes available when there is a destination to record.
 - Choose **Forget binding** to preview clearing the record, then **Confirm**. **Back** keeps the previous suggestion. Forget is disabled for an unidentified skill. The game binding stays in place.
 
-After a manual correction, the window stays open. Use **Undo** to review and reverse the change. Collected destination names are retained.
+After a manual correction, the window stays open. Use **Undo** to review and reverse the change.
 
 ### Language and save messages
 
@@ -117,7 +109,7 @@ A newly purchased milestone skill may still need its first binding. If you use a
 
 If the game cannot confirm completion of the first file load, the window offers an explicit first-use initialization. Use it when creating a new store. Allow an existing store to finish loading before making that choice.
 
-Save errors appear in chat. Open **Milestone Bindings** to retry. The **Destination-name collection** page provides the retry for collected names.
+Save errors appear in chat. Open **Milestone Bindings** to retry.
 
 ## Further reading
 

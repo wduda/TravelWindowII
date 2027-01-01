@@ -10,11 +10,11 @@ Destination IDs come from the local append-only `numeric-id-ledger.json`. A plac
 
 The existing settings format saves the ordered sequence of skill IDs. A–Z buttons apply a one-time sort using the effective milestone names. Label refreshes preserve the current sequence so successful-use corrections and language changes keep the order the player saved. [Ordering implementation](../../src/TravelShortcut.lua)
 
-## Prefer real game names and retain the evidence
+## Save milestone bindings by ID
 
-Successful-use text supplies the game's destination name. The account-wide collection retains the latest display name and distinct earlier observations for catalogue review. Character saves contain numeric bindings and reversible edits. This lets several characters reuse collected names while maintaining their own skill assignments. Undo restores a character binding and retains the collected name evidence. See `src/MilestoneTracking.lua` and `src/MilestoneNames.lua` in the [milestone implementation PR](https://github.com/wduda/TravelWindowII/pull/332/files).
+An attributable successful-use message can identify a destination, but a name alone can refer to several stones. Saving that text as an account-wide alias could misidentify another character’s destination. Character saves contain numeric bindings and reversible edits. The catalogue supplies localized captions and matching names.
 
-An identified stone keeps its numeric ID when a new successful-use name corrects the catalogue caption. An exact match to another known destination can repair the clicked skill. An unknown name stays session-local until a destination is explicitly identified. This avoids assigning a durable destination ID from a name alone when its identity is unresolved.
+A unique match can repair the clicked skill. Unmatched text can temporarily label an unidentified skill. Check new native evidence against the destination ID before updating the catalogue.
 
 ## Correlate success with the used skill
 
@@ -34,4 +34,4 @@ Confirmed names include native evidence and unambiguous wiki matches. Red Book a
 
 ## Current scope
 
-The milestone implementation covers identification, character bindings, observed-name collection, repair and text presentation. The maintainer verified same-character reload of all eleven assignments and labels. Map View uses fixed positions from the identified destination on all six Free Peoples overviews. The navigation tray keeps every enabled, learned milestone in order, including those also shown on the map. Native client verification of that placement is pending. [Map calibration and client checks](views-and-settings.md#milestone-quickslots-on-region-maps) · [Binding client checks](milestones/README.md#client-checks) · [Cooldown research](milestones/cooldowns.md)
+The milestone implementation covers identification, character bindings, repair and text presentation. The maintainer verified same-character reload of all eleven assignments and labels. Map View uses fixed positions from the identified destination on all six Free Peoples overviews. The navigation tray keeps every enabled, learned milestone in order, including those also shown on the map. Native client verification of that placement is pending. [Map calibration and client checks](views-and-settings.md#milestone-quickslots-on-region-maps) · [Binding client checks](milestones/README.md#client-checks) · [Cooldown research](milestones/cooldowns.md)

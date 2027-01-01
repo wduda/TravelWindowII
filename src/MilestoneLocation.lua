@@ -2,7 +2,7 @@ local matchRadius = 0.15
 
 local recordsById = {}
 local destinationNames = {EN = {}, DE = {}, FR = {}}
-local displayCounts, searchEntries
+local searchEntries
 
 local function CatalogueName(record, language)
     local place = record.names[language]
@@ -15,8 +15,6 @@ local function HasDestinationName(record)
 end
 
 local function Display(record, short)
-    local observed = MilestoneNames and MilestoneNames.Get(record.id, short)
-    if observed then return observed end
     local label = SelectLCText(record.names)
     if short then return label end
     local territory = SelectLCText(MilestoneData.territories[record.territoryId])
@@ -33,15 +31,11 @@ for _, record in ipairs(MilestoneData.records) do
     end
 end
 
-function RefreshMilestoneCatalogueNames()
-    searchEntries = nil
-    displayCounts = {}
-    for _, record in ipairs(MilestoneData.records) do
-        local caption = Display(record)
-        displayCounts[caption] = (displayCounts[caption] or 0) + 1
-    end
+local displayCounts = {}
+for _, record in ipairs(MilestoneData.records) do
+    local caption = Display(record)
+    displayCounts[caption] = (displayCounts[caption] or 0) + 1
 end
-RefreshMilestoneCatalogueNames()
 
 function MilestoneCatalogueCaption(record)
     local caption = Display(record)
@@ -68,28 +62,21 @@ end
 function GetMilestoneCatalogueDestination(id, short)
     local record = recordsById[tonumber(id)]
     if record then return Display(record, short) end
-    if MilestoneNames then return MilestoneNames.Get(id, short) end
 end
 
 function GetMilestoneCatalogueRecord(id)
     return recordsById[tonumber(id)]
 end
 
-function UniqueMilestoneCatalogueMatch(destination, language)
-    local index = destinationNames[language or "EN"]
-    return index and index[destination] or nil
-end
-
 function ResolveMilestoneCatalogueDestination(destination, currentId, language)
     language = language or "EN"
-    local observed = MilestoneNames and MilestoneNames.Resolve(destination, currentId, language)
-    if observed then return observed end
     -- A duplicate native label can corroborate an already identified stone.
     local record = recordsById[tonumber(currentId)]
     if record and HasDestinationName(record) and CatalogueName(record, language) == destination then
         return record.id
     end
-    return UniqueMilestoneCatalogueMatch(destination, language)
+    local index = destinationNames[language]
+    return index and index[destination] or nil
 end
 
 -- Rounded client coordinates can place several stones within the same radius.

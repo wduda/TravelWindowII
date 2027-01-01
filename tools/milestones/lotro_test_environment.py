@@ -72,7 +72,6 @@ end
         "EuroNormalize",
         "MilestoneData",
         "MilestoneLocation",
-        "MilestoneNames",
         "MilestoneTracking",
     ]:
         execute_source(lua, root, f"src/{name}.lua")
@@ -247,7 +246,6 @@ end
 disk, ioCalls, loads, writes = disk or {}, {}, {}, {}
 expectedStoreKey = 'TravelWindowII_Milestones'
 character, loadMode, saveMode = 'Alpha', 'immediate', 'immediate'
-nameLoadMode, nameSaveMode = 'callback', 'immediate'
 Turbine.DataScope = {Character = 'Character', Account = 'Account', Server = 'Server'}
 Turbine.PluginData = {}
 local function namespace(name)
@@ -255,12 +253,11 @@ local function namespace(name)
     return disk[name]
 end
 function Turbine.PluginData.Load(scope, key, callback)
-    assert((scope == 'Character' and key == expectedStoreKey) or
-        (scope == 'Account' and key == 'TravelWindowII_MilestoneNames'))
+    assert(scope == 'Character' and key == expectedStoreKey)
     table.insert(ioCalls, {kind = 'load', character = character, scope = scope, key = key})
-    local mode = scope == 'Account' and nameLoadMode or loadMode
+    local mode = loadMode
     if mode == 'throw' then error('load failure') end
-    local target = scope == 'Account' and '__account' or character
+    local target = character
     local data = copy(namespace(target)[key])
     if mode == 'deferred' then
         table.insert(loads, {callback = callback, data = data})
@@ -274,12 +271,11 @@ function Turbine.PluginData.Load(scope, key, callback)
     return data
 end
 function Turbine.PluginData.Save(scope, key, data, callback)
-    assert((scope == 'Character' and key == expectedStoreKey) or
-        (scope == 'Account' and key == 'TravelWindowII_MilestoneNames'))
+    assert(scope == 'Character' and key == expectedStoreKey)
     table.insert(ioCalls, {kind = 'save', character = character, scope = scope, key = key, data = copy(data)})
-    local mode = scope == 'Account' and nameSaveMode or saveMode
+    local mode = saveMode
     if mode == 'fail' then callback(false, 'save failure'); return end
-    local target = scope == 'Account' and '__account' or character
+    local target = character
     local operation = {character = target, key = key, data = copy(data), callback = callback}
     if mode == 'deferred' or mode == 'deferredThrow' then
         table.insert(writes, operation)

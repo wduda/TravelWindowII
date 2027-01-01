@@ -50,7 +50,6 @@ ToggleButton = TravelWindowII.src.TravelButton()
 _G.travel = TravelWindow()
 AddCallback(Turbine.Chat, "Received", ChatLogHandler)
 if TravelInfo.gen then
-    MilestoneNames.Load()
     MilestoneStore.Load()
 end
 
@@ -71,7 +70,6 @@ plugin.Unload = function()
     RemoveCallback(Turbine.Chat, "Received", ChatLogHandler)
     MilestoneTracking.ClearPendingClick()
     MilestoneStore.Stop()
-    MilestoneNames.Stop()
     SaveSettings()
     SaveSettingsStrings(Turbine.DataScope.Account, AccountSettingsStrings)
 end

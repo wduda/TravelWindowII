@@ -321,16 +321,15 @@ function MilestoneWindow:ShowPicker(notice)
     if #skills == 0 then
         self:Page("empty")
         self:Text(0, 48, notice or LC.milestoneNoSkills)
-        self:NamesAction()
         self:StoreButtons(footerTop)
         self:CloseButton()
         return
     end
     local listTop = 60
     local listHeight = math.min(#skills * rowHeight,
-        math.max(rowHeight, Turbine.UI.Display.GetHeight() - 208))
+        math.max(rowHeight, Turbine.UI.Display.GetHeight() - 176))
     local footer = listTop + listHeight + 4
-    self:Page("skills", footer + 132)
+    self:Page("skills", footer + 100)
     self:Text(0, 24, notice or (self.fromBind and LC.milestoneChoose or LC.milestoneManage))
     self:Text(24, 34, LC.milestonePickerGuide)
     local listWidth = right - left
@@ -351,9 +350,8 @@ function MilestoneWindow:ShowPicker(notice)
         list:AddItem(row)
         self:SkillRow(row, listWidth, shortcut, review)
     end
-    self:NamesAction(footer + 32)
-    self:StoreButtons(footer + 64)
-    self:CloseButton(footer + 64)
+    self:StoreButtons(footer + 32)
+    self:CloseButton(footer + 32)
 end
 
 function MilestoneWindow:SkillRow(row, rowWidth, shortcut, review)
@@ -419,27 +417,6 @@ function MilestoneWindow:LocationRow(parent, x, y, w, selectSkill)
     return face
 end
 
-function MilestoneWindow:NamesAction(y)
-    local status = MilestoneNames.Status()
-    if status == "ready" then return end
-    self:Button(left, y or 224, right - left, LC.milestoneNamesReview, function()
-        self:Page("names")
-        local text = status == "invalid" and LC.milestoneNamesInvalid or
-            status == "loading" and LC.milestoneNamesPending or LC.milestoneNamesUnsaved
-        self:Text(0, 160, text)
-        if status == "loading" then
-            self:Button(left, 184, 260, LC.milestoneNamesInitialize, function()
-                self:ReviewAction(LC.milestoneNamesInitConfirm, MilestoneNames.Initialize)
-            end)
-        end
-        self:Button(right - 100, 224, 100, LC.milestoneRetry, function()
-            if status == "unsaved" then MilestoneNames.Save() else MilestoneNames.Load() end
-            self:ShowPicker()
-        end)
-        self:CloseButton()
-    end)
-end
-
 function MilestoneWindow:StoreButtons(y)
     if MilestoneStore.Status() == "unsaved" then
         self:Button(left, y, footerButtonWidth, LC.milestoneRetry, function()
@@ -485,7 +462,6 @@ function MilestoneWindow:ReviewBinding(candidate, hint)
         local face = self:LocationRow(self.panel, left, top - 84, right - left)
         RowText(face, 0, right - left, LC.milestoneUseLocation, Turbine.UI.ContentAlignment.MiddleCenter)
         if hint then self:Text(top - 44, 42, hint) end
-        self:NamesAction(4)
         self:StoreButtons(math.floor((top + footer) / 2))
     elseif not candidate then
         self:Text(top - 72, 60, hint or LC.milestoneSearchHint)

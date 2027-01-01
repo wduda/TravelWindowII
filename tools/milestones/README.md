@@ -72,8 +72,8 @@ python -m pip install -r tools/milestones/requirements-test.txt
 python -B -m unittest discover -s tools/milestones -p "test_*.py"
 ```
 
-Run in a checkout containing the milestone feature and its matching skill definitions. The tests compile the plugin's Lua files, load the actual milestone modules and exercise binding, travel-message attribution, character saves, account-wide real-name collection, the picker rows and location capture, localized labels, undo and sorting. The harness simulates game UI and storage callbacks in memory. The [client checks](../../doc/knowledge/milestones/README.md#client-checks) cover the corresponding behavior in LOTRO.
+Run in a checkout containing the milestone feature and its matching skill definitions. The tests compile the plugin's Lua files, load the actual milestone modules and exercise binding, travel-message attribution, character saves, session-only labels, the picker rows and location capture, localized labels, undo and sorting. The harness simulates game UI and storage callbacks in memory. The [client checks](../../doc/knowledge/milestones/README.md#client-checks) cover the corresponding behavior in LOTRO.
 
-Collected game names are stored under the Account-scope key TravelWindowII_MilestoneNames. Each numeric destination ID has language entries containing the latest display name and all distinct observed names. Use this evidence when reviewing catalogue captions. The collector keeps the generated MilestoneData.lua intact until a deliberate catalogue update.
+The harness expects milestone I/O only for the character binding key. It checks that unmatched names expire without a save and that bindings reload with localized catalogue captions.
 
 When regenerating travel skills, see the [milestone slot metadata notes](skill-metadata.md).

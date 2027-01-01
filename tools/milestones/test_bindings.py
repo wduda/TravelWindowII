@@ -16,12 +16,9 @@ from lotro_test_environment import (
 root = Path(__file__).resolve().parents[2]
 
 
-def session(
-    lang="English", disk=None, character="Alpha", mode="callback", names_mode="callback"
-):
+def session(lang="English", disk=None, character="Alpha", mode="callback"):
     lua = create_environment(root, language=lang, disk=disk)
     lua.globals().character, lua.globals().loadMode = character, mode
-    lua.globals().nameLoadMode = names_mode
     load_main(lua, root)
     lua.execute("""
 one, three = TravelShortcuts[1], TravelShortcuts[2]
@@ -147,12 +144,10 @@ combat((named:gsub('Basthelion%.$', 'Other.')))
 assert(not id(b))
 combat(named)
 assert(id(b) == '337' and not id(a))
-local names = disk.__account.TravelWindowII_MilestoneNames.names['337']
-assert(names.FR.latest == "Siège de la guilde des maîtres d'équipage (Umbar)")
-assert(not names.EN and not names.DE)
+assert(count('save', 'Account') == 0)
 click(three)
 combat(unbound, Turbine.ChatType.Error)
-assert(id(b) == '337' and MilestoneTracking.Label(b) == names.FR.latest)
+assert(id(b) == '337' and MilestoneTracking.Label(b) == GetMilestoneCatalogueDestination(337))
 """)
 
     def test_french_return_home_consumes_only_the_first_skill_click(self):
@@ -228,15 +223,14 @@ combat((named:gsub('den Hios', 'den Other')))
 assert(not id(a))
 combat(named)
 assert(id(a) == '141' and not id(b))
-local names = disk.__account.TravelWindowII_MilestoneNames.names['141']
-assert(names.DE.latest == 'Celondim (Ered Luin)' and not names.EN)
+assert(MilestoneTracking.Label(a) == 'Celondim (Ered Luin)')
 click(three)
 combat((named:gsub('Vorteil', '<rgb=#FFFF00>Vorteil</rgb>'):gsub('Celondim %(Ered Luin%)',
     'Hobbingen-Wasserau (Das Auenland)')))
 assert(id(b) == '194')
 """)
 
-    def test_german_name_retains_language_through_loading_and_manual_identification(self):
+    def test_manual_identification_replaces_temporary_german_label(self):
         lua = session("German", mode="deferred")
         lua.execute("""
 Player.GetName = function() return 'Hios' end
@@ -247,13 +241,12 @@ combat(message)
 finishLoad()
 assert(not id(a) and MilestoneTracking.Label(a) == name)
 assert(assign(a, 141))
-local entry = disk.__account.TravelWindowII_MilestoneNames.names['141']
-assert(entry.DE.latest == name and not entry.EN)
-assert(ResolveMilestoneCatalogueDestination(name, nil, 'DE') == 141)
+assert(MilestoneTracking.Label(a) == 'Celondim (Ered Luin)')
+assert(not ResolveMilestoneCatalogueDestination(name, nil, 'DE'))
 assert(not ResolveMilestoneCatalogueDestination(name, nil, 'EN'))
 """)
         disk = copy_lua(lua.globals().disk)
-        self.assertEqual(session("German", disk).eval("MilestoneTracking.Label(a)"), "Teststein (Ered Luin)")
+        self.assertEqual(session("German", disk).eval("MilestoneTracking.Label(a)"), "Celondim (Ered Luin)")
         self.assertEqual(session("English", disk).eval("MilestoneTracking.Label(a)"), "Celondim (Ered Luin)")
 
     def test_german_generic_success_consumes_only_the_matching_click(self):
@@ -320,7 +313,6 @@ assert(not MilestoneTracking.Label(a))
 click(one)
 combat(failure, Turbine.ChatType.Standard)
 assert(assign(a, 194))
-assert(not MilestoneNames.Get(194))
 click(one)
 combat(failure, Turbine.ChatType.Standard)
 assert(id(a) == '194')
@@ -629,25 +621,6 @@ button(LC.milestoneLater)
 assert(not milestoneManager and count('save') == 0 and id(b) == '154')
 """)
 
-    def test_search_picks_up_new_account_names(self):
-        lua = session()
-        lua.execute("""
-TravelCommand:Execute('trav', 'milestones')
-selectSkill(a)
-button(LC.milestoneSearch)
-local name = 'Newly observed stone (The Shire)'
-MilestoneNames.Observe(194, name, 'EN')
-for _, child in ipairs(milestoneManager.panel.children) do
-    if child.TextChanged then
-        child:SetText('OBSERVED')
-        child:TextChanged()
-    end
-end
-button(name)
-button(LC.milestoneConfirm)
-assert(id(a) == '194')
-""")
-
     def test_search_back_cannot_forget_a_newer_binding(self):
         lua = session(disk=self.disk)
         lua.execute("""
@@ -773,7 +746,7 @@ assert(not milestoneManager)
 """)
 
     def test_mini_close_dismisses_the_page_and_cancels_capture(self):
-        lua = session(disk=self.disk, names_mode="deferred")
+        lua = session(disk=self.disk)
         lua.execute("""
 Settings.useMinWindow = 1
 local function open()
@@ -814,9 +787,6 @@ open()
 selectSkill(b)
 button(LC.milestoneForget)
 close('review')
-open()
-button(LC.milestoneNamesReview)
-close('names')
 one.found, three.found = false, false
 open()
 close('empty')
@@ -886,141 +856,56 @@ button(LC.milestoneConfirm)
 assert(id(a) == '154' and id(b) == '194')
 """)
 
-    def test_named_success_confirms_existing_destination_without_a_twii_click(self):
+    def test_success_only_saves_character_binding(self):
         lua = session()
         lua.execute("""
-local message = 'Kyareth applied a benefit with Return to Maergrind, The Noble Gate (Gundabad) on Kyareth.'
-local destination = 'Maergrind, The Noble Gate (Gundabad)'
-Player.GetName = function() return 'Kyareth' end
--- Recreate the provisional state of the destination before this report.
-GetMilestoneCatalogueRecord(309).nameStatus = 'unconfirmed'
-assert(assign(a, 194))
-combat(message)
-assert(not MilestoneNames.Get(309) and id(a) == '194' and not id(b))
-assert(assign(b, 309) and MilestoneTracking.Label(b) == destination)
-local version = MilestoneTracking.Version(b)
-local characterWrites = count('save', 'Character')
-combat(message, Turbine.ChatType.Say)
-assert(not MilestoneNames.Get(309))
-combat(message)
-assert(MilestoneTracking.Label(b) == destination)
-assert(id(a) == '194' and id(b) == '309' and MilestoneTracking.Version(b) == version)
-assert(count('save', 'Character') == characterWrites)
-assert(MilestoneNames.Get(309) == MilestoneTracking.Label(b))
-""")
-        reloaded = session(disk=copy_lua(lua.globals().disk))
-        self.assertEqual(reloaded.eval("MilestoneNames.Get(309)"), "Maergrind, The Noble Gate (Gundabad)")
-
-    def test_observed_names_survive_reload_and_other_characters(self):
-        learned = session()
-        learned.execute("""
-assert(assign(b, 343))
-local catalogueName = GetMilestoneCatalogueRecord(343).names.EN
-click(three)
-use('Return to Kol Sákla (Parth Rhavas, the Lothfold)')
-assert(id(b) == '343')
-assert(MilestoneTracking.Label(b) == 'Kol Sákla (Parth Rhavas, the Lothfold)')
-assert(GetMilestoneCatalogueRecord(343).names.EN == catalogueName)
-local collection = disk.__account.TravelWindowII_MilestoneNames
-assert(collection.names['343'].EN.latest == 'Kol Sákla (Parth Rhavas, the Lothfold)')
-assert(collection.names['343'].EN.seen['Kol Sákla (Parth Rhavas, the Lothfold)'])
+use('Return to Hobbiton-Bywater (The Shire)')
+assert(not id(a) and not id(b) and count('save') == 0)
+click(one)
+use('Return to Hobbiton-Bywater (The Shire)')
+assert(id(a) == '194' and count('save') == 1)
 verifyNumericWire(disk.Alpha[expectedStoreKey])
-assert(assign(a, nil))
-click(one)
-use('Return to An Unlisted Stone (A Territory)')
-assert(not id(a) and MilestoneTracking.Label(a) == 'An Unlisted Stone (A Territory)')
-assert(assign(a, 2))
-assert(disk.__account.TravelWindowII_MilestoneNames.names['2'].EN.latest == 'An Unlisted Stone (A Territory)')
-local writes = count('save', 'Account')
-click(one)
-use('Return to An Unlisted Stone (A Territory)')
-assert(count('save', 'Account') == writes)
-assert(ResolveMilestoneCatalogueDestination('Kol Sákla (Parth Rhavas, the Lothfold)') == 343)
+assert(count('load', 'Account') == 0 and count('save', 'Account') == 0)
 """)
-        disk = copy_lua(learned.globals().disk)
-        reloaded = session("English", disk, names_mode="both")
-        self.assertEqual(
-            reloaded.eval("MilestoneTracking.Label(b)"),
-            "Kol Sákla (Parth Rhavas, the Lothfold)",
-        )
-        other = session("German", disk, character="Beta")
-        other.execute("""
-assert(not id(b))
-assert(assign(b, 343))
-assert(MilestoneTracking.Label(b) == 'Kol Sákla (Parth Rhavas, the Lothfold)')
-MilestoneNames.Observe(343, 'Kol Sákla (Parth Rhavas)', 'DE')
-assert(MilestoneTracking.Label(b) == 'Kol Sákla (Parth Rhavas)')
-MilestoneNames.Observe(343, 'Kol Sákla (Neu)', 'DE')
-assert(disk.__account.TravelWindowII_MilestoneNames.names['343'].DE.seen['Kol Sákla (Parth Rhavas)'])
-assert(disk.Alpha[expectedStoreKey].bindings[tostring(tonumber(b))] == '343')
-""")
+        disk = copy_lua(lua.globals().disk)
+        self.assertEqual(session("German", disk).eval("MilestoneTracking.Label(a)"), "Hobbingen-Wasserau (Das Auenland)")
+        self.assertIsNone(session(disk=disk, character="Beta").eval("id(a)"))
 
-    def test_late_name_write_failure_offers_retry_in_open_picker(self):
+    def test_unmatched_success_does_not_change_binding_or_undo(self):
         lua = session()
         lua.execute("""
-nameSaveMode = 'deferred'
-MilestoneNames.Observe(194, 'New name (The Shire)', 'EN')
-TravelCommand:Execute('trav', 'milestones')
-finishWrite(false)
-button(LC.milestoneNamesReview)
-button(LC.milestoneRetry)
-finishWrite(true)
-assert(MilestoneNames.Status() == 'ready' and not findButton(LC.milestoneNamesReview))
+assert(assign(a, 63))
+local _, revision = MilestoneTracking.Latest()
+click(one)
+use('Return to An Unlisted Stone (A Territory)')
+assert(id(a) == '63' and MilestoneTracking.Label(a, true) == 'Annunlos')
+assert(count('save') == 1 and count('save', 'Account') == 0)
+assert(MilestoneTracking.Undo(revision) and not id(a))
 """)
 
-    def test_observed_name_storage_failures(self):
-        names = session(disk=self.disk, names_mode="deferred")
-        names.execute("""
-assert(assign(a, 194))
-MilestoneNames.Observe(194, 'A real name (The Shire)', 'EN')
-assert(count('save', 'Account') == 0)
-finishLoad()
-assert(disk.__account.TravelWindowII_MilestoneNames.names['194'].EN.latest == 'A real name (The Shire)')
-nameSaveMode = 'deferredThrow'
-MilestoneNames.Observe(194, 'Second name (The Shire)', 'EN')
-MilestoneNames.Observe(194, 'Third name (The Shire)', 'EN')
-assert(#writes == 1 and MilestoneNames.Status() == 'writeUnknown')
-nameSaveMode = 'immediate'
-finishWrite(true)
-assert(MilestoneNames.Status() == 'ready' and #writes == 0)
-local entry = disk.__account.TravelWindowII_MilestoneNames.names['194'].EN
-assert(entry.latest == 'Third name (The Shire)' and entry.seen['Second name (The Shire)'])
-nameSaveMode = 'fail'
-MilestoneNames.Observe(194, 'Fourth name (The Shire)', 'EN')
-assert(MilestoneNames.Status() == 'unsaved')
-nameSaveMode = 'immediate'
-MilestoneNames.Save()
-assert(MilestoneNames.Status() == 'ready')
-local saved = disk.__account.TravelWindowII_MilestoneNames
-saved.names['194'].EN.latest = 12
-MilestoneNames.Load()
-finishLoad()
-assert(MilestoneNames.Status() == 'invalid')
-MilestoneNames.Observe(194, 'Pending name (The Shire)', 'EN')
-assert(saved.names['194'].EN.latest == 12)
-saved.names['194'].EN.latest = 'Fourth name (The Shire)'
-MilestoneNames.Load()
-finishLoad()
-assert(MilestoneNames.Status() == 'ready')
-local recovered = disk.__account.TravelWindowII_MilestoneNames.names['194'].EN
-assert(recovered.latest == 'Pending name (The Shire)' and recovered.seen['A real name (The Shire)'])
+    def test_temporary_label_invalidates_stale_confirmation_without_an_edit(self):
+        lua = session()
+        lua.execute("""
+local version = MilestoneTracking.Version(a)
+click(one)
+use('Return to An Unlisted Stone (A Territory)')
+assert(not MilestoneTracking.Assign(a, 194, version))
+assert(assign(a, nil) and not MilestoneTracking.Label(a))
+assert(not MilestoneTracking.Latest() and count('save') == 0)
 """)
-        fresh = session(names_mode="immediate")
-        fresh.execute("""
-assert(MilestoneNames.Status() == 'loading')
-MilestoneNames.Observe(194, 'New name (The Shire)', 'EN')
-assert(count('save', 'Account') == 0)
-assert(MilestoneNames.Initialize())
-assert(disk.__account.TravelWindowII_MilestoneNames.names['194'].EN.latest == 'New name (The Shire)')
+
+    def test_unidentified_label_expires_without_a_save(self):
+        lua = session()
+        lua.execute("""
+click(one)
+use('Return to An Unlisted Stone (A Territory)')
+assert(not id(a) and MilestoneTracking.Label(a, true) == 'An Unlisted Stone')
+assert(not MilestoneTracking.Latest())
+plugin.Unload()
+assert(count('save') == 0 and count('save', 'Account') == 0)
 """)
-        late = session(names_mode="deferred")
-        late.execute("""
-MilestoneNames.Observe(194, 'First native name (The Shire)', 'EN')
-assert(MilestoneNames.Initialize())
-finishLoad()
-assert(MilestoneNames.Status() == 'ready')
-assert(MilestoneNames.Get(194) == 'First native name (The Shire)')
-""")
+        self.assertIsNone(session(disk=copy_lua(lua.globals().disk)).eval("MilestoneTracking.Label(a)"))
+
 
     def test_catalogue_has_unique_ids_and_localized_names(self):
         catalogue = session()
@@ -1083,7 +968,7 @@ assert(ResolveMilestoneCatalogueDestination('Cellar (Test Territory)') == nil)
 assert(ResolveMilestoneCatalogueDestination('Shared name (Test Territory)') == nil)
 click(one)
 use('Return to A landmark (Test Territory)')
-assert(id(a) == '102' and MilestoneNames.Get(102) == 'A landmark (Test Territory)')
+assert(id(a) == '102' and MilestoneTracking.Label(a) == 'A landmark (Test Territory)')
 """)
 
     def test_locale_resources_and_saved_bindings(self):
@@ -1203,7 +1088,7 @@ assert(id(a) == '154')
 assert(assign(a, 194))
 click(three)
 use('Return to New Place (New Territory)')
-assert(id(b) == '154' and MilestoneTracking.Label(b) == 'New Place (New Territory)')
+assert(id(b) == '154' and MilestoneTracking.Label(b) == GetMilestoneCatalogueDestination(154))
 local wire = disk.Alpha[expectedStoreKey]
 verifyNumericWire(wire)
 local change, rev = MilestoneTracking.Latest()
@@ -1222,8 +1107,7 @@ assert(assign(a, 194))
 local _, revision = MilestoneTracking.Latest()
 click(one)
 use('Return to Hobbiton-Bywater (The Shire)')
-assert(MilestoneNames.Get(194) == 'Hobbiton-Bywater (The Shire)')
-assert(count('save') == 1 and count('save', 'Account') == 1)
+assert(count('save') == 1 and count('save', 'Account') == 0)
 assert(MilestoneTracking.Undo(revision) and not id(a))
 -- The opposite order also leaves just one edit to undo.
 click(one)
@@ -1350,12 +1234,12 @@ Settings.useZoneNames = 0
 assert(three:GetListLabel() == 'Michel Delving · Milestone 3')
 assert(assign(a, 194))
 SwapTravelSkill(1, 2)
-local firstBeforeNameChange = TravelShortcuts[1]
+local firstBeforeTravel = TravelShortcuts[1]
 click(three)
 use('Return to A Native Destination (The Shire)')
 TravelListTab.ReloadLabels(list)
-assert(list.labels[1]:GetText() == 'A Native Destination · Milestone 3')
-assert(TravelShortcuts[1] == firstBeforeNameChange)
+assert(list.labels[1]:GetText() == 'Michel Delving · Milestone 3')
+assert(TravelShortcuts[1] == firstBeforeTravel)
 """)
         execute_source(ui, root, "src/SettingsManager.lua")
         ui.execute("""

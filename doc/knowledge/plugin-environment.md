@@ -26,7 +26,7 @@ Use `/trav debug` for the map coordinate readout. The old `debug found` branch s
 
 ## PluginData and asynchronous completion
 
-The milestone feature uses two documents. Character-scope `TravelWindowII_Milestones` stores numeric bindings and history. Account-scope `TravelWindowII_MilestoneNames` stores game-reported text keyed by numeric destination and source language. These stores are separate from ordinary display settings. `TravelWindowII_MilestoneDebug.plugindata` came from the earlier diagnostic prototype. See `src/MilestoneStore.lua` and `src/MilestoneNames.lua` in the [milestone implementation PR](https://github.com/wduda/TravelWindowII/pull/332/files).
+[MilestoneStore.lua](../../src/MilestoneStore.lua) uses the character key `TravelWindowII_Milestones` for numeric bindings and Undo history. The plugin leaves the former account key `TravelWindowII_MilestoneNames` and diagnostic key `TravelWindowII_MilestoneDebug` untouched. Existing character files need no migration.
 
 Stored numeric identities use invariant decimal strings because the project has documented locale-related numeric persistence problems. Load can complete through an immediate return, a callback, or both. The documented `nil` return can mean either a missing file or a deferred callback, so it leaves an unresolved read in the loading state. Explicit first-use initialization resolves that state after player confirmation. Validation failures leave the store in an invalid state and surface a retry message. [SSG Load reference](https://github.com/Goldbishop/Lotro_LUA/blob/fe36613c8a4f83e68089fbe135d455deb77b0db1/SSG/Turbine_PluginData_Load.html)
 

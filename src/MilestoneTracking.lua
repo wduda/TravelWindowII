@@ -42,7 +42,6 @@ local rows, observed, versions, history = {}, {}, {}, {}
 local revision, pendingClick = 0, nil
 local historyLimit = 8
 local interactionTimeout = 30
-local priorSessionNames = setmetatable({}, {__mode = "k"})
 local waitingUses, unbound = {}, {}
 
 local function SkillId(value)
@@ -100,7 +99,7 @@ function MilestoneTracking.Label(id, short)
     local k = Key(id)
     if unbound[k] then return LC.milestoneUnbound end
     if observed[k] then
-        local name = observed[k].destination
+        local name = observed[k]
         if short then return (name:gsub(" %b()$", "")) end
         return name
     end
@@ -118,52 +117,44 @@ function MilestoneTracking.ClearPendingClick()
 end
 
 -- Older saved edits can still contain two assignments. Undo restores them together.
-local function Apply(changes, sessionNames, remember)
-    local delta, priorNames = {}, {}
-    local bindingsChanged = false
+local function Apply(changes, remember)
+    local delta = {}
     for k, new in pairs(changes) do
         local old = rows[k] or "0"
-        if new ~= old or observed[k] ~= sessionNames[k] then
-            delta[k] = {before = old, after = new}
-            priorNames[k] = observed[k]
-        end
+        if new ~= old then delta[k] = {before = old, after = new} end
     end
     if not next(delta) then return false end
     revision = revision + 1
     for k, pair in pairs(delta) do
-        if pair.before ~= pair.after then bindingsChanged = true end
         rows[k] = pair.after ~= "0" and pair.after or nil
-        unbound[k] = nil
-        observed[k] = sessionNames[k]
-        versions[k] = revision
+        unbound[k], observed[k] = nil, nil
+        versions[k] = (versions[k] or 0) + 1
     end
     if remember then
-        priorSessionNames[delta] = priorNames
         table.insert(history, 1, delta)
         history[historyLimit + 1] = nil
     end
-    MilestoneStore.Changed(bindingsChanged)
+    MilestoneStore.Changed(true)
     return true
 end
 
--- A confirmation can add account evidence without consuming a character Undo step.
-local function Record(key, destinationId, observation)
-    local id = destinationId and Key(destinationId)
-    local label = observation and observation.destination or (id and MilestoneTracking.DestinationLabel(id))
-    local changed = rows[key] ~= id or MilestoneTracking.Label(key) ~= label
-    if changed then
-        Apply({[key] = id or "0"}, {[key] = observation}, true)
-    end
-    if id and observation then MilestoneNames.Observe(id, observation.destination, observation.language) end
-    return changed
+-- Invalidate stale comparisons without adding a temporary label to saved history.
+local function SetSessionLabel(key, name)
+    if observed[key] == name then return end
+    observed[key], unbound[key] = name, nil
+    versions[key] = (versions[key] or 0) + 1
+    MilestoneStore.Refresh(false)
 end
 
 function MilestoneTracking.Assign(skillId, destinationId, expected)
     if not MilestoneStore.Ready() or MilestoneTracking.Version(skillId) ~= expected then return false end
     if destinationId and not GetMilestoneCatalogueDestination(destinationId) then return false end
     local key = Key(skillId)
-    local observation = destinationId and not rows[key] and observed[key] or nil
-    Record(key, destinationId, observation)
+    if not destinationId and observed[key] then
+        SetSessionLabel(key, nil)
+    else
+        Apply({[key] = destinationId and Key(destinationId) or "0"}, true)
+    end
     return true
 end
 
@@ -172,8 +163,6 @@ function MilestoneTracking.Latest()
 end
 
 function MilestoneTracking.BeforeLabel(edit, key)
-    local previousNames = priorSessionNames[edit]
-    if previousNames and previousNames[key] then return previousNames[key].destination end
     local id = edit[key].before
     if id ~= "0" then return MilestoneTracking.DestinationLabel(id) end
 end
@@ -182,9 +171,9 @@ function MilestoneTracking.Undo(expected)
     if not MilestoneStore.Ready() or revision ~= expected or not history[1] then return false end
     local changes = {}
     for k, pair in pairs(history[1]) do changes[k] = pair.before end
-    local previousNames = priorSessionNames[table.remove(history, 1)] or {}
-    -- Even a session-only observation can leave a numeric no-op after reload.
-    if not Apply(changes, previousNames, false) then
+    table.remove(history, 1)
+    -- Older saves can contain session-only edits with identical numeric IDs.
+    if not Apply(changes, false) then
         revision = revision + 1
         MilestoneStore.Changed(false)
     end
@@ -321,11 +310,18 @@ end
 local function Learn(skillId, observation)
     local key = Key(skillId)
     local id = ResolveMilestoneCatalogueDestination(observation.destination, rows[key], observation.language)
-    if Record(key, id or rows[key], observation) then
-        local label = MilestoneTracking.Label(skillId)
-        local message = rows[key] and LC.milestoneLearned or LC.milestoneObservedOnly
-        Turbine.Shell.WriteLine(string.format(message, MilestoneTracking.GetSlotById(skillId), label))
+    if id then
+        if not Apply({[key] = Key(id)}, true) then return end
+        Turbine.Shell.WriteLine(string.format(LC.milestoneLearned, MilestoneTracking.GetSlotById(skillId),
+            MilestoneTracking.Label(skillId)))
+        return
     end
+    -- An unmatched name cannot identify or rename an existing binding.
+    if not rows[key] then
+        SetSessionLabel(key, observation.destination)
+    end
+    Turbine.Shell.WriteLine(string.format(LC.milestoneObservedOnly, MilestoneTracking.GetSlotById(skillId),
+        observation.destination))
 end
 
 function MilestoneTracking.ApplyWaitingUses()
@@ -359,22 +355,9 @@ end
 
 function MilestoneTracking.CompleteUse(message, player, now)
     local click = PendingClick(now)
-    if not click and (not MilestoneStore.Ready() or not next(rows)) then return end
+    if not click then return end
     local observation = MilestoneTracking.ParseSuccessfulUse(message, player)
     if not observation then return end
-    if not click then
-        -- Named travel can corroborate an identified destination without identifying the skill used.
-        local id = observation.destination and UniqueMilestoneCatalogueMatch(observation.destination, observation.language)
-        if not id then return end
-        local destinationId = Key(id)
-        for _, assigned in pairs(rows) do
-            if assigned == destinationId then
-                MilestoneNames.Observe(id, observation.destination, observation.language)
-                break
-            end
-        end
-        return
-    end
     if observation.skillId and observation.skillId ~= tonumber(click.id) then return end
     pendingClick = nil
     if click.version ~= MilestoneTracking.Version(click.id) then return end

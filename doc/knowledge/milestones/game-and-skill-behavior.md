@@ -83,7 +83,7 @@ It changes no destination, ID, evidence or model revision and does not confirm a
 | 5 — reload/character/settings isolation | Pending. The stakeholder plans to test and must wait five minutes between milestone uses. |
 | 6 — cleanup/no autosave | Pending. |
 
-The November prototype used `TravelWindowII_MilestoneDebug` for character-scoped checkpoints written through explicit debug commands. Existing `.plugindata` files under that key are artifacts of the prototype. The current feature reads and writes `TravelWindowII_Milestones` for character bindings and history, and `TravelWindowII_MilestoneNames` for account-wide destination names. [Current storage behavior](README.md#what-a-successful-trip-tells-us)
+The November prototype used `TravelWindowII_MilestoneDebug` for character-scoped checkpoints written through explicit debug commands. Existing `.plugindata` files under that key are artifacts of the prototype. The current feature reads and writes `TravelWindowII_Milestones` for character bindings and history. [Current storage behavior](README.md#what-a-successful-trip-tells-us)
 
 The previously executed combined offline suite passed with **44 Lua files** compiling, covering parser/attribution, two-row model, output and asynchronous checkpoint cases. It used stubbed storage; real PluginData disk/callback/character/settings behavior remains pending. This documentation harvest did not rerun the harness or perform a game test.
 
@@ -91,4 +91,4 @@ The previously executed combined offline suite passed with **44 Lua files** comp
 
 Canonical skill input/generated definitions now carry `milestoneSlot`, removing the second ID list and fixed-count assumption. The headless tracking model separates observations from UI/store coordination. Current localization consumes/removes EN tables, so generic English parsing uses its explicit grammar and supported slot metadata rather than another retained name registry. See the [skill regeneration notes](../../../tools/milestones/skill-metadata.md) for preserving slot numbers.
 
-The later [production implementation](README.md) added confirmation, numeric character bindings, history and account-wide name observations. The November diagnostic prototype results apply to the trial described above. Companion character import and the [cooldown overlay](cooldowns.md) remain research topics.
+The later [production implementation](README.md) added confirmation, numeric character bindings and history. The account-wide name collection was later removed. The November diagnostic prototype results apply to the trial described above. Companion character import and the [cooldown overlay](cooldowns.md) remain research topics.

@@ -251,7 +251,6 @@ assert(findSlot(map.panelQuickslots, 1) and findSlot(map.panelQuickslots, 2))
 Player.GetName = function() return 'Hios' end
 loadMode = 'callback'
 MilestoneStore.Load()
-MilestoneNames.Load()
 openMap(false)
 local tray = assert(findSlot(map.panelQuickslots, 1))
 local id = milestones[1]:GetData()
@@ -276,7 +275,7 @@ assert(MilestoneTracking.DestinationId(id) == '141' and findSlot(map.quickslots,
 assert(findSlot(map.panelQuickslots, 1) == tray)
 """)
 
-    def test_caption_only_changes_keep_the_native_map_slot(self):
+    def test_unmatched_success_preserves_map_slot_and_binding_history(self):
         lua = map_environment()
         lua.execute("""
 PlayerClass = Turbine.Gameplay.Class.Hunter
@@ -289,10 +288,10 @@ local slot = assert(findSlot(map.quickslots, 1))
 slot:MouseClick({Button = Turbine.UI.MouseButton.Left})
 HandleMilestoneChat('DifferentPlayer applied a benefit with Return to New Place (The Shire) on DifferentPlayer.',
     Turbine.ChatType.PlayerCombat)
-assert(MilestoneTracking.Label(milestones[1]:GetData()) == 'New Place (The Shire)')
+assert(MilestoneTracking.Label(milestones[1]:GetData()) == GetMilestoneCatalogueDestination(2))
 assert(findSlot(map.quickslots, 1) == slot)
 local _, revision = MilestoneTracking.Latest()
-assert(MilestoneTracking.Undo(revision) and findSlot(map.quickslots, 1) == slot)
+assert(MilestoneTracking.Undo(revision) and not findSlot(map.quickslots, 1))
 """)
 
     def test_binding_refresh_and_character_reload(self):

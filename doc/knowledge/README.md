@@ -11,7 +11,7 @@ The milestone implementation notes describe the code under review in [PR #332](h
 | [Game behavior](game-behavior.md) | Native skill bindings, successful-use messages, tooltip loading, locations and content layers. |
 | [Plugin environment](plugin-environment.md) | Lua and Turbine constraints, quickslot events, persistence, localization and verification. |
 | [Views and settings](views-and-settings.md) | Shared settings, Mordor map calibration and connectors, and the basis for milestone Map View placements. |
-| [Design decisions](design-decisions.md) | Stable identities, saved ordering, observed names, catalogue evidence and the two-click picker. |
+| [Design decisions](design-decisions.md) | Stable identities, saved ordering, catalogue evidence and the milestone picker. |
 | [Milestone implementation](milestones/README.md) | Current data structures, source coverage, recorded observations and pending client checks. |
 
 ## Research and maintenance
